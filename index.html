@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#102a4c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>FácilStock · Control de Cocina</title>
+  <!-- Direct PDF generation library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <style>
     :root {
       --primary: #102a4c;
@@ -26,17 +28,18 @@
       --shadow: 0 2px 10px rgba(16, 42, 76, 0.08);
     }
 
-    body.pink {
-      --primary: #5c1635;
-      --primary-dark: #380b1f;
-      --primary-soft: #efe3e8;
-      --accent: #7a1f47;
-      --bg: #f3f1f2;
+    /* TEMA 2: AZUL LLUVIA (PIZARRA & TORMENTA) */
+    body.lluvia {
+      --primary: #1e3a5f;
+      --primary-dark: #13263e;
+      --primary-soft: #e0f2fe;
+      --accent: #0284c7;
+      --bg: #eef3f7;
       --card: #ffffff;
-      --text: #181115;
-      --muted: #4f3d46;
-      --border: #d4c3cb;
-      --shadow: 0 2px 10px rgba(56, 11, 31, 0.10);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --shadow: 0 2px 10px rgba(30, 58, 95, 0.10);
     }
 
     * {
@@ -54,17 +57,27 @@
       width: 100%;
     }
 
-    /* STRICT RBAC: READ-ONLY BOSS MODE */
+    /* FIXED BRAND COLORS: "Fácil" in white, "Stock" in yellow */
+    .brand-facil {
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+
+    .brand-stock {
+      color: #facc15 !important;
+      font-weight: 800;
+    }
+
+    /* STRICT RBAC: READ-ONLY BOSS MODE (Lluvia & Boss Password card stay enabled) */
     body.readonly-mode .prod-controls,
     body.readonly-mode .egg-recipes,
-    body.readonly-mode .voice-dock,
     body.readonly-mode .note-edit-actions,
     body.readonly-mode #manualNoteFormRow,
     body.readonly-mode #settingsProductsCard,
     body.readonly-mode #settingsStaffCard,
-    body.readonly-mode #settingsBossPinCard,
     body.readonly-mode #lluviaPrivateCard,
-    body.readonly-mode #handoffActionsBar {
+    body.readonly-mode #handoffActionsBar,
+    body.readonly-mode #btnOpenTempModal {
       display: none !important;
     }
 
@@ -92,20 +105,23 @@
 
     .gate-hero {
       text-align: center;
-      padding: 10px 0 14px;
+      padding: 12px 10px 14px;
+      background: var(--primary);
+      border-radius: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(16, 42, 76, 0.22);
     }
 
     .gate-logo-circle {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: var(--primary);
-      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #facc15;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
-      box-shadow: 0 8px 20px rgba(16, 42, 76, 0.22);
+      margin-bottom: 6px;
     }
 
     /* STAFF PROFILE CARDS GRID */
@@ -234,7 +250,7 @@
       height: 34px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.16);
-      color: #fff;
+      color: #facc15;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -249,18 +265,15 @@
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.2px;
-      color: #fff;
     }
-
-    .brand-title span { opacity: 0.85; font-weight: 600; }
 
     .brand-sub {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.86);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -283,7 +296,7 @@
       cursor: pointer;
     }
 
-    /* MAIN SWIPE CONTAINER */
+    /* MAIN CONTAINER */
     #mainContainer {
       padding: 12px 12px 96px;
       max-width: 640px;
@@ -319,6 +332,44 @@
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    /* TEMPERATURE SANITARY BAR */
+    .temp-card {
+      border-left: 5px solid var(--accent);
+    }
+
+    .temp-card.temp-overdue {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .temp-card.temp-danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .temp-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .temp-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .temp-chip.high {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
     }
 
     /* SHIFT & OPERATOR BAR */
@@ -540,7 +591,7 @@
 
     .btn-qty:active { transform: scale(0.97); }
     .btn-qty.minus { background: var(--danger-soft); color: var(--danger); border-color: rgba(220, 38, 38, 0.25); }
-    .btn-qty.thaw { background: var(--primary-soft); color: var(--primary); border-color: rgba(92, 22, 53, 0.22); }
+    .btn-qty.thaw { background: var(--primary-soft); color: var(--primary); border-color: rgba(30, 58, 95, 0.22); }
     .btn-qty.merma { background: var(--warn-soft); color: var(--warn); border-color: rgba(217, 119, 6, 0.25); }
 
     /* EGG RECIPE CHIPS */
@@ -823,7 +874,7 @@
       font-size: 12px;
     }
 
-    /* NATIVE PRINT / PDF VIEW */
+    /* NATIVE PRINT FALLBACK */
     @media print {
       body * { visibility: hidden; }
       #pdfPrintModal, #pdfPrintModal * { visibility: visible; }
@@ -863,12 +914,14 @@
       <div id="gateStep1">
         <div class="gate-hero">
           <div class="gate-logo-circle">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
             </svg>
           </div>
-          <h2 style="margin:0; font-size:22px; font-weight:800;">Fácil<span style="color:var(--primary);">Stock</span></h2>
-          <p id="gateBusinessSub" style="margin:3px 0 0; font-size:13px; color:var(--muted);">Toca tu perfil y elige tu jornada</p>
+          <h2 style="margin:0; font-size:24px; font-weight:800;">
+            <span class="brand-facil">Fácil</span><span class="brand-stock">Stock</span>
+          </h2>
+          <p id="gateBusinessSub" style="margin:3px 0 0; font-size:13px; color:rgba(255,255,255,0.88);">Toca tu perfil y elige tu jornada</p>
         </div>
 
         <!-- RELAY MESSAGE FROM PREVIOUS / ACTIVE SHIFT -->
@@ -911,7 +964,7 @@
 
           <button class="boss-entry-btn" onclick="openPinModal('BOSS', null, null)">
             <strong style="font-size:14px;">👁️ Vista Jefatura (Solo Lectura)</strong>
-            <span style="font-size:11px; opacity:0.85;">Supervisar inventario y cuadratura sin editar</span>
+            <span style="font-size:11px; opacity:0.85;">Supervisar inventario, temperaturas y cuadratura</span>
           </button>
         </div>
       </div>
@@ -959,8 +1012,8 @@
         </svg>
       </div>
       <div>
-        <div class="brand-title">Fácil<span>Stock</span></div>
-        <div class="brand-sub" id="headerSub">Mi Negocio · 2026-11-30</div>
+        <div class="brand-title"><span class="brand-facil">Fácil</span><span class="brand-stock">Stock</span></div>
+        <div class="brand-sub" id="headerSub">Mi Cocina · 2026-11-30</div>
       </div>
     </div>
     <div class="top-actions">
@@ -969,7 +1022,7 @@
     </div>
   </header>
 
-  <!-- MAIN SWIPEABLE CONTENT -->
+  <!-- MAIN CONTENT -->
   <main id="mainContainer">
 
     <!-- TAB 1: STOCK -->
@@ -983,7 +1036,7 @@
             <span style="font-size:11px; opacity:0.85;">⏻</span>
           </div>
 
-          <!-- QUICK SHIFT TAG SWITCHER FOR FULL-DAY / OVERLAP STAFF (NO PIN NEEDED) -->
+          <!-- QUICK SHIFT TAG SWITCHER FOR FULL-DAY / OVERLAP STAFF -->
           <div id="quickShiftSwitcher" class="shift-quick-switch" title="Cambiar etiqueta de turno sin cerrar sesión">
             <button class="shift-mini-btn active" id="qShiftAM" onclick="switchActiveShiftTag('AM')">AM</button>
             <button class="shift-mini-btn" id="qShiftPM" onclick="switchActiveShiftTag('PM')">PM</button>
@@ -996,6 +1049,16 @@
         </div>
 
         <div class="handoff-bar" id="handoffActionsBar"></div>
+      </div>
+
+      <!-- FREEZER TEMPERATURE SANITARY CARD (EVERY 4 HOURS) -->
+      <div class="card temp-card" id="freezerTempCard">
+        <div class="card-header" style="margin-bottom:4px;">
+          <div class="card-title">❄️ Temperatura Congelador <span style="font-size:11px; font-weight:600; color:var(--muted);">(c/4 hrs)</span></div>
+          <button id="btnOpenTempModal" class="btn-action btn-primary" style="width:auto; padding:6px 11px; font-size:11px;" onclick="openFreezerTempModal()">🌡️ Registrar</button>
+        </div>
+        <div id="freezerTempStatusText" style="font-size:12px; font-weight:700;">Sin mediciones hoy.</div>
+        <div id="freezerTempChipsStock" class="temp-chips-row"></div>
       </div>
 
       <!-- QUICK SEARCH & LOW STOCK FILTER -->
@@ -1019,7 +1082,10 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">📋 Cuadratura del Día</div>
-          <input type="date" id="summaryDatePicker" style="width:auto; padding:5px 8px; font-size:12px;" onchange="changeWorkingDate(this.value)" />
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="date" id="summaryDatePicker" style="width:auto; padding:5px 8px; font-size:12px;" onchange="changeWorkingDate(this.value)" />
+            <button class="btn-action btn-primary" style="width:auto; padding:6px 10px; font-size:11px;" onclick="openPrintPDFModal()">⬇️ PDF</button>
+          </div>
         </div>
 
         <div style="display:flex; gap:6px; margin-bottom:10px;">
@@ -1046,6 +1112,15 @@
           </table>
         </div>
         <div id="eggBreakdownBox" style="margin-top:10px; font-size:12px; background:var(--warn-soft); color:var(--text); padding:8px 10px; border-radius:10px; border:1px solid rgba(217,119,6,0.3);"></div>
+      </div>
+
+      <!-- FREEZER TEMPERATURE LOG IN SUMMARY (VISIBLE TO BOSS & STAFF) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">❄️ Control Sanitario Temperatura Congelador</div>
+          <span class="badge" id="tempCountBadge">0</span>
+        </div>
+        <div id="summaryTempList" style="font-size:12px; color:var(--muted);">Sin mediciones registradas hoy.</div>
       </div>
 
       <div class="card">
@@ -1077,7 +1152,7 @@
           Registro privado del día para revisar qué se le dijo o escribió a Lluvia. No aparece en Vista Jefatura ni en PDF.
         </p>
         <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <input type="text" id="lluviaTextCommandInput" placeholder="Escribir orden a Lluvia (ej: 2 vacunos y 1 mechada)..." onkeydown="if(event.key==='Enter') sendTypedCommandToLluvia()" />
+          <input type="text" id="lluviaTextCommandInput" placeholder="Escribir orden a Lluvia (ej: 2 vacunos y temp menos 18)..." onkeydown="if(event.key==='Enter') sendTypedCommandToLluvia()" />
           <button class="btn-action btn-blue" style="width:auto; padding:0 12px;" onclick="sendTypedCommandToLluvia()">Enviar</button>
         </div>
         <div id="lluviaLogContainer"></div>
@@ -1116,7 +1191,7 @@
     <section id="tab-ajustes" class="tab-panel">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">👩‍🍳 Perfil, Estilo y Asistente</div>
+          <div class="card-title">👩‍🍳 Perfil, Estilo y Temperatura</div>
         </div>
         <div class="form-grid">
           <div class="form-group">
@@ -1127,16 +1202,44 @@
             <label>Nombre de tu Asistente</label>
             <input type="text" id="cfgAssistantName" placeholder="Lluvia" onchange="saveGeneralConfig()" />
           </div>
-          <div class="form-group full">
+          <div class="form-group">
             <label>Color / Estilo visual</label>
             <select id="cfgThemeMode" onchange="saveGeneralConfig()">
               <option value="navy">🔵 Azul Marino Profundo</option>
-              <option value="pink">🍷 Vino / Ciruela Oscuro</option>
+              <option value="lluvia">🌧️ Azul Lluvia (Pizarra)</option>
             </select>
+          </div>
+          <div class="form-group">
+            <label>Temp. Máxima Congelador (°C)</label>
+            <input type="number" step="0.5" id="cfgMaxFreezerTemp" placeholder="-15" onchange="saveGeneralConfig()" />
           </div>
           <div class="form-group full">
             <label>Logo personalizado (encabezado y PDF)</label>
             <input type="file" accept="image/*" onchange="handleLogoUpload(event)" style="font-size:13px;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BOSS PIN & NAME CONFIGURATION (VISIBLE TO BOSS SO SHE CAN CHANGE HER OWN PIN!) -->
+      <div class="card" id="settingsBossPinCard">
+        <div class="card-header">
+          <div class="card-title">🔐 Clave y Perfil Vista Jefatura</div>
+          <span class="badge">Jefatura</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:0;">
+          Personaliza el nombre de jefatura y cambia la clave por defecto (<code>1234</code>). Al guardar una nueva clave, la anterior deja de funcionar en todos los dispositivos.
+        </p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombre Jefatura</label>
+            <input type="text" id="cfgBossName" placeholder="Paola" />
+          </div>
+          <div class="form-group">
+            <label>Nueva Clave Jefatura</label>
+            <input type="tel" maxlength="8" id="cfgBossPin" placeholder="Nueva clave..." />
+          </div>
+          <div class="form-group full">
+            <button class="btn-action btn-primary" style="height:40px;" onclick="updateBossPinAndName()">🔐 Guardar Nombre y Nueva Clave Jefatura</button>
           </div>
         </div>
       </div>
@@ -1148,29 +1251,9 @@
           <button class="btn-action btn-primary" style="width:auto; padding:6px 12px;" onclick="addNewStaffProfile()">+ Cocinera</button>
         </div>
         <p style="font-size:12px; color:var(--muted); margin-top:0;">
-          Configura las tarjetas rápidas de inicio. El PIN personal de 4 dígitos es opcional (déjalo vacío para acceso directo de 1 toque).
+          Configura las tarjetas rápidas de inicio. El PIN personal de 4 dígitos es opcional (déjalo vacío para acceso directo).
         </p>
         <div id="settingsStaffContainer"></div>
-      </div>
-
-      <!-- BOSS PIN CONFIGURATION -->
-      <div class="card" id="settingsBossPinCard">
-        <div class="card-header">
-          <div class="card-title">🔐 Acceso Vista Jefatura (Solo Lectura)</div>
-          <span class="badge">PIN</span>
-        </div>
-        <p style="font-size:12px; color:var(--muted); margin-top:0;">
-          Define el código numérico que pedirá al entrar en <b>Vista Jefatura</b>. Se sincroniza con la nube.
-        </p>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>PIN Vista Jefatura</label>
-            <input type="tel" maxlength="8" id="cfgBossPin" placeholder="1234" onchange="saveGeneralConfig(true)" />
-          </div>
-          <div class="form-group" style="justify-content:flex-end;">
-            <button class="btn-action btn-primary" style="height:40px;" onclick="saveGeneralConfig(true)">💾 Guardar PIN</button>
-          </div>
-        </div>
       </div>
 
       <div class="card">
@@ -1218,7 +1301,7 @@
 
   </main>
 
-  <!-- FLOATING VECTOR DOCK FOR LLUVIA -->
+  <!-- FLOATING VECTOR DOCK FOR LLUVIA (ACTIVE FOR BOTH STAFF & BOSS CONSULTATION) -->
   <div class="voice-dock">
     <button id="voiceHelpBtn" onclick="openVoiceGuideModal()" title="Ver frases que entiende Lluvia">?</button>
     <button id="voiceFab" title="Hablar con Lluvia" aria-label="Hablar con Lluvia">
@@ -1261,6 +1344,31 @@
     </button>
   </nav>
 
+  <!-- MODAL: FREEZER TEMPERATURE LOG -->
+  <div id="freezerTempModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-title">
+        <span>❄️ Temperatura del Congelador</span>
+        <button onclick="closeModal('freezerTempModal')" style="background:none;border:none;font-size:18px;color:var(--text);">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">
+        Control recomendado cada 4 horas (ej. 08:00, 12:00, 16:00, 20:00). Se registrará la hora actual automáticamente.
+      </p>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label>Temperatura medida (°C)</label>
+        <input type="number" step="0.5" id="freezerTempInput" placeholder="-18" onkeydown="if(event.key==='Enter') saveFreezerTemp()" />
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Observación (opcional)</label>
+        <input type="text" id="freezerTempNoteInput" placeholder="Ej: Puerta bien cerrada, sin escarcha" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-action btn-gray" style="flex:1;" onclick="closeModal('freezerTempModal')">Cancelar</button>
+        <button class="btn-action btn-primary" style="flex:1;" onclick="saveFreezerTemp()">Guardar °C</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: UNIFIED PIN ENTRY (BOSS OR STAFF WITH PIN) -->
   <div id="pinAuthModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:360px;">
@@ -1272,11 +1380,11 @@
         Ingresa tu código para iniciar sesión. Una vez dentro, tu sesión quedará abierta hasta que confirmes salir.
       </p>
       <div class="form-group" style="margin-bottom:12px;">
-        <label>PIN de acceso</label>
+        <label>Clave de acceso</label>
         <input type="password" inputmode="numeric" maxlength="8" id="pinAuthInput" placeholder="••••" onkeydown="if(event.key==='Enter') submitPinAuth()" />
       </div>
       <div id="pinAuthError" style="display:none; color:var(--danger); font-size:12px; font-weight:700; margin-bottom:10px;">
-        PIN incorrecto. Intenta nuevamente.
+        Clave incorrecta. Intenta nuevamente.
       </div>
       <div style="display:flex; gap:8px;">
         <button class="btn-action btn-gray" style="flex:1;" onclick="closeModal('pinAuthModal')">Cancelar</button>
@@ -1285,7 +1393,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LOGOUT CONFIRMATION (PREVENTS ACCIDENTAL EXIT & RE-ENTERING PIN) -->
+  <!-- MODAL: LOGOUT CONFIRMATION -->
   <div id="logoutConfirmModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:380px;">
       <div class="modal-title">
@@ -1327,13 +1435,10 @@
         <span>💧 Conversar con Lluvia</span>
         <button onclick="closeModal('voiceGuideModal')" style="background:none;border:none;font-size:18px;color:var(--text);">✕</button>
       </div>
-      <p style="font-size:12px; color:var(--muted); margin-top:0;">Háblale de forma natural, como a una compañera de cocina:</p>
-      <div class="voice-example-item"><b>📊 Ventas y estado del día:</b><br>"¿Cuánto hemos vendido?" (enumera cada producto)<br>"¿Cómo va el día?" · "¿Qué está bajo?"</div>
-      <div class="voice-example-item"><b>📦 Comandas naturales y de corrido:</b><br>"Hoy vendí dos vacunos, una mechada y tres hotcakes"<br>"Acabo de sacar un salmón en frío"</div>
-      <div class="voice-example-item"><b>➕ Crear producto nuevo (se suma al vocabulario):</b><br>"Agrega un producto nuevo llamado Churrasco con 15 descongelados"<br>"Crea producto Reineta de 200 gramos con 10 porciones"</div>
-      <div class="voice-example-item"><b>📝 Notas del turno:</b><br>"Haz una nota: pedir más pan" · "Agrega una nota que faltan servilletas"</div>
-      <div class="voice-example-item"><b>🔄 Corregir sobre la marcha:</b><br>"No, perdón, eran tres vacunos" o "Deshacer"</div>
-      <div class="voice-example-item"><b>📋 Conteo físico y descongelar:</b><br>"Quedan 12 vacunos descongelados" · "¿Cuánto vacuno me queda?"<br>"Saqué 5 vacunos del congelador" · "Merma 2 huevos"</div>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">Pregúntale o pídele cosas de forma natural:</p>
+      <div class="voice-example-item"><b>👁️ Resúmenes (Cocineras y Jefatura):</b><br>"¿Cómo va el día?" · "Dame un resumen de la hoja"<br>"¿Cuánto se ha vendido?" · "¿Qué queda poco?"<br>"¿Cuánto queda de vacuno?" · "¿Cómo está la temperatura?"</div>
+      <div class="voice-example-item"><b>📦 Comandas en cocina (Solo Cocineras):</b><br>"Hoy vendí dos vacunos, una mechada y tres hotcakes"<br>"Saqué 5 vacunos del congelador"</div>
+      <div class="voice-example-item"><b>❄️ Temperatura y notas (Solo Cocineras):</b><br>"Temperatura congelador menos 18"<br>"Haz una nota: pedir más pan" · "Deshacer"</div>
       <button class="btn-action btn-primary" style="width:100%; margin-top:6px;" onclick="closeModal('voiceGuideModal')">¡Entendido!</button>
     </div>
   </div>
@@ -1418,22 +1523,22 @@
     </div>
   </div>
 
-  <!-- MODAL: NATIVE MOBILE PDF / PRINT PREVIEW -->
+  <!-- MODAL: DIRECT PDF DOWNLOAD & PRINT PREVIEW -->
   <div id="pdfPrintModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:740px;">
       <div class="modal-title no-print">
-        <span>📄 Vista Previa Informe PDF</span>
+        <span>📄 Informe PDF del Día</span>
         <button onclick="closeModal('pdfPrintModal')" style="background:none;border:none;font-size:18px;color:var(--text);">✕</button>
       </div>
       <div class="no-print" style="display:flex; gap:8px; margin-bottom:12px;">
-        <button class="btn-action btn-primary" style="flex:1;" onclick="window.print()">🖨️ Guardar PDF / Imprimir</button>
-        <button class="btn-action btn-gray" onclick="closeModal('pdfPrintModal')">Cerrar</button>
+        <button id="btnDownloadDirectPdf" class="btn-action btn-primary" style="flex:1;" onclick="downloadDirectPDF()">⬇️ Descargar Archivo PDF</button>
+        <button class="btn-action btn-gray" style="width:auto; padding:0 12px;" onclick="window.print()">🖨️ Imprimir</button>
       </div>
       <div id="pdfPreviewContent" style="background:#ffffff; color:#111827; padding:16px; border-radius:12px; border:1px solid #e5e7eb;"></div>
     </div>
   </div>
   <script>
-    const STORAGE_KEY = "facilstock_v4_prod";
+    const STORAGE_KEY = "facilstock_v5_prod";
 
     const DEFAULT_PRODUCTS = [
       { id: "vacuno", name: "Vacuno", unit: "porciones", portionGrams: 160, hasFrozen: true, minStock: 8, aliases: ["vacuno", "vacunos", "carne", "carnes", "lomo", "bistec"] },
@@ -1445,7 +1550,7 @@
     ];
 
     const DEFAULT_STAFF = [
-      { id: "staff_1", name: "Rocío", color: "#5c1635", pin: "" },
+      { id: "staff_1", name: "Rocío", color: "#1e3a5f", pin: "" },
       { id: "staff_2", name: "Camila", color: "#102a4c", pin: "" }
     ];
 
@@ -1461,6 +1566,7 @@
       "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5,
       "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
       "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15,
+      "dieciseis": 16, "diecisiete": 17, "dieciocho": 18, "diecinueve": 19,
       "veinte": 20, "treinta": 30, "medio": 0.5, "media": 0.5
     };
 
@@ -1468,11 +1574,13 @@
       config: {
         businessName: "Mi Cocina",
         assistantName: "Lluvia",
-        theme: "navy",
+        theme: "navy", // "navy" | "lluvia"
         logoDataUrl: "",
         firebaseUrl: "",
         kitchenRoom: "cocina-1",
+        bossName: "Paola",
         bossPin: "1234",
+        maxFreezerTemp: -15,
         staffProfiles: JSON.parse(JSON.stringify(DEFAULT_STAFF)),
         products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS))
       },
@@ -1500,6 +1608,7 @@
     let recognition = null;
     let isListening = false;
     let cloudPollTimer = null;
+    let tempAlertTimer = null;
 
     function getTodayISO() {
       const d = new Date();
@@ -1551,6 +1660,9 @@
         console.warn("Error leyendo almacenamiento local:", e);
       }
 
+      if (appState.config.theme === "pink") appState.config.theme = "lluvia";
+      if (!appState.config.bossName) appState.config.bossName = "Paola";
+      if (typeof appState.config.maxFreezerTemp !== "number") appState.config.maxFreezerTemp = -15;
       if (!Array.isArray(appState.config.staffProfiles) || !appState.config.staffProfiles.length) {
         appState.config.staffProfiles = JSON.parse(JSON.stringify(DEFAULT_STAFF));
       }
@@ -1610,6 +1722,7 @@
           eggBreakdown: { revueltos: 0, paila: 0, omelette: 0, adicional: 0 },
           mermas: [],
           notes: [],
+          freezerTemps: [], // { timestamp, time, temp, note, user, shift }
           handoffs: { AM: null, PM: null, FULL: null }
         };
       } else {
@@ -1618,6 +1731,7 @@
         if (!day.eggBreakdown) day.eggBreakdown = { revueltos: 0, paila: 0, omelette: 0, adicional: 0 };
         if (!Array.isArray(day.mermas)) day.mermas = [];
         if (!Array.isArray(day.notes)) day.notes = [];
+        if (!Array.isArray(day.freezerTemps)) day.freezerTemps = [];
         if (!day.handoffs) day.handoffs = { AM: null, PM: null, FULL: null };
 
         appState.config.products.forEach(p => {
@@ -1634,6 +1748,21 @@
       return ensureDayRecord(appState.session.workingDate);
     }
 
+    /* ================= VOICE SYNTHESIS (LLUVIA SPEAKS TO BOSS/STAFF) ================= */
+    function speakLluviaReply(text) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "es-CL";
+        utter.rate = 1.02;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Silent fallback if browser blocks autoplay speech
+      }
+    }
+
     /* ================= ENTRY GATE, PERSONAL PROFILES & PIN AUTH ================= */
     function renderEntryGate() {
       const overlay = document.getElementById("entryGateOverlay");
@@ -1646,7 +1775,6 @@
       document.getElementById("gateStep2").style.display = "none";
       document.getElementById("gateBusinessSub").textContent = `${appState.config.businessName} · Toca tu perfil y elige jornada`;
 
-      // Show latest relay note if available
       const day = getCurrentDay();
       const relayBanner = document.getElementById("gateRelayBanner");
       const lastNote = day.notes.length ? day.notes[day.notes.length - 1] : null;
@@ -1669,7 +1797,7 @@
         const lockIcon = p.pin ? " 🔒" : "";
         return `
           <button class="profile-card-btn ${isSel ? "selected" : ""}" onclick="selectGateProfile('${p.id}')">
-            <div class="profile-avatar" style="background:${p.color || "#5c1635"};">${escapeHtml(initial)}</div>
+            <div class="profile-avatar" style="background:${p.color || "#1e3a5f"};">${escapeHtml(initial)}</div>
             <div style="min-width:0;">
               <div style="font-weight:800; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}${lockIcon}</div>
               <div style="font-size:11px; color:var(--muted);">Cocinera</div>
@@ -1730,8 +1858,9 @@
       inputEl.value = "";
 
       if (role === "BOSS") {
-        titleEl.textContent = "🔐 Vista Jefatura (Solo Lectura)";
-        descEl.textContent = "Ingresa el PIN de supervisión. Tu sesión quedará abierta hasta que confirmes salir.";
+        const bossName = appState.config.bossName || "Paola";
+        titleEl.textContent = `🔐 Vista Jefatura (${bossName})`;
+        descEl.textContent = "Ingresa tu clave de jefatura. Tu sesión quedará abierta hasta que confirmes salir.";
       } else {
         titleEl.textContent = `🔐 PIN de ${appState.session.operatorName}`;
         descEl.textContent = "Ingresa tu PIN personal para abrir tu turno.";
@@ -1752,16 +1881,20 @@
           return;
         }
         closeModal("pinAuthModal");
+        const bossName = appState.config.bossName || "Paola";
         appState.session.loggedIn = true;
         appState.session.role = "BOSS";
-        appState.session.operatorName = "Jefatura";
+        appState.session.operatorName = bossName;
         appState.session.shift = "SUPERVISION";
         saveState(false);
         document.getElementById("entryGateOverlay").style.display = "none";
         applyRoleUI();
         renderAll();
-        syncFromCloud(true);
-        showToast("👁️ Vista Jefatura activa (Modo Solo Lectura)");
+        syncFromCloud(false);
+
+        const welcomeMsg = `Hola ${bossName}, vamos a revisar el día.`;
+        showToast(`💧 ${welcomeMsg}`);
+        speakLluviaReply(welcomeMsg);
       } else {
         const prof = appState.config.staffProfiles.find(p => p.id === pendingAuth.staffId);
         const expected = prof ? String(prof.pin || "").trim() : "";
@@ -1838,7 +1971,7 @@
 
     function requestLogoutConfirmation() {
       const label = isBossMode()
-        ? "Vista Jefatura (Solo Lectura)"
+        ? `${appState.config.bossName || "Paola"} · Vista Jefatura`
         : `${appState.session.operatorName} (${appState.session.shift === "FULL" ? "Día Completo" : "Turno " + appState.session.shift})`;
       document.getElementById("logoutConfirmText").innerHTML =
         `Estás dentro como <b>${escapeHtml(label)}</b>.<br><br>¿Confirmas que deseas cerrar esta sesión para cambiar de usuario o salir?`;
@@ -1864,10 +1997,10 @@
 
     /* ================= ROLE & THEME APPLICATION ================= */
     function applyTheme() {
-      const isWine = appState.config.theme === "pink";
-      document.body.classList.toggle("pink", isWine);
+      const isLluvia = appState.config.theme === "lluvia";
+      document.body.classList.toggle("lluvia", isLluvia);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute("content", isWine ? "#5c1635" : "#102a4c");
+      if (metaTheme) metaTheme.setAttribute("content", isLluvia ? "#1e3a5f" : "#102a4c");
     }
 
     function applyRoleUI() {
@@ -1875,11 +2008,121 @@
       document.getElementById("quickShiftSwitcher").style.display = isBossMode() ? "none" : "inline-flex";
     }
 
+    /* ================= FREEZER TEMPERATURE CONTROL (EVERY 4 HOURS) ================= */
+    function openFreezerTempModal() {
+      if (isBossMode()) return;
+      document.getElementById("freezerTempInput").value = "";
+      document.getElementById("freezerTempNoteInput").value = "";
+      document.getElementById("freezerTempModal").classList.add("open");
+      setTimeout(() => document.getElementById("freezerTempInput").focus(), 120);
+    }
+
+    function saveFreezerTemp(spokenTemp = null, spokenNote = "") {
+      if (isBossMode()) return;
+      const rawVal = spokenTemp !== null ? spokenTemp : parseFloat(document.getElementById("freezerTempInput").value);
+      if (isNaN(rawVal)) {
+        showToast("⚠️ Ingresa un número válido en °C (ej: -18).");
+        return;
+      }
+      const note = spokenTemp !== null ? spokenNote : (document.getElementById("freezerTempNoteInput").value || "").trim();
+      const day = getCurrentDay();
+      day.freezerTemps.push({
+        timestamp: Date.now(),
+        time: getNowTimeStr(),
+        temp: Math.round(rawVal * 10) / 10,
+        note,
+        user: appState.session.operatorName,
+        shift: appState.session.shift
+      });
+      day.updatedAt = Date.now();
+      closeModal("freezerTempModal");
+      saveState(true);
+      renderFreezerTempSection();
+      renderSummary();
+
+      const maxSafe = Number(appState.config.maxFreezerTemp ?? -15);
+      const isHigh = rawVal > maxSafe;
+      const msg = isHigh
+        ? `⚠️ ALERTA: Congelador en ${formatNum(rawVal)} °C (sobre ${formatNum(maxSafe)} °C)`
+        : `❄️ Temperatura registrada: ${formatNum(rawVal)} °C a las ${getNowTimeStr()}`;
+      showToast(msg);
+      return msg;
+    }
+
+    function getFreezerTempEvaluation() {
+      const day = getCurrentDay();
+      const logs = day.freezerTemps || [];
+      const maxSafe = Number(appState.config.maxFreezerTemp ?? -15);
+      const isToday = appState.session.workingDate === getTodayISO();
+
+      if (!logs.length) {
+        return {
+          status: isToday ? "overdue" : "normal",
+          message: isToday
+            ? "⏰ Pendiente: Aún no se toma la temperatura del congelador hoy (control cada 4 hrs)."
+            : "Sin registros de temperatura en esta fecha.",
+          logs
+        };
+      }
+
+      const last = logs[logs.length - 1];
+      const elapsedMs = Date.now() - Number(last.timestamp || 0);
+      const fourHoursMs = 4 * 60 * 60 * 1000;
+      const isHigh = Number(last.temp) > maxSafe;
+      const isOverdue = isToday && elapsedMs >= fourHoursMs;
+
+      if (isHigh) {
+        return {
+          status: "danger",
+          message: `🚨 ALERTA TÉRMICA: Última toma ${formatNum(last.temp)} °C (${last.time}) supera el máximo seguro (${formatNum(maxSafe)} °C).`,
+          logs
+        };
+      }
+      if (isOverdue) {
+        const hrs = Math.floor(elapsedMs / (60 * 60 * 1000));
+        return {
+          status: "overdue",
+          message: `⏰ Han pasado más de ${hrs} hrs desde la última toma (${last.time} · ${formatNum(last.temp)} °C). Toca registrar nueva medición.`,
+          logs
+        };
+      }
+
+      const remainingMins = Math.max(1, Math.round((fourHoursMs - elapsedMs) / 60000));
+      const remH = Math.floor(remainingMins / 60);
+      const remM = remainingMins % 60;
+      return {
+        status: "ok",
+        message: isToday
+          ? `✅ En rango: ${formatNum(last.temp)} °C (${last.time} · ${last.user}). Próximo control en ~${remH}h ${remM}m.`
+          : `✅ Último registro del día: ${formatNum(last.temp)} °C (${last.time} · ${last.user}).`,
+        logs
+      };
+    }
+
+    function renderFreezerTempSection() {
+      const evalData = getFreezerTempEvaluation();
+      const maxSafe = Number(appState.config.maxFreezerTemp ?? -15);
+      const card = document.getElementById("freezerTempCard");
+      const statusEl = document.getElementById("freezerTempStatusText");
+      const chipsEl = document.getElementById("freezerTempChipsStock");
+
+      card.classList.remove("temp-overdue", "temp-danger");
+      if (evalData.status === "overdue") card.classList.add("temp-overdue");
+      if (evalData.status === "danger") card.classList.add("temp-danger");
+
+      statusEl.textContent = evalData.message;
+      chipsEl.innerHTML = evalData.logs.map(item => {
+        const high = Number(item.temp) > maxSafe;
+        return `<span class="temp-chip ${high ? "high" : ""}">${escapeHtml(item.time)} · <b>${formatNum(item.temp)}°C</b> (${escapeHtml(item.user)})</span>`;
+      }).join("");
+    }
+
     /* ================= RENDERING ================= */
     function renderAll() {
       applyTheme();
       applyRoleUI();
       renderHeaderAndOperatorBar();
+      renderFreezerTempSection();
       renderStockList();
       renderSummary();
       renderStats();
@@ -1887,7 +2130,7 @@
     }
 
     function renderHeaderAndOperatorBar() {
-      const { businessName, logoDataUrl } = appState.config;
+      const { businessName, logoDataUrl, bossName } = appState.config;
       const { workingDate, operatorName, shift } = appState.session;
 
       document.getElementById("headerSub").textContent = `${businessName} · ${workingDate}`;
@@ -1898,7 +2141,7 @@
 
       const badge = document.getElementById("activeShiftBadge");
       if (isBossMode()) {
-        badge.textContent = "👁️ JEFATURA (SOLO LECTURA)";
+        badge.textContent = `👁️ ${bossName || "Paola"} · JEFATURA`;
         document.getElementById("activeUserLabel").textContent = "Salir";
       } else {
         const shiftIcon = shift === "AM" ? "☀️ AM" : shift === "PM" ? "🌙 PM" : "🕒 DÍA";
@@ -2334,7 +2577,6 @@
       const scope = appState.session.reportScope;
       const myShift = appState.session.shift;
 
-      // Turn status cards
       const hAM = day.handoffs?.AM;
       const hPM = day.handoffs?.PM;
       const hFULL = day.handoffs?.FULL;
@@ -2355,9 +2597,10 @@
 
       document.getElementById("summaryTableBody").innerHTML = appState.config.products.map(p => {
         const st = day.stock[p.id] || { initDesc: 0, soldAM: 0, soldPM: 0, soldFULL: 0, merma: 0, desc: 0, cong: 0 };
-        const amVal = Number(st.soldAM || 0) + (Number(st.soldFULL || 0) > 0 && myShift === "FULL" ? Number(st.soldFULL) : 0);
         const pmVal = Number(st.soldPM || 0);
-        const showAM = scope === "ALL" || myShift === "AM" || myShift === "FULL" ? formatNum(Number(st.soldAM || 0) + (myShift === "FULL" ? Number(st.soldFULL || 0) : 0)) : "—";
+        const showAM = scope === "ALL" || myShift === "AM" || myShift === "FULL"
+          ? formatNum(Number(st.soldAM || 0) + Number(st.soldFULL || 0))
+          : "—";
         const showPM = scope === "ALL" || myShift === "PM" ? formatNum(pmVal) : "—";
         const isLow = Number(st.desc) <= Number(p.minStock || 0);
 
@@ -2378,6 +2621,28 @@
       document.getElementById("eggBreakdownBox").innerHTML =
         `<b>🥚 Desglose huevos hoy:</b> Revueltos: <b>${eb.revueltos || 0}</b> · Paila: <b>${eb.paila || 0}</b> · Omelette: <b>${eb.omelette || 0}</b> · Adicional: <b>${eb.adicional || 0}</b>`;
 
+      // Freezer Temperature Sanitary List
+      const temps = day.freezerTemps || [];
+      const maxSafe = Number(appState.config.maxFreezerTemp ?? -15);
+      document.getElementById("tempCountBadge").textContent = temps.length;
+      const tempListEl = document.getElementById("summaryTempList");
+      if (!temps.length) {
+        tempListEl.innerHTML = "Sin mediciones de temperatura registradas hoy.";
+      } else {
+        tempListEl.innerHTML = temps.map(t => {
+          const isHigh = Number(t.temp) > maxSafe;
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px dashed var(--border);">
+              <div>
+                <strong style="color:${isHigh ? "var(--danger)" : "var(--text)"};">${formatNum(t.temp)} °C ${isHigh ? "⚠️ ALTA" : "✅"}</strong>
+                · <span style="color:var(--muted);">${escapeHtml(t.time)} · ${escapeHtml(t.user)} (${escapeHtml(t.shift)})</span>
+                ${t.note ? `<div style="font-size:11px; color:var(--muted);">${escapeHtml(t.note)}</div>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
       // Mermas list
       document.getElementById("mermaCountBadge").textContent = day.mermas.length;
       const mermaContainer = document.getElementById("mermaListContainer");
@@ -2395,7 +2660,7 @@
         `).join("");
       }
 
-      // Notes list with Edit / Delete buttons (hidden in Boss mode via CSS & RBAC)
+      // Notes list
       const notesContainer = document.getElementById("notesListContainer");
       if (!day.notes.length) {
         notesContainer.innerHTML = `<span style="color:var(--muted);">No hay notas registradas hoy.</span>`;
@@ -2466,16 +2731,17 @@
       `).join("");
     }
 
-    /* ================= SETTINGS & STAFF PROFILES ================= */
+    /* ================= SETTINGS & BOSS PASSWORD CHANGE ================= */
     function renderSettings() {
       document.getElementById("cfgBusinessName").value = appState.config.businessName || "";
       document.getElementById("cfgAssistantName").value = appState.config.assistantName || "Lluvia";
       document.getElementById("cfgThemeMode").value = appState.config.theme || "navy";
+      document.getElementById("cfgMaxFreezerTemp").value = appState.config.maxFreezerTemp ?? -15;
       document.getElementById("cfgFirebaseUrl").value = appState.config.firebaseUrl || "";
       document.getElementById("cfgKitchenRoom").value = appState.config.kitchenRoom || "cocina-1";
-      document.getElementById("cfgBossPin").value = appState.config.bossPin || "1234";
+      document.getElementById("cfgBossName").value = appState.config.bossName || "Paola";
+      document.getElementById("cfgBossPin").value = "";
 
-      // Staff profiles editor
       const staffContainer = document.getElementById("settingsStaffContainer");
       staffContainer.innerHTML = appState.config.staffProfiles.map((sp, idx) => `
         <div style="display:grid; grid-template-columns:1fr 95px 38px; gap:6px; align-items:center; margin-bottom:8px;">
@@ -2485,7 +2751,6 @@
         </div>
       `).join("");
 
-      // Products editor
       const prodContainer = document.getElementById("settingsProductsContainer");
       prodContainer.innerHTML = appState.config.products.map((p, idx) => `
         <div style="border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:8px; background:var(--bg);">
@@ -2499,9 +2764,54 @@
       `).join("");
     }
 
+    async function updateBossPinAndName() {
+      const newBossName = (document.getElementById("cfgBossName").value || "").trim() || "Paola";
+      const newBossPin = (document.getElementById("cfgBossPin").value || "").trim();
+
+      appState.config.bossName = newBossName;
+      if (newBossPin) {
+        if (newBossPin.length < 4) {
+          showToast("⚠️ La nueva clave debe tener al menos 4 dígitos.");
+          return;
+        }
+        appState.config.bossPin = newBossPin;
+      }
+
+      if (isBossMode()) {
+        appState.session.operatorName = newBossName;
+      }
+
+      saveState(false);
+      renderHeaderAndOperatorBar();
+      document.getElementById("cfgBossPin").value = "";
+
+      // Push bossPin & bossName explicitly to Firebase meta even when in Boss Mode
+      const urlMeta = getFirebaseEndpoint("meta");
+      if (urlMeta) {
+        try {
+          await fetch(urlMeta, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              bossName: appState.config.bossName,
+              bossPin: appState.config.bossPin
+            })
+          });
+        } catch (e) {
+          console.warn("Error sincronizando clave de jefatura:", e);
+        }
+      } else if (!isBossMode()) {
+        pushLiveStateToCloud();
+      }
+
+      showToast(newBossPin
+        ? `🔐 Clave de ${newBossName} actualizada. La clave anterior ya no funciona.`
+        : `✅ Nombre de jefatura actualizado a ${newBossName}.`);
+    }
+
     function addNewStaffProfile() {
       if (isBossMode()) return;
-      const colors = ["#5c1635", "#102a4c", "#059669", "#b45309", "#4338ca"];
+      const colors = ["#1e3a5f", "#102a4c", "#059669", "#b45309", "#4338ca"];
       const nextColor = colors[appState.config.staffProfiles.length % colors.length];
       appState.config.staffProfiles.push({
         id: "staff_" + Date.now(),
@@ -2527,22 +2837,19 @@
       renderSettings();
     }
 
-    function saveGeneralConfig(notifyPin = false) {
+    function saveGeneralConfig() {
       appState.config.businessName = (document.getElementById("cfgBusinessName").value || "").trim() || "Mi Cocina";
       appState.config.assistantName = (document.getElementById("cfgAssistantName").value || "").trim() || "Lluvia";
       appState.config.theme = document.getElementById("cfgThemeMode").value || "navy";
+      const parsedTemp = parseFloat(document.getElementById("cfgMaxFreezerTemp").value);
+      if (!isNaN(parsedTemp)) appState.config.maxFreezerTemp = parsedTemp;
       appState.config.firebaseUrl = (document.getElementById("cfgFirebaseUrl").value || "").trim().replace(/\/+$/, "");
       appState.config.kitchenRoom = (document.getElementById("cfgKitchenRoom").value || "").trim() || "cocina-1";
-
-      if (!isBossMode()) {
-        const newPin = (document.getElementById("cfgBossPin").value || "").trim();
-        if (newPin) appState.config.bossPin = newPin;
-      }
 
       saveState(true);
       applyTheme();
       renderHeaderAndOperatorBar();
-      if (notifyPin) showToast("🔐 PIN de Jefatura guardado y sincronizado.");
+      renderFreezerTempSection();
     }
 
     function handleLogoUpload(event) {
@@ -2592,7 +2899,7 @@
       renderAll();
     }
 
-    /* ================= FIREBASE CLOUD SYNC (COLLISION-FREE) ================= */
+    /* ================= FIREBASE CLOUD SYNC ================= */
     function getFirebaseEndpoint(path) {
       const base = (appState.config.firebaseUrl || "").trim().replace(/\/+$/, "");
       const room = encodeURIComponent((appState.config.kitchenRoom || "cocina-1").trim());
@@ -2608,7 +2915,6 @@
     }
 
     async function pushLiveStateToCloud() {
-      // STRICT RBAC: Boss mode never writes to Firebase
       if (isBossMode()) return;
       const date = appState.session.workingDate;
       const urlLive = getFirebaseEndpoint(`live/${date}`);
@@ -2635,7 +2941,9 @@
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            bossName: appState.config.bossName,
             bossPin: appState.config.bossPin,
+            maxFreezerTemp: appState.config.maxFreezerTemp,
             staffProfiles: appState.config.staffProfiles,
             products: appState.config.products,
             businessName: appState.config.businessName
@@ -2663,7 +2971,9 @@
         const remoteLive = resLive.ok ? await resLive.json() : null;
 
         if (remoteMeta) {
+          if (remoteMeta.bossName) appState.config.bossName = remoteMeta.bossName;
           if (remoteMeta.bossPin) appState.config.bossPin = remoteMeta.bossPin;
+          if (typeof remoteMeta.maxFreezerTemp === "number") appState.config.maxFreezerTemp = remoteMeta.maxFreezerTemp;
           if (Array.isArray(remoteMeta.staffProfiles) && remoteMeta.staffProfiles.length) {
             appState.config.staffProfiles = remoteMeta.staffProfiles;
           }
@@ -2699,15 +3009,21 @@
       if (!isBossMode()) await pushLiveStateToCloud();
     }
 
-    /* ================= LLUVIA VOICE & NLP ASSISTANT ================= */
+    /* ================= LLUVIA VOICE & CONSULTATION ASSISTANT (STAFF + BOSS) ================= */
     function initVoiceAssistant() {
       const fab = document.getElementById("voiceFab");
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
         fab.onclick = () => {
-          switchTab("resumen");
-          document.getElementById("lluviaTextCommandInput")?.focus();
-          showToast("💬 Usa el cuadro de texto de Lluvia en Resumen.");
+          if (isBossMode()) {
+            const summaryReply = buildExecutiveDaySummary();
+            showToast(`💧 ${summaryReply}`);
+            speakLluviaReply(summaryReply);
+          } else {
+            switchTab("resumen");
+            document.getElementById("lluviaTextCommandInput")?.focus();
+            showToast("💬 Usa el cuadro de texto de Lluvia en Resumen.");
+          }
         };
         return;
       }
@@ -2740,29 +3056,139 @@
       };
 
       fab.onclick = () => {
-        if (isBossMode()) return;
         if (isListening) recognition.stop();
         else recognition.start();
       };
     }
 
     function parseSpokenQuantity(segment) {
-      const numMatch = segment.match(/(\d+(?:[.,]\d+)?)/);
-      if (numMatch) return parseFloat(numMatch[1].replace(",", "."));
+      const isNegative = /\b(menos|-)\b/.test(segment);
+      const numMatch = segment.match(/(-?\d+(?:[.,]\d+)?)/);
+      if (numMatch) {
+        const val = parseFloat(numMatch[1].replace(",", "."));
+        return isNegative && val > 0 ? -val : val;
+      }
       for (const [word, val] of Object.entries(SPANISH_NUMBERS)) {
         const rx = new RegExp(`\\b${word}\\b`, "i");
-        if (rx.test(segment)) return val;
+        if (rx.test(segment)) return isNegative ? -val : val;
       }
       return 1;
     }
 
+    function buildExecutiveDaySummary() {
+      const day = getCurrentDay();
+      let totalSold = 0;
+      const salesList = [];
+      const lowList = [];
+
+      appState.config.products.forEach(p => {
+        const st = day.stock[p.id];
+        const sold = Number(st.soldAM || 0) + Number(st.soldPM || 0) + Number(st.soldFULL || 0);
+        totalSold += sold;
+        if (sold > 0) salesList.push(`${formatNum(sold)} ${p.name}`);
+        if (Number(st.desc) <= Number(p.minStock || 0)) {
+          lowList.push(`${p.name} (${formatNum(st.desc)} listos)`);
+        }
+      });
+
+      const temps = day.freezerTemps || [];
+      const tempPart = temps.length
+        ? `Última temperatura congelador: ${formatNum(temps[temps.length - 1].temp)} grados a las ${temps[temps.length - 1].time}.`
+        : "Aún no hay registro de temperatura del congelador hoy.";
+
+      const salesPart = salesList.length
+        ? `Se han vendido ${formatNum(totalSold)} unidades en total: ${salesList.join(", ")}.`
+        : "Todavía no se registran ventas hoy.";
+
+      const lowPart = lowList.length
+        ? `Alerta de stock bajo en: ${lowList.join(", ")}.`
+        : "Todo el inventario está sobre el mínimo.";
+
+      const mermaPart = day.mermas.length ? `Hay ${day.mermas.length} mermas registradas.` : "";
+
+      return `${salesPart} ${lowPart} ${tempPart} ${mermaPart}`.trim();
+    }
+
     function processVoiceTranscript(rawTranscript, fromText = false) {
-      if (isBossMode()) return;
       const clean = normalizeText(rawTranscript);
       const day = getCurrentDay();
       let reply = "";
 
-      // 1. Undo
+      // === READ-ONLY CONSULTATION INTENTS (AVAILABLE TO BOTH BOSS & STAFF) ===
+      if (clean.includes("como va") || clean.includes("resumen") || clean.includes("hoja")) {
+        reply = buildExecutiveDaySummary();
+        showToast(`💧 ${reply}`);
+        if (isBossMode()) speakLluviaReply(reply);
+        else appendLluviaPrivateLog(rawTranscript, reply);
+        return;
+      }
+
+      if (clean.includes("cuanto se ha vendido") || clean.includes("cuanto hemos vendido") || clean.includes("ventas")) {
+        const parts = appState.config.products.map(p => {
+          const st = day.stock[p.id];
+          const tot = Number(st.soldAM || 0) + Number(st.soldPM || 0) + Number(st.soldFULL || 0);
+          return `${p.name}: ${formatNum(tot)}`;
+        });
+        reply = `Ventas de hoy: ${parts.join(", ")}.`;
+        showToast(`💧 ${reply}`);
+        if (isBossMode()) speakLluviaReply(reply);
+        else appendLluviaPrivateLog(rawTranscript, reply);
+        return;
+      }
+
+      if (clean.includes("queda poco") || clean.includes("esta bajo") || clean.includes("stock bajo") || clean.includes("falta")) {
+        const lows = appState.config.products.filter(p => Number(day.stock[p.id].desc) <= Number(p.minStock || 0));
+        reply = lows.length
+          ? `Queda poco de: ${lows.map(p => `${p.name} (${formatNum(day.stock[p.id].desc)} descongelados)`).join(", ")}.`
+          : "No hay productos bajos en este momento.";
+        showToast(`💧 ${reply}`);
+        if (isBossMode()) speakLluviaReply(reply);
+        else appendLluviaPrivateLog(rawTranscript, reply);
+        return;
+      }
+
+      if (clean.includes("cuanto queda") || clean.includes("cuanto hay")) {
+        const matched = appState.config.products.find(p => {
+          const allNames = [normalizeText(p.name), ...(p.aliases || []).map(normalizeText)];
+          return allNames.some(alias => alias && clean.includes(alias));
+        });
+        if (matched) {
+          const st = day.stock[matched.id];
+          reply = `De ${matched.name} quedan ${formatNum(st.desc)} descongelados${matched.hasFrozen ? ` y ${formatNum(st.cong)} congelados` : ""}.`;
+          showToast(`💧 ${reply}`);
+          if (isBossMode()) speakLluviaReply(reply);
+          else appendLluviaPrivateLog(rawTranscript, reply);
+          return;
+        }
+      }
+
+      if ((clean.includes("como esta") || clean.includes("cual es")) && clean.includes("temperatura")) {
+        const evalT = getFreezerTempEvaluation();
+        reply = evalT.message;
+        showToast(`💧 ${reply}`);
+        if (isBossMode()) speakLluviaReply(reply);
+        else appendLluviaPrivateLog(rawTranscript, reply);
+        return;
+      }
+
+      // === RBAC GUARD: BLOCK ALL WRITE ACTIONS IN BOSS MODE ===
+      if (isBossMode()) {
+        reply = "En Vista Jefatura solo puedo darte resúmenes de ventas, stock bajo o temperatura del congelador.";
+        showToast(`👁️ ${reply}`);
+        speakLluviaReply(reply);
+        return;
+      }
+
+      // === STAFF WRITE ACTIONS BELOW ===
+      // Temperature logging by voice ("temperatura congelador menos 18")
+      if (clean.includes("temperatura") || clean.includes("congelador") && (clean.includes("menos") || clean.includes("grados"))) {
+        const tempVal = parseSpokenQuantity(clean);
+        reply = saveFreezerTemp(tempVal, `Voz (${appState.config.assistantName})`);
+        appendLluviaPrivateLog(rawTranscript, reply);
+        return;
+      }
+
+      // Undo
       if (clean.includes("deshacer") || clean.includes("perdon") || clean.includes("equivoc")) {
         undoLastVoiceAction();
         reply = "Listo, deshice el último movimiento.";
@@ -2770,7 +3196,7 @@
         return;
       }
 
-      // 2. Quick note
+      // Quick note
       if (clean.startsWith("nota") || clean.includes("haz una nota") || clean.includes("agrega una nota") || clean.includes("anota")) {
         const noteText = rawTranscript.replace(/^(haz una nota|agrega una nota|anota|nota)[:\s-]*/i, "").trim();
         if (noteText) {
@@ -2790,28 +3216,7 @@
         }
       }
 
-      // 3. Stock status queries
-      if (clean.includes("cuanto hemos vendido") || clean.includes("como va el dia")) {
-        const summaryParts = appState.config.products.map(p => {
-          const st = day.stock[p.id];
-          const tot = Number(st.soldAM || 0) + Number(st.soldPM || 0) + Number(st.soldFULL || 0);
-          return `${p.name}: ${formatNum(tot)}`;
-        });
-        reply = `Ventas de hoy → ${summaryParts.join(" · ")}`;
-        showToast(`💧 ${reply}`);
-        appendLluviaPrivateLog(rawTranscript, reply);
-        return;
-      }
-
-      if (clean.includes("que esta bajo") || clean.includes("stock bajo")) {
-        const lows = appState.config.products.filter(p => Number(day.stock[p.id].desc) <= Number(p.minStock || 0));
-        reply = lows.length ? `Stock bajo en: ${lows.map(p => p.name).join(", ")}` : "Todo el stock está sobre el mínimo.";
-        showToast(`💧 ${reply}`);
-        appendLluviaPrivateLog(rawTranscript, reply);
-        return;
-      }
-
-      // 4. Thaw / Merma / Physical count / Sales parsing
+      // Thaw / Merma / Physical count / Sales parsing
       const isThaw = clean.includes("saque") || clean.includes("descongel");
       const isMerma = clean.includes("merma") || clean.includes("perdi") || clean.includes("romp");
       const isCount = clean.includes("quedan") || clean.includes("hay ");
@@ -2825,7 +3230,7 @@
           return allNames.some(alias => alias && part.includes(alias));
         });
         if (!matchedProd) return;
-        const qty = parseSpokenQuantity(part);
+        const qty = Math.abs(parseSpokenQuantity(part));
 
         if (isCount) {
           captureUndoSnapshot();
@@ -2863,7 +3268,7 @@
         reply = executed.join(" · ");
         showToast(`💧 ${reply}`);
       } else {
-        reply = "No identifiqué un producto claro. Prueba decir: 'Vendí dos vacunos' o 'Nota: ...'";
+        reply = "No identifiqué un producto claro. Prueba decir: 'Vendí dos vacunos' o 'Temperatura menos 18'.";
         showToast(`💧 ${reply}`);
       }
 
@@ -2871,12 +3276,12 @@
       saveState(false);
     }
 
-    /* ================= WHATSAPP, PDF & BACKUP ================= */
+    /* ================= WHATSAPP, DIRECT PDF DOWNLOAD & BACKUP ================= */
     function shareWhatsAppSummary() {
       const day = getCurrentDay();
       const lines = [
         `*${appState.config.businessName}* · Cuadratura ${appState.session.workingDate}`,
-        `Supervisado/Turno: ${appState.session.operatorName} (${appState.session.shift})`,
+        `Usuario: ${appState.session.operatorName}`,
         ""
       ];
       appState.config.products.forEach(p => {
@@ -2884,6 +3289,12 @@
         const sold = Number(st.soldAM || 0) + Number(st.soldPM || 0) + Number(st.soldFULL || 0);
         lines.push(`• *${p.name}*: Vend ${formatNum(sold)} | Merma ${formatNum(st.merma)} | Desc ${formatNum(st.desc)}${p.hasFrozen ? ` | Cong ${formatNum(st.cong)}` : ""}`);
       });
+
+      if (day.freezerTemps && day.freezerTemps.length) {
+        lines.push("", "*Control Temperatura Congelador:*");
+        day.freezerTemps.forEach(t => lines.push(`- ${t.time}: ${formatNum(t.temp)}°C (${t.user})`));
+      }
+
       if (day.notes.length) {
         lines.push("", "*Notas del turno:*");
         day.notes.forEach(n => lines.push(`- (${n.time} ${n.user}): ${n.text}`));
@@ -2909,6 +3320,10 @@
         `;
       }).join("");
 
+      const tempsHtml = (day.freezerTemps && day.freezerTemps.length)
+        ? day.freezerTemps.map(t => `<li><b>${escapeHtml(t.time)}:</b> ${formatNum(t.temp)} °C (${escapeHtml(t.user)})${t.note ? ` — ${escapeHtml(t.note)}` : ""}</li>`).join("")
+        : "<li>Sin mediciones de temperatura registradas.</li>";
+
       const notesHtml = day.notes.length
         ? day.notes.map(n => `<li><b>${escapeHtml(n.time)} (${escapeHtml(n.user)}):</b> ${escapeHtml(n.text)}</li>`).join("")
         : "<li>Sin notas registradas.</li>";
@@ -2917,7 +3332,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111827; padding-bottom:8px; margin-bottom:12px;">
           <div>
             <h2 style="margin:0;">${escapeHtml(appState.config.businessName)}</h2>
-            <div style="font-size:12px; color:#4b5563;">Informe de Inventario y Cuadratura · Fecha: ${appState.session.workingDate}</div>
+            <div style="font-size:12px; color:#4b5563;">Informe de Inventario y Control Sanitario · Fecha: ${appState.session.workingDate}</div>
           </div>
           <div style="font-size:12px; text-align:right;">Generado por: <b>${escapeHtml(appState.session.operatorName)}</b></div>
         </div>
@@ -2934,10 +3349,44 @@
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
+        <h4 style="margin:0 0 6px;">Control de Temperatura Congelador (c/4 hrs)</h4>
+        <ul style="font-size:12px; margin:0 0 12px; padding-left:18px;">${tempsHtml}</ul>
         <h4 style="margin:0 0 6px;">Notas del Turno</h4>
         <ul style="font-size:12px; margin:0; padding-left:18px;">${notesHtml}</ul>
       `;
       document.getElementById("pdfPrintModal").classList.add("open");
+    }
+
+    async function downloadDirectPDF() {
+      const element = document.getElementById("pdfPreviewContent");
+      const filename = `Cuadratura_FacilStock_${appState.session.workingDate}.pdf`;
+      const btn = document.getElementById("btnDownloadDirectPdf");
+
+      if (typeof html2pdf === "undefined") {
+        showToast("📄 Abriendo vista de impresión para guardar PDF...");
+        window.print();
+        return;
+      }
+
+      try {
+        btn.disabled = true;
+        btn.textContent = "⏳ Generando PDF...";
+        const opt = {
+          margin: 10,
+          filename,
+          image: { type: "jpeg", quality: 0.95 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        };
+        await html2pdf().set(opt).from(element).save();
+        showToast(`✅ Archivo descargado: ${filename}`);
+      } catch (e) {
+        showToast("⚠️ Error al generar descarga directa, usando impresión...");
+        window.print();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "⬇️ Descargar Archivo PDF";
+      }
     }
 
     function copyAndExportBackup() {
@@ -2999,7 +3448,7 @@
       document.getElementById("toastBannerText").textContent = msg;
       banner.style.display = "flex";
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => { banner.style.display = "none"; }, 4200);
+      toastTimeout = setTimeout(() => { banner.style.display = "none"; }, 4800);
     }
 
     function hideToast() {
@@ -3013,6 +3462,8 @@
       initVoiceAssistant();
       renderEntryGate();
       renderAll();
+
+      tempAlertTimer = setInterval(() => renderFreezerTempSection(), 60000);
 
       if (appState.config.firebaseUrl) {
         syncFromCloud(false);
