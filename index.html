@@ -54,7 +54,25 @@
       width: 100%;
     }
 
-    /* ENTRY GATE (STEP 1 TURN PICKER + STEP 2 CLOSING SHEET REVIEW) */
+    /* STRICT RBAC: READ-ONLY BOSS MODE */
+    body.readonly-mode .prod-controls,
+    body.readonly-mode .egg-recipes,
+    body.readonly-mode .voice-dock,
+    body.readonly-mode .note-edit-actions,
+    body.readonly-mode #manualNoteFormRow,
+    body.readonly-mode #settingsProductsCard,
+    body.readonly-mode #settingsStaffCard,
+    body.readonly-mode #settingsBossPinCard,
+    body.readonly-mode #lluviaPrivateCard,
+    body.readonly-mode #handoffActionsBar {
+      display: none !important;
+    }
+
+    body.readonly-mode .stock-box {
+      cursor: default;
+    }
+
+    /* ENTRY GATE (PROFILES + SHIFT SELECTOR + CLOSING SHEET REVIEW) */
     #entryGateOverlay {
       position: fixed;
       inset: 0;
@@ -74,46 +92,119 @@
 
     .gate-hero {
       text-align: center;
-      padding: 14px 0 18px;
+      padding: 10px 0 14px;
     }
 
     .gate-logo-circle {
-      width: 60px;
-      height: 60px;
-      border-radius: 18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
       background: var(--primary);
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       box-shadow: 0 8px 20px rgba(16, 42, 76, 0.22);
     }
 
+    /* STAFF PROFILE CARDS GRID */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    .profile-card-btn {
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .profile-card-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .profile-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* SHIFT CHOICE GRID (AM / PM / FULL DAY) */
     .shift-choice-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
     }
 
     .shift-choice-btn {
       border: 2px solid var(--border);
       background: var(--card);
       color: var(--text);
-      border-radius: 16px;
-      padding: 16px 10px;
+      border-radius: 14px;
+      padding: 13px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
       box-shadow: var(--shadow);
+      text-align: center;
     }
 
     .shift-choice-btn:active {
       border-color: var(--primary);
       background: var(--primary-soft);
+    }
+
+    .boss-entry-btn {
+      width: 100%;
+      margin-top: 12px;
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .boss-entry-btn:active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .relay-note-banner {
+      background: var(--warn-soft);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #78350f;
     }
 
     /* TOP HEADER */
@@ -230,18 +321,50 @@
       gap: 6px;
     }
 
-    /* SHIFT & HANDOFF BAR */
+    /* SHIFT & OPERATOR BAR */
+    .operator-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .operator-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: var(--primary-soft);
       color: var(--primary);
-      padding: 5px 11px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .shift-quick-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .shift-mini-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .shift-mini-btn.active {
+      background: var(--primary);
+      color: #fff;
     }
 
     .cloud-pill {
@@ -279,6 +402,7 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-blue { background: var(--primary-soft); color: var(--primary); }
     .btn-gray { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
 
     /* QUICK FILTER & SEARCH BAR */
     .search-filter-row {
@@ -474,7 +598,42 @@
 
     tr.row-low { background: var(--danger-soft); }
 
-    /* FORM INPUTS */
+    /* NOTES & LLUVIA PRIVATE LOG */
+    .note-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .note-edit-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-note-mini {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .lluvia-log-item {
+      padding: 7px 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    /* FORM INPUTS (16PX PREVENTS MOBILE AUTO-ZOOM) */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -532,21 +691,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      position: relative;
-    }
-
-    #voiceFab.ai-ready::after {
-      content: "IA";
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      background: var(--ok);
-      color: #fff;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 2px 5px;
-      border-radius: 999px;
-      border: 1.5px solid #fff;
     }
 
     #voiceFab.listening {
@@ -554,32 +698,10 @@
       animation: pulseMic 1.1s infinite;
     }
 
-    #voiceFab.thinking {
-      background: var(--accent);
-      animation: pulseMic 0.9s infinite;
-    }
-
     @keyframes pulseMic {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
       70% { box-shadow: 0 0 0 16px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    /* AI PROGRESS BAR */
-    .ai-progress-wrap {
-      width: 100%;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .ai-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--ok);
-      transition: width 0.25s ease;
     }
 
     /* FEEDBACK TOAST */
@@ -656,7 +778,7 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 130;
+      z-index: 230;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -734,50 +856,62 @@
     <button onclick="hideToast()" style="background:none;border:none;color:#cbd5e1;font-weight:800;font-size:15px;">✕</button>
   </div>
 
-  <!-- STEP 1 & 2: ENTRY GATE (SHIFT SELECTION + INITIAL CLOSING SHEET REVIEW) -->
+  <!-- ENTRY GATE: PERSONAL PROFILES + FLEXIBLE TURNS + BOSS MODE + CLOSING SHEET -->
   <div id="entryGateOverlay">
     <div class="gate-container">
-      <!-- STEP 1: CHOOSE TURN -->
+      <!-- STEP 1: SELECT PERSONAL PROFILE & SHIFT -->
       <div id="gateStep1">
         <div class="gate-hero">
           <div class="gate-logo-circle">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
             </svg>
           </div>
           <h2 style="margin:0; font-size:22px; font-weight:800;">Fácil<span style="color:var(--primary);">Stock</span></h2>
-          <p id="gateBusinessSub" style="margin:4px 0 0; font-size:13px; color:var(--muted);">Selecciona tu turno para comenzar</p>
+          <p id="gateBusinessSub" style="margin:3px 0 0; font-size:13px; color:var(--muted);">Toca tu perfil y elige tu jornada</p>
         </div>
+
+        <!-- RELAY MESSAGE FROM PREVIOUS / ACTIVE SHIFT -->
+        <div id="gateRelayBanner" class="relay-note-banner" style="display:none;"></div>
 
         <div class="card">
-          <div class="form-group" style="margin-bottom:12px;">
-            <label>Tu nombre (Cocinera de turno)</label>
-            <input type="text" id="gateOperatorInput" placeholder="Ej: Rocío" />
+          <label>1. ¿Quién entra a cocina?</label>
+          <div id="gateProfilesGrid" class="profile-grid"></div>
+
+          <div id="gateCustomNameWrap" style="display:none; margin-bottom:12px;">
+            <input type="text" id="gateOperatorInput" placeholder="Escribe tu nombre..." />
           </div>
 
-          <label>¿A qué turno vas a ingresar?</label>
+          <label>2. Elige tu modalidad de jornada</label>
           <div class="shift-choice-grid">
-            <button class="shift-choice-btn" onclick="selectTurnToReview('AM')">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button class="shift-choice-btn" onclick="initiateStaffEntry('AM')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
               </svg>
-              <strong style="font-size:15px;">Turno AM</strong>
-              <span style="font-size:11px; color:var(--muted);">Apertura mañana</span>
+              <strong style="font-size:13px;">Turno AM</strong>
+              <span style="font-size:10px; color:var(--muted);">Mañana</span>
             </button>
 
-            <button class="shift-choice-btn" onclick="selectTurnToReview('PM')">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button class="shift-choice-btn" onclick="initiateStaffEntry('PM')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
               </svg>
-              <strong style="font-size:15px;">Turno PM</strong>
-              <span style="font-size:11px; color:var(--muted);">Relevo tarde</span>
+              <strong style="font-size:13px;">Turno PM</strong>
+              <span style="font-size:10px; color:var(--muted);">Tarde</span>
+            </button>
+
+            <button class="shift-choice-btn" onclick="initiateStaffEntry('FULL')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>
+              </svg>
+              <strong style="font-size:13px;">Día Completo</strong>
+              <span style="font-size:10px; color:var(--muted);">AM + PM</span>
             </button>
           </div>
-        </div>
 
-        <div style="text-align:center; margin-top:10px;">
-          <button class="btn-action btn-gray" style="display:inline-flex; width:auto; padding:9px 16px;" onclick="skipGateDirectly()">
-            Entrar directo sin revisar hoja
+          <button class="boss-entry-btn" onclick="openPinModal('BOSS', null, null)">
+            <strong style="font-size:14px;">👁️ Vista Jefatura (Solo Lectura)</strong>
+            <span style="font-size:11px; opacity:0.85;">Supervisar inventario y cuadratura sin editar</span>
           </button>
         </div>
       </div>
@@ -790,7 +924,7 @@
             <span class="badge badge-ok" id="gateSourceBadge">Stock listo</span>
           </div>
           <p id="gateSheetSub" style="font-size:12px; color:var(--muted); margin-top:0;">
-            Revisa con cuánto cerró el turno anterior. Si ves alguna diferencia real en refrigerador o congelador, corrige el número antes de empezar:
+            Revisa el inventario actual. Si ves alguna diferencia real en refrigerador o congelador, corrige el número antes de empezar:
           </p>
 
           <div class="table-wrap" style="margin-bottom:12px;">
@@ -841,20 +975,23 @@
     <!-- TAB 1: STOCK -->
     <section id="tab-stock" class="tab-panel active">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div class="operator-pill" onclick="reopenEntryGate()" title="Tocar para cambiar de turno o revisar hoja inicial">
+        <div class="operator-row">
+          <div class="operator-pill" onclick="requestLogoutConfirmation()" title="Tocar para cerrar sesión o cambiar de perfil">
             <span id="activeShiftBadge">☀️ AM</span>
             <span>·</span>
             <span id="activeUserLabel">Rocío</span>
-            <span style="font-size:11px; opacity:0.8;">▾</span>
+            <span style="font-size:11px; opacity:0.85;">⏻</span>
           </div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <span id="aiHeaderPill" class="cloud-pill badge-gray" onclick="switchTab('ajustes')" title="Estado del cerebro IA offline">
-              🧠 IA Off
-            </span>
-            <div id="cloudStatusPill" class="cloud-pill badge-gray" onclick="syncFromCloud(true)">
-              📱 Local
-            </div>
+
+          <!-- QUICK SHIFT TAG SWITCHER FOR FULL-DAY / OVERLAP STAFF (NO PIN NEEDED) -->
+          <div id="quickShiftSwitcher" class="shift-quick-switch" title="Cambiar etiqueta de turno sin cerrar sesión">
+            <button class="shift-mini-btn active" id="qShiftAM" onclick="switchActiveShiftTag('AM')">AM</button>
+            <button class="shift-mini-btn" id="qShiftPM" onclick="switchActiveShiftTag('PM')">PM</button>
+            <button class="shift-mini-btn" id="qShiftFULL" onclick="switchActiveShiftTag('FULL')">Día</button>
+          </div>
+
+          <div id="cloudStatusPill" class="cloud-pill badge-gray" onclick="syncFromCloud(true)">
+            📱 Local
           </div>
         </div>
 
@@ -872,19 +1009,6 @@
         <button id="btnFilterLow" class="btn-filter-low" onclick="toggleLowStockFilter()">
           ⚠️ Bajos
         </button>
-      </div>
-
-      <!-- INCOMING CLOUD HANDOFF BANNER -->
-      <div id="incomingHandoffCard" class="card" style="display:none; background:var(--primary-soft); border-color:var(--primary);">
-        <div class="card-header" style="margin-bottom:6px;">
-          <div class="card-title" style="color:var(--primary); font-size:14px;">📥 Nuevo cierre del otro turno</div>
-          <span class="badge" id="incomingHandoffBadge">Nube</span>
-        </div>
-        <div id="incomingHandoffDesc" style="font-size:12px; margin-bottom:8px;"></div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-action btn-primary" style="flex:1;" onclick="openIncomingInGate()">Abrir hoja para revisar</button>
-          <button class="btn-action btn-gray" onclick="dismissIncomingHandoff()">Omitir</button>
-        </div>
       </div>
 
       <div id="productListContainer"></div>
@@ -934,13 +1058,29 @@
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📝 Notas del Turno</div>
+          <div class="card-title">📝 Notas del Turno (Visibles en Cuadratura)</div>
         </div>
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <input type="text" id="manualNoteInput" placeholder="Escribe una nota rápida..." />
+        <div id="manualNoteFormRow" style="display:flex; gap:6px; margin-bottom:10px;">
+          <input type="text" id="manualNoteInput" placeholder="Escribe una nota oficial o recado..." />
           <button class="btn-action btn-primary" style="width:auto; padding:0 14px;" onclick="addManualNote()">Guardar</button>
         </div>
         <div id="notesListContainer" style="font-size:12px;"></div>
+      </div>
+
+      <!-- PRIVATE KITCHEN LOG FOR LLUVIA COMMANDS (HIDDEN IN BOSS VIEW & PDF/WA) -->
+      <div class="card" id="lluviaPrivateCard">
+        <div class="card-header">
+          <div class="card-title">💧 Apuntes de Lluvia Hoy (Solo Cocineras)</div>
+          <button class="btn-note-mini" onclick="clearTodayLluviaLog()" title="Limpiar apuntes de hoy">Limpiar</button>
+        </div>
+        <p style="font-size:11px; color:var(--muted); margin-top:0;">
+          Registro privado del día para revisar qué se le dijo o escribió a Lluvia. No aparece en Vista Jefatura ni en PDF.
+        </p>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <input type="text" id="lluviaTextCommandInput" placeholder="Escribir orden a Lluvia (ej: 2 vacunos y 1 mechada)..." onkeydown="if(event.key==='Enter') sendTypedCommandToLluvia()" />
+          <button class="btn-action btn-blue" style="width:auto; padding:0 12px;" onclick="sendTypedCommandToLluvia()">Enviar</button>
+        </div>
+        <div id="lluviaLogContainer"></div>
       </div>
     </section>
 
@@ -974,31 +1114,6 @@
 
     <!-- TAB 4: AJUSTES -->
     <section id="tab-ajustes" class="tab-panel">
-      <!-- NUEVA TARJETA: CEREBRO IA OFFLINE PARA LLUVIA -->
-      <div class="card" style="border-color: var(--primary);">
-        <div class="card-header">
-          <div class="card-title">🧠 Cerebro IA Offline de Lluvia</div>
-          <span id="aiSettingsBadge" class="badge badge-gray">No descargado</span>
-        </div>
-        <p style="font-size:12px; color:var(--muted); margin-top:0; line-height:1.4;">
-          Descarga el modelo conversacional <b>Qwen 2.5 (350 MB)</b> una sola vez con Wi-Fi. Queda guardado dentro de Chrome para que Lluvia entienda frases complejas, cálculos y múltiples órdenes <b>100% sin internet</b>.
-        </p>
-        <div class="ai-progress-wrap" id="aiProgressWrap" style="display:none;">
-          <div class="ai-progress-bar" id="aiProgressBar"></div>
-        </div>
-        <div id="aiStatusDetail" style="font-size:11px; color:var(--primary); font-weight:700; margin-bottom:8px;">
-          Listo para descargar cuando tengas Wi-Fi (8 GB RAM recomendado).
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button id="btnDownloadOfflineAI" class="btn-action btn-primary" style="flex:1;" onclick="initOfflineAIBrain(true)">
-            ⬇️ Descargar / Activar Cerebro IA
-          </button>
-          <button class="btn-action btn-gray" style="width:auto; padding:0 12px;" onclick="testOfflineAIPrompt()">
-            💬 Probar
-          </button>
-        </div>
-      </div>
-
       <div class="card">
         <div class="card-header">
           <div class="card-title">👩‍🍳 Perfil, Estilo y Asistente</div>
@@ -1012,11 +1127,7 @@
             <label>Nombre de tu Asistente</label>
             <input type="text" id="cfgAssistantName" placeholder="Lluvia" onchange="saveGeneralConfig()" />
           </div>
-          <div class="form-group">
-            <label>Cocinera de este teléfono</label>
-            <input type="text" id="cfgOperatorName" placeholder="Rocío" onchange="saveGeneralConfig()" />
-          </div>
-          <div class="form-group">
+          <div class="form-group full">
             <label>Color / Estilo visual</label>
             <select id="cfgThemeMode" onchange="saveGeneralConfig()">
               <option value="navy">🔵 Azul Marino Profundo</option>
@@ -1030,13 +1141,45 @@
         </div>
       </div>
 
+      <!-- PERSONAL STAFF PROFILES CONFIGURATION -->
+      <div class="card" id="settingsStaffCard">
+        <div class="card-header">
+          <div class="card-title">👥 Perfiles de Cocineras</div>
+          <button class="btn-action btn-primary" style="width:auto; padding:6px 12px;" onclick="addNewStaffProfile()">+ Cocinera</button>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:0;">
+          Configura las tarjetas rápidas de inicio. El PIN personal de 4 dígitos es opcional (déjalo vacío para acceso directo de 1 toque).
+        </p>
+        <div id="settingsStaffContainer"></div>
+      </div>
+
+      <!-- BOSS PIN CONFIGURATION -->
+      <div class="card" id="settingsBossPinCard">
+        <div class="card-header">
+          <div class="card-title">🔐 Acceso Vista Jefatura (Solo Lectura)</div>
+          <span class="badge">PIN</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:0;">
+          Define el código numérico que pedirá al entrar en <b>Vista Jefatura</b>. Se sincroniza con la nube.
+        </p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>PIN Vista Jefatura</label>
+            <input type="tel" maxlength="8" id="cfgBossPin" placeholder="1234" onchange="saveGeneralConfig(true)" />
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button class="btn-action btn-primary" style="height:40px;" onclick="saveGeneralConfig(true)">💾 Guardar PIN</button>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
-          <div class="card-title">☁️ Conexión Nube (2 Celulares)</div>
+          <div class="card-title">☁️ Conexión Nube (Celulares)</div>
           <span class="badge">Firebase Gratis</span>
         </div>
         <p style="font-size:12px; color:var(--muted); margin-top:0;">
-          Conecta ambos teléfonos pegando la URL de tu Firebase Realtime Database y el mismo Código de Cocina.
+          Conecta los teléfonos pegando la URL de tu Firebase Realtime Database y el mismo Código de Cocina.
         </p>
         <div class="form-grid">
           <div class="form-group full">
@@ -1053,7 +1196,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="settingsProductsCard">
         <div class="card-header">
           <div class="card-title">🥩 Productos y Huevos por Porción</div>
           <button class="btn-action btn-primary" style="width:auto; padding:6px 12px;" onclick="addNewProduct()">+ Agregar</button>
@@ -1077,7 +1220,7 @@
 
   <!-- FLOATING VECTOR DOCK FOR LLUVIA -->
   <div class="voice-dock">
-    <button id="voiceHelpBtn" onclick="openVoiceGuideModal()" title="Ver frases y probar texto con Lluvia">?</button>
+    <button id="voiceHelpBtn" onclick="openVoiceGuideModal()" title="Ver frases que entiende Lluvia">?</button>
     <button id="voiceFab" title="Hablar con Lluvia" aria-label="Hablar con Lluvia">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <path d="M11 3.5L6.5 8.2a6.4 6.4 0 1 0 9 0L11 3.5z" fill="rgba(255,255,255,0.2)"/>
@@ -1118,22 +1261,79 @@
     </button>
   </nav>
 
-  <!-- MODAL: VOICE CONVERSATION GUIDE + TEST INPUT -->
+  <!-- MODAL: UNIFIED PIN ENTRY (BOSS OR STAFF WITH PIN) -->
+  <div id="pinAuthModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="modal-title">
+        <span id="pinModalTitle">🔐 Ingresar PIN</span>
+        <button onclick="closeModal('pinAuthModal')" style="background:none;border:none;font-size:18px;color:var(--text);">✕</button>
+      </div>
+      <p id="pinModalDesc" style="font-size:12px; color:var(--muted); margin-top:0;">
+        Ingresa tu código para iniciar sesión. Una vez dentro, tu sesión quedará abierta hasta que confirmes salir.
+      </p>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>PIN de acceso</label>
+        <input type="password" inputmode="numeric" maxlength="8" id="pinAuthInput" placeholder="••••" onkeydown="if(event.key==='Enter') submitPinAuth()" />
+      </div>
+      <div id="pinAuthError" style="display:none; color:var(--danger); font-size:12px; font-weight:700; margin-bottom:10px;">
+        PIN incorrecto. Intenta nuevamente.
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-action btn-gray" style="flex:1;" onclick="closeModal('pinAuthModal')">Cancelar</button>
+        <button class="btn-action btn-primary" style="flex:1;" onclick="submitPinAuth()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGOUT CONFIRMATION (PREVENTS ACCIDENTAL EXIT & RE-ENTERING PIN) -->
+  <div id="logoutConfirmModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-title">
+        <span>🚪 ¿Cerrar sesión actual?</span>
+        <button onclick="closeModal('logoutConfirmModal')" style="background:none;border:none;font-size:18px;color:var(--text);">✕</button>
+      </div>
+      <p id="logoutConfirmText" style="font-size:13px; color:var(--text); margin-top:0;">
+        Estás trabajando con tu sesión activa. Si sales ahora, deberás volver a seleccionar perfil e ingresar PIN para entrar.
+      </p>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-action btn-gray" style="flex:1;" onclick="closeModal('logoutConfirmModal')">Seguir adentro</button>
+        <button class="btn-action btn-danger" style="flex:1;" onclick="confirmLogoutAndOpenGate()">Sí, cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT NOTE -->
+  <div id="editNoteModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>✏️ Editar Nota del Turno</span>
+        <button onclick="closeModal('editNoteModal')" style="background:none;border:none;font-size:18px;color:var(--text);">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Texto de la nota</label>
+        <textarea id="editNoteTextarea" rows="3"></textarea>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-action btn-gray" style="flex:1;" onclick="closeModal('editNoteModal')">Cancelar</button>
+        <button class="btn-action btn-primary" style="flex:1;" onclick="confirmEditNote()">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VOICE CONVERSATION GUIDE -->
   <div id="voiceGuideModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-title">
         <span>💧 Conversar con Lluvia</span>
         <button onclick="closeModal('voiceGuideModal')" style="background:none;border:none;font-size:18px;color:var(--text);">✕</button>
       </div>
-      <div style="display:flex; gap:6px; margin-bottom:10px;">
-        <input type="text" id="textPromptTestInput" placeholder="Escríbele algo para probar sin hablar..." />
-        <button class="btn-action btn-primary" style="width:auto; padding:0 12px;" onclick="submitTextToLluvia()">Enviar</button>
-      </div>
-      <p style="font-size:12px; color:var(--muted); margin-top:0;">Con el Cerebro IA activado puedes hablarle de forma libre:</p>
-      <div class="voice-example-item"><b>🧠 Preguntas inteligentes y cálculos:</b><br>"¿Para cuántos sándwiches me alcanza el pollo?"<br>"¿Qué conviene descongelar para el turno de la tarde?"</div>
-      <div class="voice-example-item"><b>⚡ Varias órdenes en una sola frase:</b><br>"Se cayeron 2 huevos, descongela 3 vacunos y anota pedir pan"<br>"Hoy vendí dos vacunos, una mechada y tres hotcakes"</div>
-      <div class="voice-example-item"><b>➕ Crear producto nuevo:</b><br>"Agrega un producto nuevo llamado Churrasco con 15 descongelados"</div>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">Háblale de forma natural, como a una compañera de cocina:</p>
+      <div class="voice-example-item"><b>📊 Ventas y estado del día:</b><br>"¿Cuánto hemos vendido?" (enumera cada producto)<br>"¿Cómo va el día?" · "¿Qué está bajo?"</div>
+      <div class="voice-example-item"><b>📦 Comandas naturales y de corrido:</b><br>"Hoy vendí dos vacunos, una mechada y tres hotcakes"<br>"Acabo de sacar un salmón en frío"</div>
+      <div class="voice-example-item"><b>➕ Crear producto nuevo (se suma al vocabulario):</b><br>"Agrega un producto nuevo llamado Churrasco con 15 descongelados"<br>"Crea producto Reineta de 200 gramos con 10 porciones"</div>
+      <div class="voice-example-item"><b>📝 Notas del turno:</b><br>"Haz una nota: pedir más pan" · "Agrega una nota que faltan servilletas"</div>
       <div class="voice-example-item"><b>🔄 Corregir sobre la marcha:</b><br>"No, perdón, eran tres vacunos" o "Deshacer"</div>
+      <div class="voice-example-item"><b>📋 Conteo físico y descongelar:</b><br>"Quedan 12 vacunos descongelados" · "¿Cuánto vacuno me queda?"<br>"Saqué 5 vacunos del congelador" · "Merma 2 huevos"</div>
       <button class="btn-action btn-primary" style="width:100%; margin-top:6px;" onclick="closeModal('voiceGuideModal')">¡Entendido!</button>
     </div>
   </div>
@@ -1218,7 +1418,7 @@
     </div>
   </div>
 
-  <!-- MODAL: INFALLIBLE NATIVE MOBILE PDF / PRINT PREVIEW -->
+  <!-- MODAL: NATIVE MOBILE PDF / PRINT PREVIEW -->
   <div id="pdfPrintModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:740px;">
       <div class="modal-title no-print">
@@ -1232,2018 +1432,1593 @@
       <div id="pdfPreviewContent" style="background:#ffffff; color:#111827; padding:16px; border-radius:12px; border:1px solid #e5e7eb;"></div>
     </div>
   </div>
-
   <script>
-    // =========================================================
-    // 1. STATE, DEFAULT DATA & AUTO-MIGRATION
-    // =========================================================
-    const STORAGE_KEY = 'facilstock_v6_data';
-    const TABS = ['stock', 'resumen', 'estadisticas', 'ajustes'];
-    let currentTab = 'stock';
-    let reportScope = 'ALL';
-    let filterLowOnly = false;
-    let undoStack = [];
-    let lastVoiceAction = null;
-    let editTarget = null;
-    let mermaTargetId = null;
-    let mermaCompressedBase64 = '';
-    let pendingCloudHandoff = null;
-    let selectedGateShift = 'AM';
-
-    // Offline AI State
-    let offlineGenerator = null;
-    let isAILoading = false;
-    let isAIReady = false;
-    const OFFLINE_MODEL_ID = 'onnx-community/Qwen2.5-0.5B-Instruct';
+    const STORAGE_KEY = "facilstock_v4_prod";
 
     const DEFAULT_PRODUCTS = [
-      { id: 'vacuno', name: 'Vacuno', mode: 'weight', grams: 160, minAlert: 5, control: 'dual', eggsPerUnit: 0, desc: 10, cong: 20 },
-      { id: 'pollo_sand', name: 'Pollo sándwich', mode: 'weight', grams: 150, minAlert: 5, control: 'dual', eggsPerUnit: 0, desc: 8, cong: 76 },
-      { id: 'pechuga', name: 'Pechuga al plato', mode: 'weight', grams: 200, minAlert: 5, control: 'dual', eggsPerUnit: 0, desc: 40, cong: 0 },
-      { id: 'lomo', name: 'Lomo', mode: 'weight', grams: 180, minAlert: 5, control: 'dual', eggsPerUnit: 0, desc: 5, cong: 5 },
-      { id: 'mechada', name: 'Mechada', mode: 'weight', grams: 160, minAlert: 5, control: 'dual', eggsPerUnit: 0, desc: 44, cong: 5 },
-      { id: 'hamb_lentejas', name: 'Hamburguesa de lentejas', mode: 'unit', grams: 0, minAlert: 5, control: 'dual', eggsPerUnit: 0, desc: 0, cong: 50 },
-      { id: 'salmon_porc', name: 'Salmón porción', mode: 'weight', grams: 180, minAlert: 5, control: 'dual', eggsPerUnit: 0, desc: 10, cong: 0 },
-      { id: 'salmon_cal', name: 'Salmón en caliente', mode: 'weight', grams: 180, minAlert: 5, control: 'dual', eggsPerUnit: 0, desc: 10, cong: 20 },
-      { id: 'salmon_frio', name: 'Salmón en frío', mode: 'weight', grams: 180, minAlert: 5, control: 'dual', eggsPerUnit: 0, desc: 4, cong: 10 },
-      { id: 'huevos', name: 'Huevos', mode: 'unit', grams: 0, minAlert: 30, control: 'single', eggsPerUnit: 0, desc: 450, cong: 0 }
+      { id: "vacuno", name: "Vacuno", unit: "porciones", portionGrams: 160, hasFrozen: true, minStock: 8, aliases: ["vacuno", "vacunos", "carne", "carnes", "lomo", "bistec"] },
+      { id: "mechada", name: "Mechada", unit: "porciones", portionGrams: 160, hasFrozen: true, minStock: 8, aliases: ["mechada", "mechadas", "carne mechada"] },
+      { id: "pollo", name: "Pollo", unit: "porciones", portionGrams: 160, hasFrozen: true, minStock: 10, aliases: ["pollo", "pollos", "pechuga", "ave"] },
+      { id: "salmon", name: "Salmón", unit: "porciones", portionGrams: 160, hasFrozen: true, minStock: 6, aliases: ["salmon", "salmón", "salmones", "pescado"] },
+      { id: "hotcake", name: "Hotcake", unit: "unidades", portionGrams: 90, hasFrozen: true, minStock: 12, aliases: ["hotcake", "hotcakes", "hot cake", "hot cakes", "panqueque", "panqueques"] },
+      { id: "huevos", name: "Huevos", unit: "unidades", portionGrams: 60, hasFrozen: false, minStock: 30, aliases: ["huevo", "huevos", "postura"] }
+    ];
+
+    const DEFAULT_STAFF = [
+      { id: "staff_1", name: "Rocío", color: "#5c1635", pin: "" },
+      { id: "staff_2", name: "Camila", color: "#102a4c", pin: "" }
     ];
 
     const EGG_RECIPES = [
-      { key: 'Hotcake', eggs: 2 },
-      { key: 'Crepe', eggs: 2 },
-      { key: 'Tostadas fr.', eggs: 1 },
-      { key: 'S. holandesa', eggs: 3 }
+      { id: "revueltos", label: "🍳 Revueltos", eggs: 2 },
+      { id: "paila", label: "🍳 A la paila", eggs: 2 },
+      { id: "omelette", label: "🧀 Omelette", eggs: 3 },
+      { id: "adicional", label: "➕ Adicional", eggs: 1 }
     ];
 
-    function todayISO() {
+    const SPANISH_NUMBERS = {
+      "un": 1, "uno": 1, "una": 1,
+      "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5,
+      "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
+      "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15,
+      "veinte": 20, "treinta": 30, "medio": 0.5, "media": 0.5
+    };
+
+    let appState = {
+      config: {
+        businessName: "Mi Cocina",
+        assistantName: "Lluvia",
+        theme: "navy",
+        logoDataUrl: "",
+        firebaseUrl: "",
+        kitchenRoom: "cocina-1",
+        bossPin: "1234",
+        staffProfiles: JSON.parse(JSON.stringify(DEFAULT_STAFF)),
+        products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS))
+      },
+      session: {
+        loggedIn: false,
+        role: "STAFF", // "STAFF" | "BOSS"
+        staffId: "staff_1",
+        operatorName: "Rocío",
+        shift: "AM", // "AM" | "PM" | "FULL"
+        workingDate: getTodayISO(),
+        reportScope: "ALL",
+        filterLowOnly: false
+      },
+      days: {},
+      lluviaLogs: {} // { [date]: [ { time, user, shift, input, reply } ] } - Private to kitchen staff
+    };
+
+    let pendingAuth = { role: "STAFF", staffId: null, shift: "AM" };
+    let pendingGateStock = {};
+    let editingStockTarget = null;
+    let editingNoteIndex = null;
+    let mermaTargetProdId = null;
+    let mermaPhotoBase64 = "";
+    let lastVoiceUndoSnapshot = null;
+    let recognition = null;
+    let isListening = false;
+    let cloudPollTimer = null;
+
+    function getTodayISO() {
       const d = new Date();
-      const off = d.getTimezoneOffset() * 60000;
-      return new Date(d.getTime() - off).toISOString().slice(0, 10);
+      const off = d.getTimezoneOffset();
+      return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
     }
 
-    function safeNum(val, fallback = 0) {
-      const n = parseFloat(val);
-      return isNaN(n) ? fallback : n;
+    function getNowTimeStr() {
+      return new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
     }
 
-    function sanitizeProducts(list) {
-      if (!Array.isArray(list) || !list.length) return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      return list.map(p => {
-        const isEgg = p.id === 'huevos' || (p.name && p.name.toLowerCase().includes('huevo'));
-        return {
-          id: p.id || ('prod_' + Math.random().toString(36).slice(2, 8)),
-          name: p.name || 'Producto',
-          mode: p.mode || (safeNum(p.grams, 0) > 0 ? 'weight' : 'unit'),
-          grams: safeNum(p.grams, 0),
-          minAlert: safeNum(p.minAlert, isEgg ? 30 : 5),
-          control: p.control === 'single' || isEgg ? 'single' : 'dual',
-          eggsPerUnit: safeNum(p.eggsPerUnit, 0),
-          desc: safeNum(p.desc, 0),
-          cong: isEgg ? 0 : safeNum(p.cong, 0)
-        };
-      });
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatNum(n) {
+      const val = Math.round((Number(n) || 0) * 100) / 100;
+      return Number.isInteger(val) ? String(val) : val.toFixed(1).replace(".", ",");
+    }
+
+    function isBossMode() {
+      return appState.session.role === "BOSS";
+    }
+
+    /* ================= STATE INIT & STORAGE ================= */
     function loadState() {
-      let raw = localStorage.getItem(STORAGE_KEY) ||
-                localStorage.getItem('facilstock_v5_data') ||
-                localStorage.getItem('facilstock_v4_data') ||
-                localStorage.getItem('facilstock_v3_data');
-      if (raw) {
-        try {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
           const parsed = JSON.parse(raw);
-          if (!parsed.config) parsed.config = {};
-          parsed.config.businessName = parsed.config.businessName || 'Mi Negocio';
-          parsed.config.assistantName = parsed.config.assistantName || 'Lluvia';
-          parsed.config.operatorName = parsed.config.operatorName || 'Rocío';
-          parsed.config.operatorShift = parsed.config.operatorShift || 'AM';
-          parsed.config.themeMode = parsed.config.themeMode === 'pink' ? 'pink' : 'navy';
-          parsed.config.firebaseUrl = parsed.config.firebaseUrl || '';
-          parsed.config.kitchenRoom = parsed.config.kitchenRoom || 'cocina-1';
-          parsed.config.offlineAIEnabled = !!parsed.config.offlineAIEnabled;
-          parsed.workingDate = parsed.workingDate || todayISO();
-          parsed.products = sanitizeProducts(parsed.products);
-          if (!parsed.days) parsed.days = {};
-          ensureDayRecord(parsed, parsed.workingDate);
-          return parsed;
-        } catch (e) {}
+          if (parsed.config) Object.assign(appState.config, parsed.config);
+          if (parsed.session) Object.assign(appState.session, parsed.session);
+          if (parsed.days) appState.days = parsed.days;
+          if (parsed.lluviaLogs) appState.lluviaLogs = parsed.lluviaLogs;
+        }
+      } catch (e) {
+        console.warn("Error leyendo almacenamiento local:", e);
       }
-      const d = todayISO();
-      const fresh = {
-        workingDate: d,
-        config: {
-          businessName: 'Mi Negocio',
-          assistantName: 'Lluvia',
-          operatorName: 'Rocío',
-          operatorShift: 'AM',
-          themeMode: 'navy',
-          firebaseUrl: '',
-          kitchenRoom: 'cocina-1',
-          offlineAIEnabled: false,
-          logoDataUrl: ''
-        },
-        products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
-        days: {}
-      };
-      ensureDayRecord(fresh, d);
-      return fresh;
+
+      if (!Array.isArray(appState.config.staffProfiles) || !appState.config.staffProfiles.length) {
+        appState.config.staffProfiles = JSON.parse(JSON.stringify(DEFAULT_STAFF));
+      }
+      if (!Array.isArray(appState.config.products) || !appState.config.products.length) {
+        appState.config.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      }
+      if (!appState.session.workingDate) appState.session.workingDate = getTodayISO();
+      pruneOldLluviaLogs();
+      ensureDayRecord(appState.session.workingDate);
     }
 
-    let state = loadState();
-
-    function ensureDayRecord(st, dateStr) {
-      if (!st.days[dateStr]) {
-        const initMap = {};
-        st.products.forEach(p => {
-          initMap[p.id] = safeNum(p.desc, 0) + safeNum(p.cong, 0);
-        });
-        st.days[dateStr] = {
-          initStock: initMap,
-          soldAM: {},
-          soldPM: {},
-          mermaAM: {},
-          mermaPM: {},
-          eggBreakdown: { AM: {}, PM: {} },
-          mermaLogs: [],
-          notes: [],
-          turns: {
-            aperturaAM: 'Sin registro',
-            relevoMD: 'Sin registro',
-            cierrePM: 'En curso'
-          }
-        };
+    function saveState(pushCloud = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Error guardando local:", e);
       }
-      return st.days[dateStr];
-    }
-
-    function saveState(pushCloud = false) {
-      state.products = sanitizeProducts(state.products);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (pushCloud && state.config.firebaseUrl) {
+      if (pushCloud && !isBossMode()) {
         pushLiveStateToCloud();
       }
     }
 
-    function showToast(msg, durationMs = 4600) {
-      const b = document.getElementById('toastBanner');
-      document.getElementById('toastBannerText').textContent = msg;
-      b.style.display = 'flex';
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { b.style.display = 'none'; }, durationMs);
+    function pruneOldLluviaLogs() {
+      const today = getTodayISO();
+      const workDate = appState.session.workingDate;
+      Object.keys(appState.lluviaLogs || {}).forEach(k => {
+        if (k !== today && k !== workDate) delete appState.lluviaLogs[k];
+      });
     }
 
-    function hideToast() {
-      document.getElementById('toastBanner').style.display = 'none';
-    }
+    function ensureDayRecord(dateStr) {
+      if (!appState.days[dateStr]) {
+        const prevDates = Object.keys(appState.days).filter(d => d < dateStr).sort();
+        const lastDate = prevDates.length ? prevDates[prevDates.length - 1] : null;
+        const stockMap = {};
 
-    function pushUndoSnapshot() {
-      undoStack.push(JSON.stringify({
-        products: state.products,
-        day: state.days[state.workingDate]
-      }));
-      if (undoStack.length > 20) undoStack.shift();
-    }
+        appState.config.products.forEach(p => {
+          const prevProd = lastDate && appState.days[lastDate]?.stock?.[p.id];
+          const initDesc = prevProd ? Number(prevProd.desc || 0) : 0;
+          const initCong = prevProd ? Number(prevProd.cong || 0) : 0;
+          stockMap[p.id] = {
+            initDesc,
+            initCong,
+            desc: initDesc,
+            cong: initCong,
+            thawed: 0,
+            soldAM: 0,
+            soldPM: 0,
+            soldFULL: 0,
+            merma: 0
+          };
+        });
 
-    function undoLastAction(silent = false) {
-      if (!undoStack.length) {
-        if (!silent) speakLluvia(`No hay nada reciente para deshacer, ${state.config.operatorName}.`);
-        return false;
-      }
-      const snap = JSON.parse(undoStack.pop());
-      state.products = sanitizeProducts(snap.products);
-      state.days[state.workingDate] = snap.day;
-      saveState(true);
-      renderAll();
-      if (!silent) speakLluvia(`Listo ${state.config.operatorName}, deshecho.`);
-      return true;
-    }
+        appState.days[dateStr] = {
+          updatedAt: Date.now(),
+          stock: stockMap,
+          eggBreakdown: { revueltos: 0, paila: 0, omelette: 0, adicional: 0 },
+          mermas: [],
+          notes: [],
+          handoffs: { AM: null, PM: null, FULL: null }
+        };
+      } else {
+        const day = appState.days[dateStr];
+        if (!day.stock) day.stock = {};
+        if (!day.eggBreakdown) day.eggBreakdown = { revueltos: 0, paila: 0, omelette: 0, adicional: 0 };
+        if (!Array.isArray(day.mermas)) day.mermas = [];
+        if (!Array.isArray(day.notes)) day.notes = [];
+        if (!day.handoffs) day.handoffs = { AM: null, PM: null, FULL: null };
 
-    // =========================================================
-    // 2. STEP 1 & STEP 2: ENTRY GATE + LAST CLOSING SHEET REVIEW
-    // =========================================================
-    function initEntryGate() {
-      document.getElementById('gateBusinessSub').textContent = `${state.config.businessName} · ${state.workingDate}`;
-      document.getElementById('gateOperatorInput').value = state.config.operatorName || 'Rocío';
-      document.getElementById('gateStep1').style.display = 'block';
-      document.getElementById('gateStep2').style.display = 'none';
-      document.getElementById('entryGateOverlay').style.display = 'flex';
-    }
-
-    function reopenEntryGate() {
-      initEntryGate();
-    }
-
-    function skipGateDirectly() {
-      const name = document.getElementById('gateOperatorInput').value.trim();
-      if (name) state.config.operatorName = name;
-      saveState(false);
-      document.getElementById('entryGateOverlay').style.display = 'none';
-      renderAll();
-      showToast(`✅ Trabajando en Turno ${state.config.operatorShift} (${state.config.operatorName})`);
-    }
-
-    async function selectTurnToReview(shift) {
-      selectedGateShift = shift;
-      const name = document.getElementById('gateOperatorInput').value.trim() || state.config.operatorName || 'Rocío';
-      state.config.operatorName = name;
-      state.config.operatorShift = shift;
-      saveState(false);
-
-      document.getElementById('gateStep1').style.display = 'none';
-      document.getElementById('gateStep2').style.display = 'block';
-      document.getElementById('gateSheetTitle').textContent =
-        shift === 'AM' ? `☀️ Hoja Apertura AM · ${name}` : `🌙 Hoja Relevo PM · ${name}`;
-
-      let sourceList = state.products.map(p => ({ id: p.id, name: p.name, desc: p.desc, cong: p.cong, control: p.control }));
-      let sourceNote = 'Último stock guardado en este equipo';
-      let badgeTxt = 'Stock local';
-
-      const base = getFirebaseBase();
-      if (base) {
-        try {
-          const res = await fetch(`${base}/handoff.json`);
-          const data = await res.json();
-          if (data && Array.isArray(data.products)) {
-            pendingCloudHandoff = data;
-            sourceList = data.products.map(hp => {
-              const localP = state.products.find(x => x.id === hp.id) || {};
-              return {
-                id: hp.id,
-                name: hp.name || localP.name || 'Producto',
-                desc: safeNum(hp.desc, 0),
-                cong: safeNum(hp.cong, 0),
-                control: hp.control || localP.control || 'dual'
-              };
-            });
-            sourceNote = `Traído desde cierre de ${data.fromUser} (${data.fromShift} · ${data.timestamp}). Corrige si notas diferencias:`;
-            badgeTxt = `☁️ Cierre ${data.fromShift}`;
+        appState.config.products.forEach(p => {
+          if (!day.stock[p.id]) {
+            day.stock[p.id] = { initDesc: 0, initCong: 0, desc: 0, cong: 0, thawed: 0, soldAM: 0, soldPM: 0, soldFULL: 0, merma: 0 };
           }
-        } catch (e) {}
+          if (typeof day.stock[p.id].soldFULL !== "number") day.stock[p.id].soldFULL = 0;
+        });
+      }
+      return appState.days[dateStr];
+    }
+
+    function getCurrentDay() {
+      return ensureDayRecord(appState.session.workingDate);
+    }
+
+    /* ================= ENTRY GATE, PERSONAL PROFILES & PIN AUTH ================= */
+    function renderEntryGate() {
+      const overlay = document.getElementById("entryGateOverlay");
+      if (appState.session.loggedIn) {
+        overlay.style.display = "none";
+        return;
+      }
+      overlay.style.display = "flex";
+      document.getElementById("gateStep1").style.display = "block";
+      document.getElementById("gateStep2").style.display = "none";
+      document.getElementById("gateBusinessSub").textContent = `${appState.config.businessName} · Toca tu perfil y elige jornada`;
+
+      // Show latest relay note if available
+      const day = getCurrentDay();
+      const relayBanner = document.getElementById("gateRelayBanner");
+      const lastNote = day.notes.length ? day.notes[day.notes.length - 1] : null;
+      if (lastNote) {
+        relayBanner.style.display = "block";
+        relayBanner.innerHTML = `<b>📌 Último recado (${escapeHtml(lastNote.user)} · ${escapeHtml(lastNote.shift)} · ${escapeHtml(lastNote.time)}):</b><br>"${escapeHtml(lastNote.text)}"`;
+      } else {
+        relayBanner.style.display = "none";
       }
 
-      document.getElementById('gateSheetSub').textContent = sourceNote;
-      document.getElementById('gateSourceBadge').textContent = badgeTxt;
+      const grid = document.getElementById("gateProfilesGrid");
+      const profiles = appState.config.staffProfiles;
+      if (!profiles.some(p => p.id === appState.session.staffId) && appState.session.staffId !== "other") {
+        appState.session.staffId = profiles[0]?.id || "other";
+      }
 
-      const tbody = document.getElementById('gateReviewTableBody');
-      tbody.innerHTML = sourceList.map(item => `
-        <tr>
-          <td><b>${item.name}</b></td>
-          <td style="text-align:center;">
-            <input type="number" step="0.5" min="0" data-gid="${item.id}" data-gfield="desc" value="${item.desc}" style="width:76px; text-align:center; padding:6px;" />
-          </td>
-          <td style="text-align:center;">
-            ${item.control === 'dual'
-              ? `<input type="number" step="0.5" min="0" data-gid="${item.id}" data-gfield="cong" value="${item.cong}" style="width:76px; text-align:center; padding:6px;" />`
-              : `<span style="color:var(--muted);">-</span>`}
-          </td>
-        </tr>
-      `).join('');
+      let html = profiles.map(p => {
+        const isSel = appState.session.staffId === p.id;
+        const initial = (p.name || "C").trim().charAt(0).toUpperCase();
+        const lockIcon = p.pin ? " 🔒" : "";
+        return `
+          <button class="profile-card-btn ${isSel ? "selected" : ""}" onclick="selectGateProfile('${p.id}')">
+            <div class="profile-avatar" style="background:${p.color || "#5c1635"};">${escapeHtml(initial)}</div>
+            <div style="min-width:0;">
+              <div style="font-weight:800; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}${lockIcon}</div>
+              <div style="font-size:11px; color:var(--muted);">Cocinera</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const isOther = appState.session.staffId === "other";
+      html += `
+        <button class="profile-card-btn ${isOther ? "selected" : ""}" onclick="selectGateProfile('other')">
+          <div class="profile-avatar" style="background:#64748b;">+</div>
+          <div>
+            <div style="font-weight:800; font-size:14px;">Otro / Reemplazo</div>
+            <div style="font-size:11px; color:var(--muted);">Escribir nombre</div>
+          </div>
+        </button>
+      `;
+
+      grid.innerHTML = html;
+      document.getElementById("gateCustomNameWrap").style.display = isOther ? "block" : "none";
+    }
+
+    function selectGateProfile(profileId) {
+      appState.session.staffId = profileId;
+      renderEntryGate();
+    }
+
+    function initiateStaffEntry(shiftType) {
+      let operatorName = "";
+      let profilePin = "";
+
+      if (appState.session.staffId === "other") {
+        operatorName = (document.getElementById("gateOperatorInput").value || "").trim() || "Turno Cocina";
+      } else {
+        const prof = appState.config.staffProfiles.find(p => p.id === appState.session.staffId) || appState.config.staffProfiles[0];
+        operatorName = prof ? prof.name : "Cocinera";
+        profilePin = prof ? String(prof.pin || "").trim() : "";
+      }
+
+      appState.session.operatorName = operatorName;
+
+      if (profilePin) {
+        openPinModal("STAFF", appState.session.staffId, shiftType);
+      } else {
+        proceedToGateSheetReview(shiftType);
+      }
+    }
+
+    function openPinModal(role, staffId, shiftType) {
+      pendingAuth = { role, staffId, shift: shiftType };
+      const titleEl = document.getElementById("pinModalTitle");
+      const descEl = document.getElementById("pinModalDesc");
+      const inputEl = document.getElementById("pinAuthInput");
+      const errEl = document.getElementById("pinAuthError");
+
+      errEl.style.display = "none";
+      inputEl.value = "";
+
+      if (role === "BOSS") {
+        titleEl.textContent = "🔐 Vista Jefatura (Solo Lectura)";
+        descEl.textContent = "Ingresa el PIN de supervisión. Tu sesión quedará abierta hasta que confirmes salir.";
+      } else {
+        titleEl.textContent = `🔐 PIN de ${appState.session.operatorName}`;
+        descEl.textContent = "Ingresa tu PIN personal para abrir tu turno.";
+      }
+
+      document.getElementById("pinAuthModal").classList.add("open");
+      setTimeout(() => inputEl.focus(), 120);
+    }
+
+    function submitPinAuth() {
+      const entered = (document.getElementById("pinAuthInput").value || "").trim();
+      const errEl = document.getElementById("pinAuthError");
+
+      if (pendingAuth.role === "BOSS") {
+        const expected = String(appState.config.bossPin || "1234").trim();
+        if (entered !== expected) {
+          errEl.style.display = "block";
+          return;
+        }
+        closeModal("pinAuthModal");
+        appState.session.loggedIn = true;
+        appState.session.role = "BOSS";
+        appState.session.operatorName = "Jefatura";
+        appState.session.shift = "SUPERVISION";
+        saveState(false);
+        document.getElementById("entryGateOverlay").style.display = "none";
+        applyRoleUI();
+        renderAll();
+        syncFromCloud(true);
+        showToast("👁️ Vista Jefatura activa (Modo Solo Lectura)");
+      } else {
+        const prof = appState.config.staffProfiles.find(p => p.id === pendingAuth.staffId);
+        const expected = prof ? String(prof.pin || "").trim() : "";
+        if (expected && entered !== expected) {
+          errEl.style.display = "block";
+          return;
+        }
+        closeModal("pinAuthModal");
+        proceedToGateSheetReview(pendingAuth.shift);
+      }
+    }
+
+    function proceedToGateSheetReview(shiftType) {
+      appState.session.role = "STAFF";
+      appState.session.shift = shiftType;
+
+      const day = getCurrentDay();
+      pendingGateStock = {};
+      appState.config.products.forEach(p => {
+        const st = day.stock[p.id] || { desc: 0, cong: 0 };
+        pendingGateStock[p.id] = { desc: Number(st.desc || 0), cong: Number(st.cong || 0) };
+      });
+
+      const shiftLabels = { AM: "Turno AM", PM: "Turno PM", FULL: "Día Completo" };
+      document.getElementById("gateSheetTitle").textContent = `📋 Apertura ${shiftLabels[shiftType] || shiftType} · ${appState.session.operatorName}`;
+      document.getElementById("gateStep1").style.display = "none";
+      document.getElementById("gateStep2").style.display = "block";
+
+      const tbody = document.getElementById("gateReviewTableBody");
+      tbody.innerHTML = appState.config.products.map(p => {
+        const vals = pendingGateStock[p.id];
+        return `
+          <tr>
+            <td><strong>${escapeHtml(p.name)}</strong></td>
+            <td style="text-align:center;">
+              <input type="number" step="0.5" min="0" value="${vals.desc}" style="width:78px; text-align:center; padding:6px;"
+                onchange="pendingGateStock['${p.id}'].desc = Math.max(0, parseFloat(this.value)||0)" />
+            </td>
+            <td style="text-align:center;">
+              ${p.hasFrozen
+                ? `<input type="number" step="0.5" min="0" value="${vals.cong}" style="width:78px; text-align:center; padding:6px;"
+                    onchange="pendingGateStock['${p.id}'].cong = Math.max(0, parseFloat(this.value)||0)" />`
+                : `<span style="color:var(--muted); font-size:11px;">Fresco</span>`}
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function backToGateStep1() {
-      document.getElementById('gateStep2').style.display = 'none';
-      document.getElementById('gateStep1').style.display = 'block';
+      document.getElementById("gateStep2").style.display = "none";
+      document.getElementById("gateStep1").style.display = "block";
     }
 
     function confirmGateAndStartWork() {
-      const today = todayISO();
-      if (selectedGateShift === 'AM' && state.workingDate !== today) {
-        state.workingDate = today;
-      }
-      const day = ensureDayRecord(state, state.workingDate);
-      const nowTime = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+      const day = getCurrentDay();
+      appState.config.products.forEach(p => {
+        const st = day.stock[p.id];
+        const confirmed = pendingGateStock[p.id];
+        if (st && confirmed) {
+          st.desc = confirmed.desc;
+          if (p.hasFrozen) st.cong = confirmed.cong;
+        }
+      });
+      day.updatedAt = Date.now();
+      appState.session.loggedIn = true;
+      appState.session.role = "STAFF";
+      saveState(true);
+      document.getElementById("entryGateOverlay").style.display = "none";
+      applyRoleUI();
+      renderAll();
+      showToast(`✅ ¡Buen turno, ${appState.session.operatorName}!`);
+    }
 
-      document.querySelectorAll('#gateReviewTableBody input').forEach(inp => {
-        const pid = inp.dataset.gid;
-        const field = inp.dataset.gfield;
-        const val = safeNum(inp.value, 0);
-        const prod = state.products.find(p => p.id === pid);
-        if (prod) prod[field] = val;
+    function requestLogoutConfirmation() {
+      const label = isBossMode()
+        ? "Vista Jefatura (Solo Lectura)"
+        : `${appState.session.operatorName} (${appState.session.shift === "FULL" ? "Día Completo" : "Turno " + appState.session.shift})`;
+      document.getElementById("logoutConfirmText").innerHTML =
+        `Estás dentro como <b>${escapeHtml(label)}</b>.<br><br>¿Confirmas que deseas cerrar esta sesión para cambiar de usuario o salir?`;
+      document.getElementById("logoutConfirmModal").classList.add("open");
+    }
+
+    function confirmLogoutAndOpenGate() {
+      closeModal("logoutConfirmModal");
+      appState.session.loggedIn = false;
+      saveState(false);
+      renderEntryGate();
+    }
+
+    function switchActiveShiftTag(newShift) {
+      if (isBossMode()) return;
+      appState.session.shift = newShift;
+      saveState(false);
+      renderHeaderAndOperatorBar();
+      renderSummary();
+      const names = { AM: "Turno AM", PM: "Turno PM", FULL: "Día Completo" };
+      showToast(`🔄 Marcando movimientos en: ${names[newShift]}`);
+    }
+
+    /* ================= ROLE & THEME APPLICATION ================= */
+    function applyTheme() {
+      const isWine = appState.config.theme === "pink";
+      document.body.classList.toggle("pink", isWine);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", isWine ? "#5c1635" : "#102a4c");
+    }
+
+    function applyRoleUI() {
+      document.body.classList.toggle("readonly-mode", isBossMode());
+      document.getElementById("quickShiftSwitcher").style.display = isBossMode() ? "none" : "inline-flex";
+    }
+
+    /* ================= RENDERING ================= */
+    function renderAll() {
+      applyTheme();
+      applyRoleUI();
+      renderHeaderAndOperatorBar();
+      renderStockList();
+      renderSummary();
+      renderStats();
+      renderSettings();
+    }
+
+    function renderHeaderAndOperatorBar() {
+      const { businessName, logoDataUrl } = appState.config;
+      const { workingDate, operatorName, shift } = appState.session;
+
+      document.getElementById("headerSub").textContent = `${businessName} · ${workingDate}`;
+      const logoBox = document.getElementById("headerLogoBox");
+      if (logoDataUrl) {
+        logoBox.innerHTML = `<img src="${logoDataUrl}" alt="Logo" />`;
+      }
+
+      const badge = document.getElementById("activeShiftBadge");
+      if (isBossMode()) {
+        badge.textContent = "👁️ JEFATURA (SOLO LECTURA)";
+        document.getElementById("activeUserLabel").textContent = "Salir";
+      } else {
+        const shiftIcon = shift === "AM" ? "☀️ AM" : shift === "PM" ? "🌙 PM" : "🕒 DÍA";
+        badge.textContent = shiftIcon;
+        document.getElementById("activeUserLabel").textContent = operatorName;
+      }
+
+      ["AM", "PM", "FULL"].forEach(tag => {
+        const btn = document.getElementById("qShift" + tag);
+        if (btn) btn.classList.toggle("active", shift === tag);
       });
 
-      if (selectedGateShift === 'AM') {
-        state.products.forEach(p => {
-          day.initStock[p.id] = safeNum(p.desc, 0) + safeNum(p.cong, 0);
-        });
-        day.turns.aperturaAM = `${nowTime} (${state.config.operatorName})`;
-      } else {
-        if (pendingCloudHandoff && pendingCloudHandoff.daySnapshot && pendingCloudHandoff.date === state.workingDate) {
-          day.initStock = pendingCloudHandoff.daySnapshot.initStock || day.initStock;
-          day.soldAM = pendingCloudHandoff.daySnapshot.soldAM || {};
-          day.mermaAM = pendingCloudHandoff.daySnapshot.mermaAM || {};
-          day.eggBreakdown.AM = (pendingCloudHandoff.daySnapshot.eggBreakdown && pendingCloudHandoff.daySnapshot.eggBreakdown.AM) || {};
-          day.turns.aperturaAM = pendingCloudHandoff.daySnapshot.turns.aperturaAM || day.turns.aperturaAM;
-        }
-        day.turns.relevoMD = `${nowTime} (${state.config.operatorName})`;
+      const handoffBar = document.getElementById("handoffActionsBar");
+      if (!isBossMode()) {
+        handoffBar.innerHTML = `
+          <button class="btn-action btn-blue" onclick="registerShiftClosure()">📤 Cerrar / Entregar Turno</button>
+          <button class="btn-action btn-gray" onclick="undoLastVoiceAction()">↩️ Deshacer Último</button>
+        `;
       }
-
-      pendingCloudHandoff = null;
-      document.getElementById('incomingHandoffCard').style.display = 'none';
-      document.getElementById('entryGateOverlay').style.display = 'none';
-      saveState(true);
-      renderAll();
-      showToast(`✅ Turno ${selectedGateShift} iniciado con stock confirmado`);
     }
 
-    // =========================================================
-    // 3. SWIPE NAVIGATION BETWEEN TABS
-    // =========================================================
-    function switchTab(tabName) {
-      if (!TABS.includes(tabName)) return;
-      currentTab = tabName;
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tabName);
+    function toggleLowStockFilter() {
+      appState.session.filterLowOnly = !appState.session.filterLowOnly;
+      document.getElementById("btnFilterLow").classList.toggle("active", appState.session.filterLowOnly);
+      renderStockList();
+    }
+
+    function renderStockList() {
+      const day = getCurrentDay();
+      const query = normalizeText(document.getElementById("stockSearchInput")?.value || "");
+      const lowOnly = appState.session.filterLowOnly;
+      const container = document.getElementById("productListContainer");
+
+      const filtered = appState.config.products.filter(p => {
+        const st = day.stock[p.id] || { desc: 0, cong: 0 };
+        const isLow = Number(st.desc) <= Number(p.minStock || 0);
+        if (lowOnly && !isLow) return false;
+        if (query && !normalizeText(p.name).includes(query)) return false;
+        return true;
       });
-      if (tabName === 'resumen') renderSummary();
-      if (tabName === 'estadisticas') renderStats();
-      if (tabName === 'ajustes') renderSettings();
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No hay productos que coincidan con el filtro.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const st = day.stock[p.id] || { desc: 0, cong: 0, soldAM: 0, soldPM: 0, soldFULL: 0, merma: 0 };
+        const desc = Number(st.desc || 0);
+        const cong = Number(st.cong || 0);
+        const totalSold = Number(st.soldAM || 0) + Number(st.soldPM || 0) + Number(st.soldFULL || 0);
+        const isLow = desc <= Number(p.minStock || 0);
+        const descKg = ((desc * (Number(p.portionGrams) || 0)) / 1000).toFixed(2).replace(".", ",");
+        const congKg = ((cong * (Number(p.portionGrams) || 0)) / 1000).toFixed(2).replace(".", ",");
+
+        const eggRecipesHtml = p.id === "huevos" ? `
+          <div class="egg-recipes">
+            ${EGG_RECIPES.map(r => `
+              <button class="btn-recipe" onclick="sellEggRecipe('${r.id}')">
+                <span>${r.label}</span>
+                <span>−${r.eggs}</span>
+              </button>
+            `).join("")}
+          </div>
+        ` : "";
+
+        return `
+          <div class="card prod-card ${isLow ? "low-stock" : ""}">
+            <div class="card-header" style="margin-bottom:4px;">
+              <div class="card-title">${escapeHtml(p.name)} ${isLow ? '<span class="badge badge-danger">Stock Bajo</span>' : ""}</div>
+              <span class="badge">Vendidos: ${formatNum(totalSold)}</span>
+            </div>
+            <div class="prod-meta">Porción: ${p.portionGrams}g · Mínimo alerta: ${p.minStock} ${p.unit}</div>
+
+            <div class="stock-boxes ${p.hasFrozen ? "" : "single"}">
+              <div class="stock-box" onclick="openDirectStockEdit('${p.id}', 'desc')">
+                <div class="stock-box-label">${p.hasFrozen ? "Descongelado / Listo" : "Disponible Fresco"}</div>
+                <div class="stock-box-num ${isLow ? "danger" : ""}">${formatNum(desc)}</div>
+                <div class="stock-box-kg">${descKg} kg</div>
+              </div>
+              ${p.hasFrozen ? `
+                <div class="stock-box" onclick="openDirectStockEdit('${p.id}', 'cong')">
+                  <div class="stock-box-label">Congelado</div>
+                  <div class="stock-box-num">${formatNum(cong)}</div>
+                  <div class="stock-box-kg">${congKg} kg</div>
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="prod-controls ${p.hasFrozen ? "" : "three"}">
+              <button class="btn-qty minus" onclick="sellProduct('${p.id}', 1)">−1</button>
+              <button class="btn-qty minus" onclick="sellProduct('${p.id}', 0.5)">−0,5</button>
+              ${p.hasFrozen ? `<button class="btn-qty thaw" onclick="thawProduct('${p.id}', 1)">❄️→🔥</button>` : ""}
+              <button class="btn-qty merma" onclick="openMermaModal('${p.id}')">📸 Merma</button>
+            </div>
+            ${eggRecipesHtml}
+          </div>
+        `;
+      }).join("");
     }
 
-    (function initSwipeNavigation() {
-      const container = document.getElementById('mainContainer');
-      let startX = 0, startY = 0, isHorizontalTable = false;
-
-      container.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        isHorizontalTable = !!e.target.closest('.table-wrap');
-      }, { passive: true });
-
-      container.addEventListener('touchend', (e) => {
-        if (isHorizontalTable || e.changedTouches.length !== 1) return;
-        const dx = e.changedTouches[0].clientX - startX;
-        const dy = e.changedTouches[0].clientY - startY;
-        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-          const idx = TABS.indexOf(currentTab);
-          if (dx < 0 && idx < TABS.length - 1) switchTab(TABS[idx + 1]);
-          if (dx > 0 && idx > 0) switchTab(TABS[idx - 1]);
-        }
-      }, { passive: true });
-    })();
-
-    // =========================================================
-    // 4. STOCK OPERATIONS & AUTO EGG DEDUCTION
-    // =========================================================
-    function adjustStock(prodId, delta, source = 'desc', recipeLabel = null, skipUndo = false) {
-      const prod = state.products.find(p => p.id === prodId);
-      if (!prod) return { ok: false };
-      const day = ensureDayRecord(state, state.workingDate);
-      const shift = state.config.operatorShift;
-      const soldMap = shift === 'AM' ? day.soldAM : day.soldPM;
-
-      if (!skipUndo) pushUndoSnapshot();
-
-      if (delta < 0) {
-        const qty = Math.abs(delta);
-        if (prod.control === 'single') {
-          prod.desc = Math.max(0, +(prod.desc - qty).toFixed(2));
-        } else {
-          if (prod.desc >= qty) {
-            prod.desc = +(prod.desc - qty).toFixed(2);
-          } else {
-            const rem = +(qty - prod.desc).toFixed(2);
-            prod.desc = 0;
-            prod.cong = Math.max(0, +(prod.cong - rem).toFixed(2));
-          }
-        }
-        soldMap[prod.id] = +((soldMap[prod.id] || 0) + qty).toFixed(2);
-
-        if (prod.id === 'huevos' && recipeLabel) {
-          if (!day.eggBreakdown[shift]) day.eggBreakdown[shift] = {};
-          day.eggBreakdown[shift][recipeLabel] = (day.eggBreakdown[shift][recipeLabel] || 0) + qty;
-        }
-
-        let autoEggs = 0;
-        if (prod.id !== 'huevos' && prod.eggsPerUnit > 0) {
-          const eggProd = state.products.find(p => p.id === 'huevos');
-          if (eggProd) {
-            autoEggs = +(qty * prod.eggsPerUnit).toFixed(2);
-            eggProd.desc = Math.max(0, +(eggProd.desc - autoEggs).toFixed(2));
-            soldMap['huevos'] = +((soldMap['huevos'] || 0) + autoEggs).toFixed(2);
-            if (!day.eggBreakdown[shift]) day.eggBreakdown[shift] = {};
-            day.eggBreakdown[shift][prod.name] = +((day.eggBreakdown[shift][prod.name] || 0) + autoEggs).toFixed(2);
-          }
-        }
-
-        saveState(true);
-        renderAll();
-        showToast(`✓ −${qty} ${prod.name}${autoEggs > 0 ? ` (−${autoEggs} huevos)` : ''}`);
-        return { ok: true, prod, qty, autoEggs };
-      } else {
-        if (prod.control === 'single' || source === 'desc') {
-          prod.desc = +(prod.desc + delta).toFixed(2);
-        } else {
-          prod.cong = +(prod.cong + delta).toFixed(2);
-        }
-        saveState(true);
-        renderAll();
-        showToast(`✓ +${delta} ${prod.name}`);
-        return { ok: true, prod, qty: delta, autoEggs: 0 };
-      }
+    /* ================= STOCK MUTATIONS (GUARDED BY RBAC) ================= */
+    function captureUndoSnapshot() {
+      const date = appState.session.workingDate;
+      lastVoiceUndoSnapshot = {
+        date,
+        dayData: JSON.parse(JSON.stringify(getCurrentDay()))
+      };
     }
 
-    function thawProduct(prodId, qty = 1, skipUndo = false) {
-      const prod = state.products.find(p => p.id === prodId);
-      if (!prod || prod.control !== 'dual') return false;
-      if (prod.cong <= 0) {
-        showToast(`⚠️ No queda ${prod.name} en congelado`);
-        return false;
+    function undoLastVoiceAction() {
+      if (isBossMode()) return;
+      if (!lastVoiceUndoSnapshot) {
+        showToast("No hay una acción reciente para deshacer.");
+        return;
       }
-      if (!skipUndo) pushUndoSnapshot();
-      const move = Math.min(qty, prod.cong);
-      prod.cong = +(prod.cong - move).toFixed(2);
-      prod.desc = +(prod.desc + move).toFixed(2);
+      appState.days[lastVoiceUndoSnapshot.date] = lastVoiceUndoSnapshot.dayData;
+      lastVoiceUndoSnapshot = null;
       saveState(true);
       renderAll();
-      showToast(`❄️→🔥 Pasado ${move} ${prod.name} a descongelado`);
-      return move;
+      showToast("↩️ Último movimiento deshecho.");
+    }
+
+    function sellProduct(prodId, qty) {
+      if (isBossMode()) return;
+      const day = getCurrentDay();
+      const st = day.stock[prodId];
+      const prod = appState.config.products.find(p => p.id === prodId);
+      if (!st || !prod) return;
+
+      captureUndoSnapshot();
+      st.desc = Math.max(0, Math.round((Number(st.desc) - qty) * 100) / 100);
+      const shift = appState.session.shift;
+      if (shift === "AM") st.soldAM = Math.round((Number(st.soldAM || 0) + qty) * 100) / 100;
+      else if (shift === "PM") st.soldPM = Math.round((Number(st.soldPM || 0) + qty) * 100) / 100;
+      else st.soldFULL = Math.round((Number(st.soldFULL || 0) + qty) * 100) / 100;
+
+      day.updatedAt = Date.now();
+      saveState(true);
+      renderStockList();
+      renderSummary();
+      showToast(`−${formatNum(qty)} ${prod.name} (${shift})`);
+    }
+
+    function sellEggRecipe(recipeId) {
+      if (isBossMode()) return;
+      const recipe = EGG_RECIPES.find(r => r.id === recipeId);
+      if (!recipe) return;
+      const day = getCurrentDay();
+      day.eggBreakdown[recipeId] = (day.eggBreakdown[recipeId] || 0) + 1;
+      sellProduct("huevos", recipe.eggs);
+      showToast(`${recipe.label}: −${recipe.eggs} huevos`);
+    }
+
+    function thawProduct(prodId, qty) {
+      if (isBossMode()) return;
+      const day = getCurrentDay();
+      const st = day.stock[prodId];
+      const prod = appState.config.products.find(p => p.id === prodId);
+      if (!st || !prod || !prod.hasFrozen) return;
+
+      if (Number(st.cong) < qty) {
+        showToast(`⚠️ No hay suficiente ${prod.name} en congelador.`);
+        return;
+      }
+
+      captureUndoSnapshot();
+      st.cong = Math.max(0, Math.round((Number(st.cong) - qty) * 100) / 100);
+      st.desc = Math.round((Number(st.desc) + qty) * 100) / 100;
+      st.thawed = Math.round((Number(st.thawed || 0) + qty) * 100) / 100;
+      day.updatedAt = Date.now();
+      saveState(true);
+      renderStockList();
+      renderSummary();
+      showToast(`❄️→🔥 Descongelado +${formatNum(qty)} ${prod.name}`);
     }
 
     function openDirectStockEdit(prodId, field) {
-      const prod = state.products.find(p => p.id === prodId);
-      if (!prod) return;
-      editTarget = { prodId, field };
-      document.getElementById('editStockTitle').textContent = `✏️ ${prod.name}`;
-      document.getElementById('editStockFieldLabel').textContent =
-        prod.control === 'single' ? 'Cantidad disponible' : (field === 'desc' ? 'Cantidad Descongelada' : 'Cantidad Congelada');
-      document.getElementById('editStockInput').value = prod[field];
-      document.getElementById('editStockModal').classList.add('open');
-      setTimeout(() => document.getElementById('editStockInput').focus(), 80);
+      if (isBossMode()) return;
+      const prod = appState.config.products.find(p => p.id === prodId);
+      const st = getCurrentDay().stock[prodId];
+      if (!prod || !st) return;
+
+      editingStockTarget = { prodId, field };
+      document.getElementById("editStockTitle").textContent = `Ajustar ${prod.name}`;
+      document.getElementById("editStockFieldLabel").textContent = field === "desc" ? "Cantidad Descongelada" : "Cantidad Congelada";
+      document.getElementById("editStockInput").value = st[field];
+      document.getElementById("editStockModal").classList.add("open");
     }
 
     function confirmDirectStockEdit() {
-      if (!editTarget) return;
-      const val = parseFloat(document.getElementById('editStockInput').value);
-      if (isNaN(val) || val < 0) return;
-      const prod = state.products.find(p => p.id === editTarget.prodId);
-      if (prod) {
-        pushUndoSnapshot();
-        prod[editTarget.field] = +val.toFixed(2);
-        saveState(true);
-        renderAll();
-        showToast(`✓ ${prod.name} actualizado a ${val}`);
-      }
-      closeModal('editStockModal');
+      if (isBossMode() || !editingStockTarget) return;
+      const val = Math.max(0, parseFloat(document.getElementById("editStockInput").value) || 0);
+      const day = getCurrentDay();
+      captureUndoSnapshot();
+      day.stock[editingStockTarget.prodId][editingStockTarget.field] = val;
+      day.updatedAt = Date.now();
+      closeModal("editStockModal");
+      saveState(true);
+      renderAll();
+      showToast("✅ Stock ajustado manualmente.");
     }
 
-    // =========================================================
-    // 5. MERMA WITH CAMERA PHOTO
-    // =========================================================
+    /* ================= MERMA WITH PHOTO ================= */
     function openMermaModal(prodId) {
-      const prod = state.products.find(p => p.id === prodId);
+      if (isBossMode()) return;
+      const prod = appState.config.products.find(p => p.id === prodId);
       if (!prod) return;
-      mermaTargetId = prodId;
-      mermaCompressedBase64 = '';
-      document.getElementById('mermaProdLabel').textContent = `Producto: ${prod.name}`;
-      document.getElementById('mermaQtyInput').value = 1;
-      document.getElementById('mermaReasonInput').value = '';
-      document.getElementById('mermaPhotoInput').value = '';
-      document.getElementById('mermaPhotoPreview').style.display = 'none';
-      document.getElementById('mermaSourceGroup').style.display = prod.control === 'dual' ? 'flex' : 'none';
-      document.getElementById('mermaModal').classList.add('open');
+      mermaTargetProdId = prodId;
+      mermaPhotoBase64 = "";
+      document.getElementById("mermaProdLabel").textContent = `Producto: ${prod.name}`;
+      document.getElementById("mermaQtyInput").value = 1;
+      document.getElementById("mermaReasonInput").value = "";
+      document.getElementById("mermaPhotoInput").value = "";
+      document.getElementById("mermaPhotoPreview").style.display = "none";
+      document.getElementById("mermaSourceGroup").style.display = prod.hasFrozen ? "flex" : "none";
+      document.getElementById("mermaModal").classList.add("open");
     }
 
     function previewMermaPhoto(event) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = e => {
         const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxW = 480;
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 540;
           const scale = Math.min(1, maxW / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          mermaCompressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
-          const prev = document.getElementById('mermaPhotoPreview');
-          prev.src = mermaCompressedBase64;
-          prev.style.display = 'block';
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          mermaPhotoBase64 = canvas.toDataURL("image/jpeg", 0.68);
+          const prev = document.getElementById("mermaPhotoPreview");
+          prev.src = mermaPhotoBase64;
+          prev.style.display = "block";
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function saveMermaRecord(customQty = null, customReason = null) {
-      const prod = state.products.find(p => p.id === mermaTargetId);
-      if (!prod) return;
-      const qty = customQty !== null ? customQty : parseFloat(document.getElementById('mermaQtyInput').value);
-      if (isNaN(qty) || qty <= 0) return;
-      const source = prod.control === 'single' ? 'desc' : document.getElementById('mermaSourceSelect').value;
-      const reason = (customReason !== null ? customReason : document.getElementById('mermaReasonInput').value.trim()) || 'Rotura / Pérdida en cocina';
+    function saveMermaRecord() {
+      if (isBossMode() || !mermaTargetProdId) return;
+      const prod = appState.config.products.find(p => p.id === mermaTargetProdId);
+      const qty = Math.max(0.5, parseFloat(document.getElementById("mermaQtyInput").value) || 1);
+      const source = prod.hasFrozen ? document.getElementById("mermaSourceSelect").value : "desc";
+      const reason = (document.getElementById("mermaReasonInput").value || "").trim() || "Merma en cocina";
 
-      pushUndoSnapshot();
-      prod[source] = Math.max(0, +(prod[source] - qty).toFixed(2));
+      const day = getCurrentDay();
+      const st = day.stock[prod.id];
+      captureUndoSnapshot();
 
-      const day = ensureDayRecord(state, state.workingDate);
-      const shift = state.config.operatorShift;
-      const mMap = shift === 'AM' ? day.mermaAM : day.mermaPM;
-      mMap[prod.id] = +((mMap[prod.id] || 0) + qty).toFixed(2);
+      if (source === "cong") st.cong = Math.max(0, Number(st.cong) - qty);
+      else st.desc = Math.max(0, Number(st.desc) - qty);
+      st.merma = Math.round((Number(st.merma || 0) + qty) * 100) / 100;
 
-      const timeStr = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-      day.mermaLogs.unshift({
-        id: Date.now(),
-        time: timeStr,
-        shift,
-        user: state.config.operatorName,
+      day.mermas.push({
+        time: getNowTimeStr(),
+        user: appState.session.operatorName,
+        shift: appState.session.shift,
         prodId: prod.id,
         prodName: prod.name,
         qty,
+        source,
         reason,
-        photo: mermaCompressedBase64 || ''
+        photo: mermaPhotoBase64
       });
 
+      day.updatedAt = Date.now();
+      closeModal("mermaModal");
       saveState(true);
       renderAll();
-      closeModal('mermaModal');
-      showToast(`📸 Merma registrada: −${qty} ${prod.name}`);
+      showToast(`📸 Merma guardada: −${formatNum(qty)} ${prod.name}`);
     }
 
-    // =========================================================
-    // 6. CLOUD SYNC & TURN HANDOFF
-    // =========================================================
-    function getFirebaseBase() {
-      let url = (state.config.firebaseUrl || '').trim().replace(/\/+$/, '');
-      if (!url) return null;
-      const room = (state.config.kitchenRoom || 'cocina-1').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-      return `${url}/facilstock/${room}`;
-    }
-
-    async function pushLiveStateToCloud() {
-      const base = getFirebaseBase();
-      if (!base) return;
-      try {
-        await fetch(`${base}/live/${state.workingDate}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            updatedAt: new Date().toISOString(),
-            updatedBy: `${state.config.operatorName} (${state.config.operatorShift})`,
-            products: state.products,
-            day: state.days[state.workingDate]
-          })
-        });
-        updateCloudPill(true);
-      } catch (e) {
-        updateCloudPill(false);
-      }
-    }
-
-    async function sendTurnHandoff(type) {
-      const day = ensureDayRecord(state, state.workingDate);
-      const nowTime = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-      if (type === 'AM_TO_PM') {
-        day.turns.relevoMD = `${nowTime} (${state.config.operatorName})`;
-      } else {
-        day.turns.cierrePM = `${nowTime} (${state.config.operatorName})`;
-      }
-      saveState(true);
-      renderAll();
-
-      const payload = {
-        type,
-        date: state.workingDate,
-        fromUser: state.config.operatorName,
-        fromShift: state.config.operatorShift,
-        timestamp: nowTime,
-        products: state.products.map(p => ({ id: p.id, name: p.name, desc: p.desc, cong: p.cong, control: p.control })),
-        daySnapshot: day
+    /* ================= SHIFT HANDOFF & NOTES (WITH EDIT/DELETE) ================= */
+    function registerShiftClosure() {
+      if (isBossMode()) return;
+      const day = getCurrentDay();
+      const shift = appState.session.shift;
+      const msg = `Cierre ${shift === "FULL" ? "Día Completo" : "Turno " + shift} firmado por ${appState.session.operatorName} a las ${getNowTimeStr()}`;
+      day.handoffs[shift] = {
+        user: appState.session.operatorName,
+        time: getNowTimeStr()
       };
-
-      const base = getFirebaseBase();
-      if (base) {
-        try {
-          await fetch(`${base}/handoff.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          speakLluvia(`Turno enviado a la nube, ${state.config.operatorName}.`);
-          showToast(`☁️ Cierre/traspaso enviado a la nube (${nowTime})`);
-          return;
-        } catch (e) {}
-      }
-
-      const code = 'FS_TURNO:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-      copyTextFallback(code);
-      showToast('📋 Código de traspaso copiado (sin nube activa)');
-    }
-
-    async function syncFromCloud(manual = false) {
-      const base = getFirebaseBase();
-      if (!base) {
-        if (manual) {
-          switchTab('ajustes');
-          showToast('⚙️ Pega primero tu URL de Firebase en Ajustes');
-        }
-        return;
-      }
-      try {
-        const res = await fetch(`${base}/handoff.json`);
-        const data = await res.json();
-        updateCloudPill(true);
-        if (data && data.fromShift !== state.config.operatorShift) {
-          pendingCloudHandoff = data;
-          const card = document.getElementById('incomingHandoffCard');
-          card.style.display = 'block';
-          document.getElementById('incomingHandoffBadge').textContent = `${data.fromShift} · ${data.timestamp}`;
-          document.getElementById('incomingHandoffDesc').textContent =
-            `${data.fromUser} cerró su turno (${data.date}). Abre la hoja para revisar y confirmar.`;
-          if (manual) openIncomingInGate();
-        } else if (manual) {
-          showToast('☁️ Conectado y al día. Sin traspasos pendientes.');
-        }
-      } catch (e) {
-        updateCloudPill(false);
-        if (manual) showToast('⚠️ Sin conexión con Firebase');
-      }
-    }
-
-    function openIncomingInGate() {
-      initEntryGate();
-      selectTurnToReview(state.config.operatorShift);
-    }
-
-    function dismissIncomingHandoff() {
-      document.getElementById('incomingHandoffCard').style.display = 'none';
-    }
-
-    function updateCloudPill(ok) {
-      const pill = document.getElementById('cloudStatusPill');
-      if (!state.config.firebaseUrl) {
-        pill.className = 'cloud-pill badge-gray';
-        pill.textContent = '📱 Solo local';
-      } else if (ok) {
-        pill.className = 'cloud-pill badge-ok';
-        pill.textContent = '☁️ Nube activa';
-      } else {
-        pill.className = 'cloud-pill badge-warn';
-        pill.textContent = '⚠️ Sin señal';
-      }
-    }
-
-    // =========================================================
-    // 7. LOCAL OFFLINE AI ENGINE (QWEN 2.5 INSTRUCT IN CHROME)
-    // =========================================================
-    function updateAIStatusUI(status, detailText, pct = null) {
-      const hPill = document.getElementById('aiHeaderPill');
-      const sBadge = document.getElementById('aiSettingsBadge');
-      const sDetail = document.getElementById('aiStatusDetail');
-      const pWrap = document.getElementById('aiProgressWrap');
-      const pBar = document.getElementById('aiProgressBar');
-      const fab = document.getElementById('voiceFab');
-      const btn = document.getElementById('btnDownloadOfflineAI');
-
-      if (sDetail) sDetail.textContent = detailText;
-
-      if (status === 'loading') {
-        if (hPill) { hPill.className = 'cloud-pill badge-warn'; hPill.textContent = '⏳ IA cargando'; }
-        if (sBadge) { sBadge.className = 'badge badge-warn'; sBadge.textContent = 'Descargando...'; }
-        if (pWrap) pWrap.style.display = 'block';
-        if (pBar && pct !== null) pBar.style.width = `${Math.min(100, Math.round(pct))}%`;
-        if (btn) { btn.disabled = true; btn.textContent = '⏳ Cargando modelo en Chrome...'; }
-      } else if (status === 'ready') {
-        isAIReady = true;
-        if (hPill) { hPill.className = 'cloud-pill badge-ok'; hPill.textContent = '🧠 IA Activa'; }
-        if (sBadge) { sBadge.className = 'badge badge-ok'; sBadge.textContent = 'Lista Offline'; }
-        if (pWrap) pWrap.style.display = 'none';
-        if (fab) fab.classList.add('ai-ready');
-        if (btn) { btn.disabled = false; btn.textContent = '✅ Cerebro IA Activo (Sin Internet)'; }
-      } else {
-        isAIReady = false;
-        if (hPill) { hPill.className = 'cloud-pill badge-gray'; hPill.textContent = '🧠 IA Off'; }
-        if (sBadge) { sBadge.className = 'badge badge-gray'; sBadge.textContent = 'Modo rápido'; }
-        if (pWrap) pWrap.style.display = 'none';
-        if (fab) fab.classList.remove('ai-ready');
-        if (btn) { btn.disabled = false; btn.textContent = '⬇️ Descargar / Activar Cerebro IA'; }
-      }
-    }
-
-    async function initOfflineAIBrain(userTriggered = false) {
-      if (isAIReady || isAILoading) return;
-      isAILoading = true;
-      updateAIStatusUI('loading', 'Conectando motor WebAssembly / WebGPU en Chrome...', 5);
-
-      try {
-        // Carga dinámica directa en navegador (sin servidor ni bundler)
-        const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0');
-        env.allowLocalModels = false;
-        env.useBrowserCache = true;
-
-        const device = navigator.gpu ? 'webgpu' : 'wasm';
-        updateAIStatusUI('loading', `Descargando Qwen 2.5 (350 MB) a caché de Chrome (${device.toUpperCase()})...`, 12);
-
-        offlineGenerator = await pipeline('text-generation', OFFLINE_MODEL_ID, {
-          dtype: 'q4',
-          device: device,
-          progress_callback: (info) => {
-            if (info && typeof info.progress === 'number') {
-              updateAIStatusUI('loading', `Guardando modelo en teléfono: ${Math.round(info.progress)}% (solo la primera vez)`, info.progress);
-            }
-          }
-        });
-
-        isAILoading = false;
-        state.config.offlineAIEnabled = true;
-        saveState(false);
-        updateAIStatusUI('ready', 'Cerebro IA guardado en Chrome. Funciona 100% sin internet.');
-        if (userTriggered) {
-          speakLluvia(`¡Listo ${state.config.operatorName}! Ya tengo mi cerebro inteligente cargado y funciona sin internet.`);
-        }
-      } catch (err) {
-        isAILoading = false;
-        console.error('Error cargando IA offline:', err);
-        updateAIStatusUI('off', 'No se pudo descargar ahora (revisa Wi-Fi). Lluvia sigue funcionando en modo rápido.');
-        if (userTriggered) {
-          showToast('⚠️ No se pudo descargar el modelo. Verifica tu Wi-Fi o espacio libre.');
-        }
-      }
-    }
-
-    function buildLiveKitchenSnapshot() {
-      const day = ensureDayRecord(state, state.workingDate);
-      const stockLines = state.products.map(p => {
-        const sAM = day.soldAM[p.id] || 0;
-        const sPM = day.soldPM[p.id] || 0;
-        const mTotal = (day.mermaAM[p.id] || 0) + (day.mermaPM[p.id] || 0);
-        return `- id:"${p.id}" | ${p.name}: desc=${p.desc}, cong=${p.cong}, min=${p.minAlert}, gramos=${p.grams}, vendidoAM=${sAM}, vendidoPM=${sPM}, merma=${mTotal}`;
-      }).join('\n');
-
-      return `Cocinera actual: ${state.config.operatorName} (Turno ${state.config.operatorShift}). Fecha: ${state.workingDate}.
-Inventario actual:
-${stockLines}
-Recetas huevos: Hotcake=2 huevos, Crepe=2 huevos, Tostadas francesas=1 huevo, Salsa holandesa=3 huevos.`;
-    }
-
-    function executeAIActions(actionsList) {
-      if (!Array.isArray(actionsList) || !actionsList.length) return;
-      pushUndoSnapshot();
-
-      actionsList.forEach(act => {
-        if (!act || !act.op) return;
-        const qty = Math.abs(safeNum(act.qty, 1));
-
-        if (act.op === 'sell' && act.id) {
-          adjustStock(act.id, -qty, 'desc', act.recipe || null, true);
-        } else if (act.op === 'thaw' && act.id) {
-          thawProduct(act.id, qty, true);
-        } else if (act.op === 'merma' && act.id) {
-          mermaTargetId = act.id;
-          mermaCompressedBase64 = '';
-          saveMermaRecord(qty, act.reason || 'Registrado por Lluvia IA');
-        } else if (act.op === 'restock' && act.id) {
-          adjustStock(act.id, qty, act.field === 'cong' ? 'cong' : 'desc', null, true);
-        } else if (act.op === 'set' && act.id) {
-          const prod = state.products.find(p => p.id === act.id);
-          if (prod) {
-            const f = (prod.control === 'dual' && act.field === 'cong') ? 'cong' : 'desc';
-            prod[f] = safeNum(act.qty, 0);
-          }
-        } else if (act.op === 'note' && act.text) {
-          saveNoteText(act.text);
-          if (currentTab === 'resumen') renderSummary();
-        } else if (act.op === 'undo') {
-          undoLastAction(true);
-        }
+      day.notes.push({
+        time: getNowTimeStr(),
+        user: appState.session.operatorName,
+        shift,
+        text: msg
       });
-
+      day.updatedAt = Date.now();
       saveState(true);
-      renderAll();
-    }
-
-    async function runLluviaOfflineAI(rawText) {
-      const fab = document.getElementById('voiceFab');
-      fab.classList.add('thinking');
-      showToast(`🧠 ${state.config.assistantName} pensando...`, 8000);
-
-      const systemPrompt = `Eres ${state.config.assistantName}, asistente inteligente de cocina en Chile para ${state.config.operatorName}.
-Responde SIEMPRE ÚNICAMENTE un objeto JSON válido sin texto extra ni bloques markdown, con este formato exacto:
-{"reply":"respuesta corta, amable y clara para leer en voz alta","actions":[]}
-
-Tipos válidos dentro de "actions" (deja [] si es solo pregunta o consulta):
-- Venta: {"op":"sell","id":"ID_PRODUCTO","qty":2}
-- Descongelar: {"op":"thaw","id":"ID_PRODUCTO","qty":3}
-- Merma/pérdida: {"op":"merma","id":"ID_PRODUCTO","qty":1,"reason":"motivo"}
-- Sumar ingreso: {"op":"restock","id":"ID_PRODUCTO","qty":5,"field":"desc"}
-- Fijar stock exacto: {"op":"set","id":"ID_PRODUCTO","qty":10,"field":"desc"}
-- Guardar nota: {"op":"note","text":"texto de la nota"}
-- Deshacer: {"op":"undo"}
-
-Datos en vivo de la cocina:
-${buildLiveKitchenSnapshot()}`;
-
-      try {
-        const messages = [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: rawText }
-        ];
-
-        const out = await offlineGenerator(messages, {
-          max_new_tokens: 180,
-          temperature: 0.15,
-          do_sample: false
-        });
-
-        fab.classList.remove('thinking');
-        const generated = out[0]?.generated_text;
-        const assistantMsg = Array.isArray(generated)
-          ? generated[generated.length - 1].content
-          : String(generated || '');
-
-        const jsonMatch = assistantMsg.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error('Sin JSON estructurado');
-
-        const parsed = JSON.parse(jsonMatch[0]);
-        if (Array.isArray(parsed.actions) && parsed.actions.length > 0) {
-          executeAIActions(parsed.actions);
-        }
-        if (parsed.reply) {
-          speakLluvia(parsed.reply, 6500);
-          return true;
-        }
-      } catch (e) {
-        fab.classList.remove('thinking');
-        console.warn('Fallback al motor rápido:', e);
-      }
-      return false;
-    }
-
-    function testOfflineAIPrompt() {
-      openVoiceGuideModal();
-      setTimeout(() => document.getElementById('textPromptTestInput').focus(), 100);
-    }
-
-    function submitTextToLluvia() {
-      const inp = document.getElementById('textPromptTestInput');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      inp.value = '';
-      closeModal('voiceGuideModal');
-      handleUserInputToLluvia(txt);
-    }
-
-    async function handleUserInputToLluvia(rawText) {
-      // Si el cerebro IA offline está activo, lo usa primero; si falla, cae al motor instantáneo
-      if (isAIReady && offlineGenerator) {
-        const handled = await runLluviaOfflineAI(rawText);
-        if (handled) return;
-      }
-      processVoiceCommand(rawText);
-    }
-
-    // =========================================================
-    // 8. FAST DETERMINISTIC VOICE BRAIN (INSTANT FALLBACK)
-    // =========================================================
-    const VOICE_STOPWORDS = new Set([
-      'como', 'cuando', 'donde', 'quien', 'cual', 'cuanto', 'cuantos', 'cuanta', 'cuantas',
-      'hola', 'lluvia', 'para', 'tiene', 'tienen', 'esta', 'estan', 'esto', 'esos',
-      'turno', 'hoy', 'ayer', 'manana', 'tarde', 'noche', 'vendi', 'vendio', 'saco', 'sacar',
-      'nota', 'apunte', 'nuevo', 'nueva', 'producto', 'favor', 'por', 'con', 'sin', 'del', 'las', 'los'
-    ]);
-
-    function openVoiceGuideModal() {
-      document.getElementById('voiceGuideModal').classList.add('open');
-    }
-
-    function speakLluvia(text, durationMs = 5200) {
-      showToast(`💧 ${state.config.assistantName}: ${text}`, durationMs);
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(text);
-        utt.lang = 'es-CL';
-        utt.rate = 1.05;
-        window.speechSynthesis.speak(utt);
-      }
-    }
-
-    function normalizeStr(s) {
-      return s.toLowerCase()
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9\s,.]/g, ' ')
-        .replace(/\s+/g, ' ').trim();
-    }
-
-    function levenshtein(a, b) {
-      const m = a.length, n = b.length;
-      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          dp[i][j] = a[i - 1] === b[j - 1]
-            ? dp[i - 1][j - 1]
-            : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
-        }
-      }
-      return dp[m][n];
-    }
-
-    function extractQuantity(spokenNorm, fallback = 1) {
-      const numWords = {
-        'cero': 0, 'un': 1, 'uno': 1, 'una': 1, 'medio': 0.5, 'media': 0.5,
-        'dos': 2, 'tres': 3, 'cuatro': 4, 'cinco': 5, 'seis': 6,
-        'siete': 7, 'ocho': 8, 'nueve': 9, 'diez': 10, 'once': 11, 'doce': 12,
-        'quince': 15, 'veinte': 20, 'treinta': 30, 'cuarenta': 40, 'cincuenta': 50, 'cien': 100
-      };
-      const digitMatch = spokenNorm.match(/(\d+(?:[.,]\d+)?)/);
-      if (digitMatch) return parseFloat(digitMatch[1].replace(',', '.'));
-      for (const [word, val] of Object.entries(numWords)) {
-        if (new RegExp(`\\b${word}\\b`).test(spokenNorm)) return val;
-      }
-      return fallback;
-    }
-
-    function buildDynamicAliases(prod) {
-      const base = normalizeStr(prod.name);
-      const variants = new Set([base]);
-      if (base.endsWith('s')) {
-        variants.add(base.slice(0, -1));
-      } else {
-        variants.add(base + 's');
-        variants.add(base + 'es');
-      }
-      const fixedAliases = {
-        vacuno: ['vacuno', 'vacunos', 'bacuno', 'bacunos', 'macuno', 'vacuna'],
-        pollo_sand: ['pollo sandwich', 'pollo sanguche', 'pollo pan', 'pollo'],
-        pechuga: ['pechuga', 'pechugas', 'pechuca', 'pechuga al plato'],
-        lomo: ['lomo', 'lomos', 'lombo', 'plomo'],
-        mechada: ['mechada', 'mechadas', 'mecha', 'mechado'],
-        hamb_lentejas: ['lenteja', 'lentejas', 'hamburguesa', 'hamburguesa de lentejas'],
-        salmon_porc: ['salmon porcion', 'salon porcion'],
-        salmon_cal: ['salmon caliente', 'salmon en caliente', 'salon caliente'],
-        salmon_frio: ['salmon frio', 'salmon en frio', 'salon frio'],
-        huevos: ['huevo', 'huevos', 'buevo', 'webos']
-      };
-      (fixedAliases[prod.id] || []).forEach(a => variants.add(a));
-      return Array.from(variants);
-    }
-
-    function findBestProductByVoice(spokenNorm) {
-      let bestProd = null;
-      let bestScore = 0;
-
-      for (const prod of state.products) {
-        const candidates = buildDynamicAliases(prod);
-        for (const cand of candidates) {
-          if (cand.length < 3) continue;
-          if (new RegExp(`\\b${cand}\\b`).test(spokenNorm) || spokenNorm.includes(cand)) {
-            const score = cand.length + 14;
-            if (score > bestScore) { bestScore = score; bestProd = prod; }
-          } else {
-            const words = spokenNorm.split(' ');
-            const candFirst = cand.split(' ')[0];
-            for (const w of words) {
-              if (VOICE_STOPWORDS.has(w)) continue;
-              if (w.length >= 4 && candFirst.length >= 4) {
-                const dist = levenshtein(w, candFirst);
-                if (dist === 1 || (dist === 2 && candFirst.length >= 6)) {
-                  const score = 9 - dist;
-                  if (score > bestScore) { bestScore = score; bestProd = prod; }
-                }
-              }
-            }
-          }
-        }
-      }
-
-      if (!bestProd && (spokenNorm.includes('salmon') || spokenNorm.includes('salon'))) {
-        return { ambiguousSalmon: true };
-      }
-      return { prod: bestProd };
-    }
-
-    function handleCreateProductByVoice(rawText, cleanNorm) {
-      const user = state.config.operatorName;
-      let namePart = rawText
-        .replace(/^(hola\s+)?(lluvia\s+)?(por\s+favor\s+)?(agrega|agregar|crea|crear|anade|añade|nuevo|nueva)\s+(un\s+|el\s+|la\s+)?(producto|ingrediente)\s+(nuevo\s+)?(llamado\s+|que\s+se\s+llame\s+)?/i, '')
-        .trim();
-
-      namePart = namePart
-        .replace(/\b(de\s+\d+\s*(gramos|gr|g))\b/gi, '')
-        .replace(/\b(con\s+\d+.*|directo.*|congelado.*|descongelado.*)\b/gi, '')
-        .replace(/[.,!?]+$/g, '')
-        .trim();
-
-      if (!namePart || namePart.length < 2) {
-        speakLluvia(`Dime el nombre del producto nuevo, ${user}.`);
-        return;
-      }
-
-      const formattedName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
-      const exists = state.products.find(p => normalizeStr(p.name) === normalizeStr(formattedName));
-      if (exists) {
-        speakLluvia(`Ya tienes ${exists.name} en tu lista, ${user}.`);
-        return;
-      }
-
-      const gramsMatch = cleanNorm.match(/(\d+)\s*(gramos|gr|g)\b/);
-      const grams = gramsMatch ? parseInt(gramsMatch[1], 10) : 0;
-      const isSingle = /\b(directo|sin congelado|solo disponible)\b/.test(cleanNorm);
-
-      let descQty = 0, congQty = 0;
-      const descMatch = cleanNorm.match(/(\d+(?:[.,]\d+)?)\s*(descongelado|descongelados|disponible|disponibles|porcion|porciones|unidad|unidades)/);
-      const congMatch = cleanNorm.match(/(\d+(?:[.,]\d+)?)\s*(congelado|congelados)/);
-
-      if (descMatch) descQty = parseFloat(descMatch[1].replace(',', '.'));
-      if (congMatch) congQty = parseFloat(congMatch[1].replace(',', '.'));
-      if (!descMatch && !congMatch) {
-        const genericWith = cleanNorm.match(/\bcon\s+(\d+(?:[.,]\d+)?)/);
-        if (genericWith) descQty = parseFloat(genericWith[1].replace(',', '.'));
-      }
-
-      pushUndoSnapshot();
-      const newProd = {
-        id: 'prod_' + Date.now(),
-        name: formattedName,
-        mode: grams > 0 ? 'weight' : 'unit',
-        grams,
-        minAlert: 5,
-        control: isSingle ? 'single' : 'dual',
-        eggsPerUnit: 0,
-        desc: descQty,
-        cong: isSingle ? 0 : congQty
-      };
-
-      state.products.push(newProd);
-      const day = ensureDayRecord(state, state.workingDate);
-      day.initStock[newProd.id] = descQty + (isSingle ? 0 : congQty);
-      saveState(true);
-      renderAll();
-
-      let msg = `Listo ${user}, agregué ${formattedName} a tu inventario y vocabulario`;
-      if (grams > 0) msg += ` (${grams} g)`;
-      if (descQty > 0 || congQty > 0) msg += ` con ${descQty} descongelados${!isSingle && congQty > 0 ? ` y ${congQty} congelados` : ''}`;
-      msg += '.';
-      speakLluvia(msg);
-    }
-
-    function speakSoldBreakdown() {
-      const user = state.config.operatorName;
-      const day = ensureDayRecord(state, state.workingDate);
-      const itemsSold = [];
-
-      state.products.forEach(p => {
-        const totalProd = +((day.soldAM[p.id] || 0) + (day.soldPM[p.id] || 0)).toFixed(2);
-        if (totalProd > 0) {
-          itemsSold.push(`${totalProd} ${p.name}`);
-        }
-      });
-
-      if (!itemsSold.length) {
-        speakLluvia(`Todavía no tenemos ventas registradas hoy, ${user}.`);
-        return;
-      }
-
-      const detailStr = itemsSold.join(', ');
-      speakLluvia(`Hoy llevamos vendido: ${detailStr}.`, 7500);
-    }
-
-    function processVoiceCommand(rawText) {
-      const user = state.config.operatorName;
-      const assistant = state.config.assistantName;
-      let clean = normalizeStr(rawText);
-      const wake = normalizeStr(assistant);
-      if (clean.startsWith(wake + ' ')) clean = clean.slice(wake.length + 1).trim();
-
-      if (/^(hola|buenos dias|buenas tardes|estas ahi|lluvia)$/.test(clean)) {
-        speakLluvia(`¡Hola, ${user}! Te escucho, ¿qué anotamos?`);
-        return;
-      }
-      if (/(que te puedo decir|ayuda|comandos|como funcionas)/.test(clean)) {
-        openVoiceGuideModal();
-        speakLluvia(`Aquí tienes ejemplos de todo lo que puedes pedirme, ${user}.`);
-        return;
-      }
-
-      if (/\b(nota|apunte)\b/.test(clean) || /^(anota que|registra que|escribe que|deja dicho)\b/.test(clean)) {
-        let noteBody = rawText
-          .replace(/^(hola\s+)?(lluvia\s+)?(por\s+favor\s+)?(haz|hacer|crea|crear|agrega|agregar|anota|anotar|pon|poner|deja|escribe|registra)\s+(una\s+|un\s+|la\s+|el\s+)?(nota|apunte)(\s+que\s+diga|\s+que|\s+de)?[:\s,-]*/i, '')
-          .trim();
-        if (!noteBody || noteBody.length < 2) {
-          speakLluvia(`Dime qué quieres que anote en la nota, ${user}.`);
-          return;
-        }
-        noteBody = noteBody.charAt(0).toUpperCase() + noteBody.slice(1);
-        saveNoteText(noteBody);
-        if (currentTab === 'resumen') renderSummary();
-        speakLluvia(`Nota guardada: "${noteBody}", ${user}.`);
-        return;
-      }
-
-      if (/\b(agrega|agregar|crea|crear|anade|añade|nuevo|nueva)\b.*\b(producto|ingrediente)\b/.test(clean)) {
-        handleCreateProductByVoice(rawText, clean);
-        return;
-      }
-
-      if (/^(deshacer|me equivoque|cancela lo ultimo|borra lo ultimo)$/.test(clean)) {
-        undoLastAction(false);
-        return;
-      }
-      if (/^(no perdon|perdon|en realidad|mejor|cambialo a|eran|fueron)\b/.test(clean)) {
-        if (!lastVoiceAction) {
-          speakLluvia(`No tengo un movimiento anterior para corregir, ${user}.`);
-          return;
-        }
-        const newQty = extractQuantity(clean, null);
-        if (newQty === null) {
-          speakLluvia(`¿A qué cantidad lo cambio, ${user}?`);
-          return;
-        }
-        undoLastAction(true);
-        if (lastVoiceAction.type === 'sale') {
-          const r = adjustStock(lastVoiceAction.prodId, -newQty, 'desc', lastVoiceAction.recipeLabel);
-          if (r.ok) {
-            lastVoiceAction.qty = newQty;
-            speakLluvia(`Corregido a ${newQty} ${r.prod.name}, ${user}.`);
-          }
-        } else if (lastVoiceAction.type === 'set') {
-          const prod = state.products.find(p => p.id === lastVoiceAction.prodId);
-          if (prod) {
-            pushUndoSnapshot();
-            prod[lastVoiceAction.field] = newQty;
-            saveState(true);
-            renderAll();
-            speakLluvia(`Corregido: quedan ${newQty} ${prod.name}.`);
-          }
-        }
-        return;
-      }
-
-      if (/(cuanto hemos vendido|cuanto se ha vendido|que hemos vendido|que se vendio|detalle de ventas|resumen de ventas|cuanto vendimos)/.test(clean)) {
-        speakSoldBreakdown();
-        return;
-      }
-
-      if (/(como va el dia|como vamos|como va mi turno|como esta el dia|como estamos|que falta|que esta bajo|que me falta)/.test(clean)) {
-        const day = ensureDayRecord(state, state.workingDate);
-        let totalPortions = 0;
-        state.products.forEach(p => {
-          if (p.id !== 'huevos') {
-            totalPortions += (day.soldAM[p.id] || 0) + (day.soldPM[p.id] || 0);
-          }
-        });
-        const low = state.products.filter(p => (p.desc + p.cong) <= p.minAlert).map(p => p.name);
-        if (low.length) {
-          speakLluvia(`Llevamos ${totalPortions} porciones vendidas hoy, ${user}. Ojo que está bajo: ${low.slice(0, 4).join(', ')}.`);
-        } else {
-          speakLluvia(`Llevamos ${totalPortions} porciones vendidas hoy y todo el stock está sobre el mínimo, ${user}.`);
-        }
-        return;
-      }
-
-      if (/^(cuanto|cuantos|cuanta|cuantas)\b/.test(clean)) {
-        const qMatch = findBestProductByVoice(clean);
-        if (qMatch.ambiguousSalmon) {
-          speakLluvia(`¿Salmón en frío, caliente o porción, ${user}?`);
-          return;
-        }
-        if (qMatch.prod) {
-          const p = qMatch.prod;
-          if (p.control === 'dual') {
-            speakLluvia(`De ${p.name} quedan ${p.desc} descongelados y ${p.cong} congelados.`);
-          } else {
-            speakLluvia(`De ${p.name} quedan ${p.desc} disponibles.`);
-          }
-          return;
-        }
-      }
-
-      if (/(entrega mi turno|entregar turno|cierra el dia|cerrar dia)/.test(clean)) {
-        sendTurnHandoff(state.config.operatorShift === 'AM' ? 'AM_TO_PM' : 'PM_CLOSE');
-        return;
-      }
-
-      if (/^(quedan|queda|tengo|tenemos|conte|hay)\b/.test(clean)) {
-        const cMatch = findBestProductByVoice(clean);
-        if (cMatch.ambiguousSalmon) {
-          speakLluvia(`¿Salmón en frío, caliente o porción, ${user}?`);
-          return;
-        }
-        if (cMatch.prod) {
-          const prod = cMatch.prod;
-          const qty = extractQuantity(clean, null);
-          if (qty === null) {
-            speakLluvia(`¿Qué cantidad queda de ${prod.name}, ${user}?`);
-            return;
-          }
-          const field = (prod.control === 'dual' && /\b(congelado|congelados)\b/.test(clean)) ? 'cong' : 'desc';
-          pushUndoSnapshot();
-          prod[field] = qty;
-          lastVoiceAction = { type: 'set', prodId: prod.id, field, qty };
-          saveState(true);
-          renderAll();
-          speakLluvia(`Anotado: quedan ${qty} ${prod.name}${prod.control === 'dual' ? (field === 'cong' ? ' congelados' : ' descongelados') : ''}.`);
-          return;
-        }
-      }
-
-      const segments = clean
-        .split(/\s*(?:,|\by\b|\bcon\b|\bmas\b)\s*/)
-        .map(s => s.trim())
-        .filter(Boolean);
-
-      if (segments.length > 1) {
-        const actions = [];
-        for (const seg of segments) {
-          let matchedRecipe = null;
-          for (const rec of EGG_RECIPES) {
-            const rNorm = normalizeStr(rec.key);
-            if (seg.includes(rNorm) || (rec.key === 'Crepe' && seg.includes('crep'))) {
-              matchedRecipe = rec;
-              break;
-            }
-          }
-          if (matchedRecipe) {
-            const q = extractQuantity(seg, 1);
-            actions.push({ kind: 'recipe', rec: matchedRecipe, qty: q });
-            continue;
-          }
-          const m = findBestProductByVoice(seg);
-          if (m.ambiguousSalmon) {
-            speakLluvia(`¿Salmón en frío, caliente o porción, ${user}?`);
-            return;
-          }
-          if (m.prod) {
-            const q = extractQuantity(seg, 1);
-            actions.push({ kind: 'prod', prod: m.prod, qty: q });
-          }
-        }
-
-        if (actions.length >= 2) {
-          pushUndoSnapshot();
-          const summaryParts = [];
-          actions.forEach(act => {
-            if (act.kind === 'recipe') {
-              const totalEggs = act.qty * act.rec.eggs;
-              adjustStock('huevos', -totalEggs, 'desc', act.rec.key, true);
-              summaryParts.push(`${act.qty} ${act.rec.key}`);
-            } else {
-              adjustStock(act.prod.id, -act.qty, 'desc', null, true);
-              summaryParts.push(`${act.qty} ${act.prod.name}`);
-            }
-          });
-          lastVoiceAction = null;
-          speakLluvia(`Anotado: ${summaryParts.join(', ')}.`);
-          return;
-        }
-      }
-
-      for (const rec of EGG_RECIPES) {
-        const rNorm = normalizeStr(rec.key);
-        if (clean.includes(rNorm) || (rec.key === 'Crepe' && clean.includes('crep'))) {
-          const qty = extractQuantity(clean, 1);
-          const totalEggs = qty * rec.eggs;
-          adjustStock('huevos', -totalEggs, 'desc', rec.key);
-          lastVoiceAction = { type: 'sale', prodId: 'huevos', qty: totalEggs, recipeLabel: rec.key };
-          speakLluvia(`Anotado ${qty} ${rec.key}, ${totalEggs} huevos menos.`);
-          return;
-        }
-      }
-
-      const match = findBestProductByVoice(clean);
-      if (match.ambiguousSalmon) {
-        speakLluvia(`¿Salmón en frío, caliente o porción, ${user}?`);
-        return;
-      }
-      if (!match.prod) {
-        speakLluvia(`No te entendí bien, ${user}. ¿Me repites?`);
-        return;
-      }
-
-      const prod = match.prod;
-      const qty = extractQuantity(clean, 1);
-
-      if (/(merma|se rompio|rompieron|se cayo|malo|perdida|botar)/.test(clean)) {
-        mermaTargetId = prod.id;
-        mermaCompressedBase64 = '';
-        saveMermaRecord(qty, 'Registrado por voz');
-        speakLluvia(`Merma anotada: ${qty} ${prod.name}.`);
-        return;
-      }
-      if (/(descongela|descongelar|baja del congelador|saca del congelador|saque.*congelador|pase.*descongelado)/.test(clean)) {
-        const moved = thawProduct(prod.id, qty);
-        if (moved) speakLluvia(`Listo, ${moved} ${prod.name} descongelados.`);
-        else speakLluvia(`No queda ${prod.name} congelado, ${user}.`);
-        return;
-      }
-      if (/(llegaron|llego|suma|agrega|ingresa|repone|entraron)/.test(clean)) {
-        adjustStock(prod.id, qty, 'desc');
-        speakLluvia(`Sumados ${qty} ${prod.name}.`);
-        return;
-      }
-
-      const res = adjustStock(prod.id, -qty, 'desc');
-      if (res.ok) {
-        lastVoiceAction = { type: 'sale', prodId: prod.id, qty, recipeLabel: null };
-        let msg = `Listo, ${qty} ${prod.name}`;
-        if (res.autoEggs > 0) msg += ` y ${res.autoEggs} huevos`;
-        msg += '.';
-        if (prod.control === 'dual' && prod.desc <= 2 && prod.cong > 0) {
-          msg += ` Ojo ${user}, quedan ${prod.desc} descongelados.`;
-        }
-        speakLluvia(msg);
-      }
-    }
-
-    (function initSpeechRecognition() {
-      const fab = document.getElementById('voiceFab');
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        fab.onclick = () => openVoiceGuideModal();
-        return;
-      }
-      const recognition = new SpeechRec();
-      recognition.lang = 'es-CL';
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-
-      fab.onclick = () => {
-        try {
-          fab.classList.add('listening');
-          showToast(`💧 ${state.config.assistantName} escuchando...`);
-          recognition.start();
-        } catch (e) {}
-      };
-      recognition.onresult = (event) => {
-        fab.classList.remove('listening');
-        handleUserInputToLluvia(event.results[0][0].transcript);
-      };
-      recognition.onerror = () => {
-        fab.classList.remove('listening');
-        speakLluvia(`No te escuché, ${state.config.operatorName}. Toca de nuevo.`);
-      };
-      recognition.onend = () => { fab.classList.remove('listening'); };
-    })();
-
-    // =========================================================
-    // 9. RENDERING UI & QUICK FILTERS
-    // =========================================================
-    function formatKg(units, grams) {
-      if (!grams || grams <= 0) return '';
-      const kg = (safeNum(units, 0) * grams) / 1000;
-      return `${kg.toFixed(2).replace('.', ',')} kg`;
-    }
-
-    function toggleLowStockFilter() {
-      filterLowOnly = !filterLowOnly;
-      document.getElementById('btnFilterLow').classList.toggle('active', filterLowOnly);
-      renderStockList();
-    }
-
-    function renderAll() {
-      document.body.classList.toggle('pink', state.config.themeMode === 'pink');
-      document.getElementById('headerSub').textContent = `${state.config.businessName} · ${state.workingDate}`;
-      if (state.config.logoDataUrl) {
-        document.getElementById('headerLogoBox').innerHTML = `<img src="${state.config.logoDataUrl}" alt="Logo" />`;
-      }
-
-      document.getElementById('activeShiftBadge').textContent = state.config.operatorShift === 'AM' ? '☀️ AM' : '🌙 PM';
-      document.getElementById('activeUserLabel').textContent = state.config.operatorName;
-      updateCloudPill(!!state.config.firebaseUrl);
-
-      const hBar = document.getElementById('handoffActionsBar');
-      if (state.config.operatorShift === 'AM') {
-        hBar.innerHTML = `
-          <button class="btn-action btn-blue" onclick="reopenEntryGate()">📋 Hoja Apertura AM</button>
-          <button class="btn-action btn-primary" onclick="sendTurnHandoff('AM_TO_PM')">📤 Entregar Turno a PM</button>
-        `;
-      } else {
-        hBar.innerHTML = `
-          <button class="btn-action btn-blue" onclick="syncFromCloud(true)">📥 Recibir Relevo AM</button>
-          <button class="btn-action btn-primary" onclick="sendTurnHandoff('PM_CLOSE')">🔒 Cerrar Día PM</button>
-        `;
-      }
-
-      renderStockList();
-      if (currentTab === 'resumen') renderSummary();
-      if (currentTab === 'estadisticas') renderStats();
-    }
-
-    function renderStockList() {
-      const container = document.getElementById('productListContainer');
-      const query = normalizeStr(document.getElementById('stockSearchInput')?.value || '');
-
-      const filtered = state.products.filter(p => {
-        const total = safeNum(p.desc, 0) + safeNum(p.cong, 0);
-        if (filterLowOnly && total > p.minAlert) return false;
-        if (query && !normalizeStr(p.name).includes(query)) return false;
-        return true;
-      });
-
-      if (!filtered.length) {
-        container.innerHTML = `
-          <div class="card" style="text-align:center; color:var(--muted); padding:24px 14px;">
-            ${filterLowOnly ? '🎉 ¡Excelente! No hay productos bajo el mínimo.' : 'No se encontraron productos con ese nombre.'}
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(p => {
-        const desc = safeNum(p.desc, 0);
-        const cong = safeNum(p.cong, 0);
-        const total = +(desc + cong).toFixed(2);
-        const isLow = total <= p.minAlert;
-        const isDual = p.control === 'dual';
-
-        return `
-          <div class="card prod-card ${isLow ? 'low-stock' : ''}">
-            <div class="card-header" style="margin-bottom:4px;">
-              <div>
-                <div class="card-title">${p.name} ${p.eggsPerUnit > 0 ? `<span class="badge" style="font-size:10px;">🥚 ${p.eggsPerUnit}/u</span>` : ''}</div>
-                <div class="prod-meta">Total: <b>${total}</b> ${p.grams > 0 ? `(${formatKg(total, p.grams)})` : ''} · Mín: ${p.minAlert}</div>
-              </div>
-              ${isLow ? '<span class="badge badge-danger">⚠️ Bajo</span>' : ''}
-            </div>
-
-            <div class="stock-boxes ${isDual ? '' : 'single'}">
-              <div class="stock-box" onclick="openDirectStockEdit('${p.id}', 'desc')" title="Tocar para editar exacto">
-                <div class="stock-box-label">${isDual ? 'Descongelado' : 'Disponible'} ✏️</div>
-                <div class="stock-box-num ${desc <= p.minAlert ? 'danger' : ''}">${desc}</div>
-                <div class="stock-box-kg">${p.grams > 0 ? formatKg(desc, p.grams) : 'unidades'}</div>
-              </div>
-              ${isDual ? `
-              <div class="stock-box" onclick="openDirectStockEdit('${p.id}', 'cong')" title="Tocar para editar exacto">
-                <div class="stock-box-label">Congelado ✏️</div>
-                <div class="stock-box-num">${cong}</div>
-                <div class="stock-box-kg">${p.grams > 0 ? formatKg(cong, p.grams) : 'unidades'}</div>
-              </div>` : ''}
-            </div>
-
-            <div class="prod-controls ${isDual ? '' : 'three'}">
-              <button class="btn-qty minus" onclick="adjustStock('${p.id}', -1)">−1</button>
-              <button class="btn-qty minus" onclick="adjustStock('${p.id}', -0.5)">−0,5</button>
-              ${isDual ? `<button class="btn-qty thaw" onclick="thawProduct('${p.id}', 1)">❄️→🔥 1</button>` : ''}
-              <button class="btn-qty merma" onclick="openMermaModal('${p.id}')">📸 Merma</button>
-            </div>
-
-            ${p.id === 'huevos' ? `
-              <div class="egg-recipes">
-                ${EGG_RECIPES.map(r => `
-                  <button class="btn-recipe" onclick="adjustStock('huevos', -${r.eggs}, 'desc', '${r.key}')">
-                    <span>🥞 ${r.key}</span>
-                    <span>−${r.eggs} 🥚</span>
-                  </button>
-                `).join('')}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function setReportScope(scope) {
-      reportScope = scope;
-      document.getElementById('filterAllBtn').className = `btn-action ${scope === 'ALL' ? 'btn-primary' : 'btn-gray'}`;
-      document.getElementById('filterMyBtn').className = `btn-action ${scope === 'MY' ? 'btn-primary' : 'btn-gray'}`;
       renderSummary();
-    }
-
-    function changeWorkingDate(newDate) {
-      if (!newDate) return;
-      state.workingDate = newDate;
-      ensureDayRecord(state, newDate);
-      saveState(false);
-      renderAll();
-    }
-
-    function renderSummary() {
-      document.getElementById('summaryDatePicker').value = state.workingDate;
-      const day = ensureDayRecord(state, state.workingDate);
-      const myShift = state.config.operatorShift;
-
-      document.getElementById('turnStatusBox').innerHTML = `
-        <div style="background:var(--bg); padding:6px; border-radius:8px; border:1px solid var(--border);">
-          <div style="color:var(--muted);">Apertura AM</div>
-          <b>${day.turns.aperturaAM}</b>
-        </div>
-        <div style="background:var(--bg); padding:6px; border-radius:8px; border:1px solid var(--border);">
-          <div style="color:var(--muted);">Relevo Mediodía</div>
-          <b>${day.turns.relevoMD}</b>
-        </div>
-        <div style="background:var(--bg); padding:6px; border-radius:8px; border:1px solid var(--border);">
-          <div style="color:var(--muted);">Cierre PM</div>
-          <b>${day.turns.cierrePM}</b>
-        </div>
-      `;
-
-      const tbody = document.getElementById('summaryTableBody');
-      tbody.innerHTML = state.products.map(p => {
-        const ini = day.initStock[p.id] ?? (p.desc + p.cong);
-        const am = reportScope === 'MY' && myShift !== 'AM' ? '-' : (day.soldAM[p.id] || 0);
-        const pm = reportScope === 'MY' && myShift !== 'PM' ? '-' : (day.soldPM[p.id] || 0);
-        const mAM = day.mermaAM[p.id] || 0;
-        const mPM = day.mermaPM[p.id] || 0;
-        const merma = reportScope === 'MY' ? (myShift === 'AM' ? mAM : mPM) : +(mAM + mPM).toFixed(2);
-        const isLow = (p.desc + p.cong) <= p.minAlert;
-
-        return `
-          <tr class="${isLow ? 'row-low' : ''}">
-            <td><b>${p.name}</b></td>
-            <td>${ini}</td>
-            <td>${am}</td>
-            <td>${pm}</td>
-            <td style="color:${merma > 0 ? 'var(--warn)' : 'inherit'}; font-weight:${merma > 0 ? '700' : '400'};">${merma}</td>
-            <td><b>${p.desc}</b></td>
-            <td>${p.control === 'dual' ? p.cong : '-'}</td>
-          </tr>
-        `;
-      }).join('');
-
-      const amEggs = Object.entries(day.eggBreakdown.AM || {}).map(([k, v]) => `${k}: ${v}`).join(' | ');
-      const pmEggs = Object.entries(day.eggBreakdown.PM || {}).map(([k, v]) => `${k}: ${v}`).join(' | ');
-      document.getElementById('eggBreakdownBox').innerHTML = `
-        <b>🥚 Desglose Huevos:</b><br/>
-        AM → ${amEggs || 'Sin registros'}<br/>
-        PM → ${pmEggs || 'Sin registros'}
-      `;
-
-      const mLogs = reportScope === 'MY' ? day.mermaLogs.filter(m => m.shift === myShift) : day.mermaLogs;
-      document.getElementById('mermaCountBadge').textContent = mLogs.length;
-      const mCont = document.getElementById('mermaListContainer');
-      if (!mLogs.length) {
-        mCont.innerHTML = 'Sin mermas registradas en este período.';
-      } else {
-        mCont.innerHTML = mLogs.map(m => `
-          <div style="display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
-            ${m.photo ? `<img src="${m.photo}" class="merma-thumb" onclick="window.open('${m.photo}')" />` : '<div style="width:54px;height:54px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;">📷</div>'}
-            <div style="flex:1;">
-              <div><b>${m.prodName}</b> (−${m.qty}) · <span class="badge">${m.shift} · ${m.user}</span></div>
-              <div style="margin-top:2px;">${m.reason}</div>
-              <div style="font-size:11px; color:var(--muted);">${m.time}</div>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      const notes = reportScope === 'MY' ? day.notes.filter(n => n.shift === myShift) : day.notes;
-      const nCont = document.getElementById('notesListContainer');
-      nCont.innerHTML = notes.length
-        ? notes.map(n => `<div style="padding:5px 0; border-bottom:1px dashed var(--border);">• <b>[${n.time} ${n.shift} - ${n.user}]</b> ${n.text}</div>`).join('')
-        : '<span style="color:var(--muted);">Sin notas registradas.</span>';
+      showToast(`📤 ${msg}`);
     }
 
     function addManualNote() {
-      const inp = document.getElementById('manualNoteInput');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      saveNoteText(txt);
-      inp.value = '';
-      renderSummary();
-      showToast('✓ Nota guardada');
-    }
+      if (isBossMode()) return;
+      const input = document.getElementById("manualNoteInput");
+      const text = (input.value || "").trim();
+      if (!text) return;
 
-    function saveNoteText(text) {
-      const day = ensureDayRecord(state, state.workingDate);
-      const time = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-      day.notes.unshift({
-        time,
-        shift: state.config.operatorShift,
-        user: state.config.operatorName,
+      const day = getCurrentDay();
+      day.notes.push({
+        time: getNowTimeStr(),
+        user: appState.session.operatorName,
+        shift: appState.session.shift,
         text
       });
+      input.value = "";
+      day.updatedAt = Date.now();
       saveState(true);
+      renderSummary();
+      showToast("📝 Nota guardada.");
     }
 
-    function renderStats() {
-      const daysLimit = parseInt(document.getElementById('statsRangeSelect').value, 10) || 7;
-      const allDates = Object.keys(state.days).sort().slice(-daysLimit);
-      const activeDays = Math.max(1, allDates.length);
+    function openEditNoteModal(idx) {
+      if (isBossMode()) return;
+      const day = getCurrentDay();
+      const note = day.notes[idx];
+      if (!note) return;
+      editingNoteIndex = idx;
+      document.getElementById("editNoteTextarea").value = note.text;
+      document.getElementById("editNoteModal").classList.add("open");
+    }
 
-      let totalSold = 0, totalMerma = 0;
-      const prodStats = {};
-      state.products.forEach(p => prodStats[p.id] = { name: p.name, sold: 0, merma: 0 });
+    function confirmEditNote() {
+      if (isBossMode() || editingNoteIndex === null) return;
+      const day = getCurrentDay();
+      const newText = (document.getElementById("editNoteTextarea").value || "").trim();
+      if (!newText) return;
+      if (day.notes[editingNoteIndex]) {
+        day.notes[editingNoteIndex].text = newText;
+        day.updatedAt = Date.now();
+        saveState(true);
+        renderSummary();
+        showToast("✏️ Nota actualizada.");
+      }
+      editingNoteIndex = null;
+      closeModal("editNoteModal");
+    }
 
-      allDates.forEach(d => {
-        const rec = state.days[d];
-        state.products.forEach(p => {
-          const s = (rec.soldAM[p.id] || 0) + (rec.soldPM[p.id] || 0);
-          const m = (rec.mermaAM[p.id] || 0) + (rec.mermaPM[p.id] || 0);
-          if (!prodStats[p.id]) prodStats[p.id] = { name: p.name, sold: 0, merma: 0 };
-          prodStats[p.id].sold += s;
-          prodStats[p.id].merma += m;
-          if (p.id !== 'huevos') totalSold += s;
-          totalMerma += m;
-        });
+    function deleteNote(idx) {
+      if (isBossMode()) return;
+      const day = getCurrentDay();
+      if (!day.notes[idx]) return;
+      day.notes.splice(idx, 1);
+      day.updatedAt = Date.now();
+      saveState(true);
+      renderSummary();
+      showToast("🗑️ Nota eliminada.");
+    }
+
+    /* ================= PRIVATE LLUVIA LOG (KITCHEN STAFF ONLY) ================= */
+    function appendLluviaPrivateLog(inputStr, replyStr) {
+      if (isBossMode()) return;
+      const date = appState.session.workingDate;
+      if (!Array.isArray(appState.lluviaLogs[date])) appState.lluviaLogs[date] = [];
+      appState.lluviaLogs[date].unshift({
+        time: getNowTimeStr(),
+        user: appState.session.operatorName,
+        shift: appState.session.shift,
+        input: inputStr,
+        reply: replyStr
       });
+      if (appState.lluviaLogs[date].length > 60) {
+        appState.lluviaLogs[date].length = 60;
+      }
+      renderLluviaPrivateLog();
+    }
 
-      document.getElementById('statsKpiGrid').innerHTML = `
-        <div style="background:var(--primary-soft); padding:10px; border-radius:12px;">
-          <div style="font-size:11px; color:var(--primary); font-weight:700;">PORCIONES VENDIDAS</div>
-          <div style="font-size:22px; font-weight:800; color:var(--primary);">${totalSold.toFixed(1).replace('.0','')}</div>
+    function renderLluviaPrivateLog() {
+      const container = document.getElementById("lluviaLogContainer");
+      if (!container || isBossMode()) return;
+      const logs = appState.lluviaLogs[appState.session.workingDate] || [];
+      if (!logs.length) {
+        container.innerHTML = `<div style="font-size:12px; color:var(--muted);">Aún no hay comandos registrados hoy con ${escapeHtml(appState.config.assistantName)}.</div>`;
+        return;
+      }
+      container.innerHTML = logs.map(item => `
+        <div class="lluvia-log-item">
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:2px;">
+            <strong>${escapeHtml(item.user)} (${escapeHtml(item.shift)})</strong>
+            <span>${escapeHtml(item.time)}</span>
+          </div>
+          <div>🗣️ <i>"${escapeHtml(item.input)}"</i></div>
+          <div style="color:var(--primary); font-weight:700; margin-top:2px;">💧 ${escapeHtml(item.reply)}</div>
         </div>
-        <div style="background:var(--warn-soft); padding:10px; border-radius:12px;">
-          <div style="font-size:11px; color:var(--warn); font-weight:700;">TOTAL MERMAS</div>
-          <div style="font-size:22px; font-weight:800; color:var(--warn);">${totalMerma.toFixed(1).replace('.0','')}</div>
+      `).join("");
+    }
+
+    function clearTodayLluviaLog() {
+      if (isBossMode()) return;
+      appState.lluviaLogs[appState.session.workingDate] = [];
+      saveState(false);
+      renderLluviaPrivateLog();
+      showToast("🧹 Apuntes de Lluvia limpiados.");
+    }
+
+    function sendTypedCommandToLluvia() {
+      if (isBossMode()) return;
+      const input = document.getElementById("lluviaTextCommandInput");
+      const text = (input.value || "").trim();
+      if (!text) return;
+      input.value = "";
+      processVoiceTranscript(text, true);
+    }
+
+    /* ================= SUMMARY & REPORTS ================= */
+    function changeWorkingDate(newDate) {
+      if (!newDate) return;
+      appState.session.workingDate = newDate;
+      ensureDayRecord(newDate);
+      saveState(false);
+      renderAll();
+    }
+
+    function setReportScope(scope) {
+      appState.session.reportScope = scope;
+      document.getElementById("filterAllBtn").className = scope === "ALL" ? "btn-action btn-primary" : "btn-action btn-gray";
+      document.getElementById("filterMyBtn").className = scope === "MY" ? "btn-action btn-primary" : "btn-action btn-gray";
+      renderSummary();
+    }
+
+    function renderSummary() {
+      const dateStr = appState.session.workingDate;
+      const picker = document.getElementById("summaryDatePicker");
+      if (picker) picker.value = dateStr;
+
+      const day = getCurrentDay();
+      const scope = appState.session.reportScope;
+      const myShift = appState.session.shift;
+
+      // Turn status cards
+      const hAM = day.handoffs?.AM;
+      const hPM = day.handoffs?.PM;
+      const hFULL = day.handoffs?.FULL;
+      document.getElementById("turnStatusBox").innerHTML = `
+        <div style="background:var(--bg); padding:7px; border-radius:10px; border:1px solid var(--border);">
+          <div style="color:var(--muted);">☀️ Turno AM</div>
+          <strong>${hAM ? `✅ ${escapeHtml(hAM.user)} (${hAM.time})` : "Abierto"}</strong>
+        </div>
+        <div style="background:var(--bg); padding:7px; border-radius:10px; border:1px solid var(--border);">
+          <div style="color:var(--muted);">🌙 Turno PM</div>
+          <strong>${hPM ? `✅ ${escapeHtml(hPM.user)} (${hPM.time})` : "Abierto"}</strong>
+        </div>
+        <div style="background:var(--bg); padding:7px; border-radius:10px; border:1px solid var(--border);">
+          <div style="color:var(--muted);">🕒 Día Completo</div>
+          <strong>${hFULL ? `✅ ${escapeHtml(hFULL.user)} (${hFULL.time})` : "—"}</strong>
         </div>
       `;
 
-      document.getElementById('statsTableBody').innerHTML = Object.values(prodStats).map(st => `
-        <tr>
-          <td><b>${st.name}</b></td>
-          <td>${st.sold}</td>
-          <td>${st.merma}</td>
-          <td>${(st.sold / activeDays).toFixed(1)}</td>
-        </tr>
-      `).join('');
-    }
+      document.getElementById("summaryTableBody").innerHTML = appState.config.products.map(p => {
+        const st = day.stock[p.id] || { initDesc: 0, soldAM: 0, soldPM: 0, soldFULL: 0, merma: 0, desc: 0, cong: 0 };
+        const amVal = Number(st.soldAM || 0) + (Number(st.soldFULL || 0) > 0 && myShift === "FULL" ? Number(st.soldFULL) : 0);
+        const pmVal = Number(st.soldPM || 0);
+        const showAM = scope === "ALL" || myShift === "AM" || myShift === "FULL" ? formatNum(Number(st.soldAM || 0) + (myShift === "FULL" ? Number(st.soldFULL || 0) : 0)) : "—";
+        const showPM = scope === "ALL" || myShift === "PM" ? formatNum(pmVal) : "—";
+        const isLow = Number(st.desc) <= Number(p.minStock || 0);
 
-    // =========================================================
-    // 10. SETTINGS & BACKUP
-    // =========================================================
-    function renderSettings() {
-      document.getElementById('cfgBusinessName').value = state.config.businessName;
-      document.getElementById('cfgAssistantName').value = state.config.assistantName;
-      document.getElementById('cfgOperatorName').value = state.config.operatorName;
-      document.getElementById('cfgThemeMode').value = state.config.themeMode || 'navy';
-      document.getElementById('cfgFirebaseUrl').value = state.config.firebaseUrl || '';
-      document.getElementById('cfgKitchenRoom').value = state.config.kitchenRoom || 'cocina-1';
+        return `
+          <tr class="${isLow ? "row-low" : ""}">
+            <td><strong>${escapeHtml(p.name)}</strong></td>
+            <td>${formatNum(st.initDesc)}</td>
+            <td>${showAM}</td>
+            <td>${showPM}</td>
+            <td>${formatNum(st.merma)}</td>
+            <td><strong>${formatNum(st.desc)}</strong></td>
+            <td>${p.hasFrozen ? formatNum(st.cong) : "—"}</td>
+          </tr>
+        `;
+      }).join("");
 
-      if (isAIReady) {
-        updateAIStatusUI('ready', 'Cerebro IA guardado en Chrome. Funciona 100% sin internet.');
+      const eb = day.eggBreakdown || {};
+      document.getElementById("eggBreakdownBox").innerHTML =
+        `<b>🥚 Desglose huevos hoy:</b> Revueltos: <b>${eb.revueltos || 0}</b> · Paila: <b>${eb.paila || 0}</b> · Omelette: <b>${eb.omelette || 0}</b> · Adicional: <b>${eb.adicional || 0}</b>`;
+
+      // Mermas list
+      document.getElementById("mermaCountBadge").textContent = day.mermas.length;
+      const mermaContainer = document.getElementById("mermaListContainer");
+      if (!day.mermas.length) {
+        mermaContainer.innerHTML = "Sin mermas registradas hoy.";
+      } else {
+        mermaContainer.innerHTML = day.mermas.map(m => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-bottom:1px dashed var(--border);">
+            <div>
+              <strong>${escapeHtml(m.prodName)} (−${formatNum(m.qty)})</strong> · <span style="color:var(--muted);">${escapeHtml(m.time)} · ${escapeHtml(m.user)} (${escapeHtml(m.shift)})</span><br>
+              <span>${escapeHtml(m.reason)}</span>
+            </div>
+            ${m.photo ? `<img src="${m.photo}" class="merma-thumb" onclick="window.open('${m.photo}','_blank')" />` : ""}
+          </div>
+        `).join("");
       }
 
-      const cont = document.getElementById('settingsProductsContainer');
-      cont.innerHTML = state.products.map((p, idx) => `
-        <div style="border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:10px; background:var(--bg);">
-          <div style="display:flex; gap:8px; margin-bottom:8px;">
-            <input type="text" value="${p.name}" onchange="updateProductField(${idx}, 'name', this.value)" />
-            <button class="btn-action" style="background:var(--danger-soft); color:var(--danger); width:auto; padding:0 12px;" onclick="deleteProduct(${idx})">🗑️</button>
+      // Notes list with Edit / Delete buttons (hidden in Boss mode via CSS & RBAC)
+      const notesContainer = document.getElementById("notesListContainer");
+      if (!day.notes.length) {
+        notesContainer.innerHTML = `<span style="color:var(--muted);">No hay notas registradas hoy.</span>`;
+      } else {
+        notesContainer.innerHTML = day.notes.map((n, idx) => `
+          <div class="note-row">
+            <div style="flex:1;">
+              <div style="font-size:11px; color:var(--muted);"><b>${escapeHtml(n.user)}</b> · ${escapeHtml(n.shift)} · ${escapeHtml(n.time)}</div>
+              <div style="margin-top:2px;">${escapeHtml(n.text)}</div>
+            </div>
+            <div class="note-edit-actions">
+              <button class="btn-note-mini" onclick="openEditNoteModal(${idx})" title="Editar nota">✏️</button>
+              <button class="btn-note-mini" onclick="deleteNote(${idx})" title="Borrar nota">🗑️</button>
+            </div>
           </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Modalidad</label>
-              <select onchange="updateProductField(${idx}, 'mode', this.value)">
-                <option value="weight" ${p.mode === 'weight' ? 'selected' : ''}>Por peso (g)</option>
-                <option value="unit" ${p.mode === 'unit' ? 'selected' : ''}>Por unidad</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Gramos porción</label>
-              <input type="number" value="${p.grams}" onchange="updateProductField(${idx}, 'grams', parseFloat(this.value)||0)" />
-            </div>
-            <div class="form-group">
-              <label>Alerta mínimo</label>
-              <input type="number" value="${p.minAlert}" onchange="updateProductField(${idx}, 'minAlert', parseFloat(this.value)||0)" />
-            </div>
-            <div class="form-group">
-              <label>Control stock</label>
-              <select onchange="updateProductField(${idx}, 'control', this.value)">
-                <option value="dual" ${p.control === 'dual' ? 'selected' : ''}>Cong. + Desc.</option>
-                <option value="single" ${p.control === 'single' ? 'selected' : ''}>Solo directo</option>
-              </select>
-            </div>
-            ${p.id !== 'huevos' ? `
-            <div class="form-group full">
-              <label>🥚 Huevos por porción (descuento automático)</label>
-              <input type="number" step="1" min="0" value="${p.eggsPerUnit || 0}" onchange="updateProductField(${idx}, 'eggsPerUnit', parseFloat(this.value)||0)" />
-            </div>` : ''}
+        `).join("");
+      }
+
+      renderLluviaPrivateLog();
+    }
+
+    /* ================= STATS ================= */
+    function renderStats() {
+      const rangeDays = parseInt(document.getElementById("statsRangeSelect")?.value || "7", 10);
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - rangeDays);
+      const cutoffISO = cutoff.toISOString().slice(0, 10);
+
+      const validDates = Object.keys(appState.days).filter(d => d >= cutoffISO);
+      const activeDayCount = Math.max(1, validDates.length);
+
+      let totalUnitsSold = 0;
+      let totalMermaUnits = 0;
+
+      const rows = appState.config.products.map(p => {
+        let sold = 0;
+        let merma = 0;
+        validDates.forEach(d => {
+          const st = appState.days[d]?.stock?.[p.id];
+          if (st) {
+            sold += Number(st.soldAM || 0) + Number(st.soldPM || 0) + Number(st.soldFULL || 0);
+            merma += Number(st.merma || 0);
+          }
+        });
+        totalUnitsSold += sold;
+        totalMermaUnits += merma;
+        return { name: p.name, sold, merma, avg: sold / activeDayCount };
+      });
+
+      document.getElementById("statsKpiGrid").innerHTML = `
+        <div style="background:var(--primary-soft); padding:10px; border-radius:12px;">
+          <div style="font-size:11px; color:var(--primary); font-weight:700;">Total Vendido (${rangeDays}d)</div>
+          <div style="font-size:20px; font-weight:800; color:var(--primary);">${formatNum(totalUnitsSold)}</div>
+        </div>
+        <div style="background:var(--warn-soft); padding:10px; border-radius:12px;">
+          <div style="font-size:11px; color:var(--warn); font-weight:700;">Mermas (${rangeDays}d)</div>
+          <div style="font-size:20px; font-weight:800; color:var(--warn);">${formatNum(totalMermaUnits)}</div>
+        </div>
+      `;
+
+      document.getElementById("statsTableBody").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td>${formatNum(r.sold)}</td>
+          <td>${formatNum(r.merma)}</td>
+          <td>${r.avg.toFixed(1).replace(".", ",")}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* ================= SETTINGS & STAFF PROFILES ================= */
+    function renderSettings() {
+      document.getElementById("cfgBusinessName").value = appState.config.businessName || "";
+      document.getElementById("cfgAssistantName").value = appState.config.assistantName || "Lluvia";
+      document.getElementById("cfgThemeMode").value = appState.config.theme || "navy";
+      document.getElementById("cfgFirebaseUrl").value = appState.config.firebaseUrl || "";
+      document.getElementById("cfgKitchenRoom").value = appState.config.kitchenRoom || "cocina-1";
+      document.getElementById("cfgBossPin").value = appState.config.bossPin || "1234";
+
+      // Staff profiles editor
+      const staffContainer = document.getElementById("settingsStaffContainer");
+      staffContainer.innerHTML = appState.config.staffProfiles.map((sp, idx) => `
+        <div style="display:grid; grid-template-columns:1fr 95px 38px; gap:6px; align-items:center; margin-bottom:8px;">
+          <input type="text" value="${escapeHtml(sp.name)}" placeholder="Nombre" onchange="updateStaffProfile(${idx}, 'name', this.value)" />
+          <input type="tel" maxlength="6" value="${escapeHtml(sp.pin || "")}" placeholder="PIN (opc.)" onchange="updateStaffProfile(${idx}, 'pin', this.value)" />
+          <button class="btn-note-mini" style="height:40px; color:var(--danger);" onclick="removeStaffProfile(${idx})">✕</button>
+        </div>
+      `).join("");
+
+      // Products editor
+      const prodContainer = document.getElementById("settingsProductsContainer");
+      prodContainer.innerHTML = appState.config.products.map((p, idx) => `
+        <div style="border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:8px; background:var(--bg);">
+          <div style="display:grid; grid-template-columns:1fr 80px 75px 36px; gap:6px; align-items:center;">
+            <input type="text" value="${escapeHtml(p.name)}" onchange="updateProductField(${idx}, 'name', this.value)" />
+            <input type="number" value="${p.portionGrams}" title="Gramos por porción" onchange="updateProductField(${idx}, 'portionGrams', Number(this.value))" />
+            <input type="number" value="${p.minStock}" title="Stock mínimo alerta" onchange="updateProductField(${idx}, 'minStock', Number(this.value))" />
+            <button class="btn-note-mini" style="height:40px; color:var(--danger);" onclick="removeProduct(${idx})">✕</button>
           </div>
         </div>
-      `).join('');
+      `).join("");
     }
 
-    function saveGeneralConfig() {
-      state.config.businessName = document.getElementById('cfgBusinessName').value.trim() || 'Mi Negocio';
-      state.config.assistantName = document.getElementById('cfgAssistantName').value.trim() || 'Lluvia';
-      state.config.operatorName = document.getElementById('cfgOperatorName').value.trim() || 'Rocío';
-      state.config.themeMode = document.getElementById('cfgThemeMode').value;
-      state.config.firebaseUrl = document.getElementById('cfgFirebaseUrl').value.trim();
-      state.config.kitchenRoom = document.getElementById('cfgKitchenRoom').value.trim() || 'cocina-1';
-      saveState(false);
-      renderAll();
-      showToast('✓ Configuración guardada');
+    function addNewStaffProfile() {
+      if (isBossMode()) return;
+      const colors = ["#5c1635", "#102a4c", "#059669", "#b45309", "#4338ca"];
+      const nextColor = colors[appState.config.staffProfiles.length % colors.length];
+      appState.config.staffProfiles.push({
+        id: "staff_" + Date.now(),
+        name: "Nueva Cocinera",
+        color: nextColor,
+        pin: ""
+      });
+      saveState(true);
+      renderSettings();
     }
 
-    function testAndSyncCloud() {
-      saveGeneralConfig();
-      syncFromCloud(true);
+    function updateStaffProfile(idx, field, value) {
+      if (isBossMode()) return;
+      if (!appState.config.staffProfiles[idx]) return;
+      appState.config.staffProfiles[idx][field] = String(value || "").trim();
+      saveState(true);
     }
 
-    function handleLogoUpload(e) {
-      const file = e.target.files[0];
+    function removeStaffProfile(idx) {
+      if (isBossMode() || appState.config.staffProfiles.length <= 1) return;
+      appState.config.staffProfiles.splice(idx, 1);
+      saveState(true);
+      renderSettings();
+    }
+
+    function saveGeneralConfig(notifyPin = false) {
+      appState.config.businessName = (document.getElementById("cfgBusinessName").value || "").trim() || "Mi Cocina";
+      appState.config.assistantName = (document.getElementById("cfgAssistantName").value || "").trim() || "Lluvia";
+      appState.config.theme = document.getElementById("cfgThemeMode").value || "navy";
+      appState.config.firebaseUrl = (document.getElementById("cfgFirebaseUrl").value || "").trim().replace(/\/+$/, "");
+      appState.config.kitchenRoom = (document.getElementById("cfgKitchenRoom").value || "").trim() || "cocina-1";
+
+      if (!isBossMode()) {
+        const newPin = (document.getElementById("cfgBossPin").value || "").trim();
+        if (newPin) appState.config.bossPin = newPin;
+      }
+
+      saveState(true);
+      applyTheme();
+      renderHeaderAndOperatorBar();
+      if (notifyPin) showToast("🔐 PIN de Jefatura guardado y sincronizado.");
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        state.config.logoDataUrl = ev.target.result;
-        saveState(false);
-        renderAll();
-        showToast('✓ Logo actualizado');
+      reader.onload = e => {
+        appState.config.logoDataUrl = e.target.result;
+        saveState(true);
+        renderHeaderAndOperatorBar();
+        showToast("🖼️ Logo actualizado.");
       };
       reader.readAsDataURL(file);
     }
 
-    function updateProductField(idx, field, val) {
-      state.products[idx][field] = val;
+    function addNewProduct() {
+      if (isBossMode()) return;
+      const id = "prod_" + Date.now();
+      appState.config.products.push({
+        id,
+        name: "Nuevo Producto",
+        unit: "porciones",
+        portionGrams: 160,
+        hasFrozen: true,
+        minStock: 5,
+        aliases: ["nuevo producto"]
+      });
+      ensureDayRecord(appState.session.workingDate);
       saveState(true);
       renderAll();
     }
 
-    function addNewProduct() {
-      state.products.push({
-        id: 'prod_' + Date.now(),
-        name: 'Nuevo Producto',
-        mode: 'unit',
-        grams: 0,
-        minAlert: 5,
-        control: 'dual',
-        eggsPerUnit: 0,
-        desc: 0,
-        cong: 0
-      });
-      saveState(true);
-      renderSettings();
-      renderStockList();
-      showToast('✓ Producto agregado al inventario y voz');
-    }
-
-    function deleteProduct(idx) {
-      if (!confirm('¿Eliminar este producto?')) return;
-      state.products.splice(idx, 1);
-      saveState(true);
-      renderSettings();
-      renderStockList();
-    }
-
-    function copyTextFallback(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
+    function updateProductField(idx, field, val) {
+      if (isBossMode() || !appState.config.products[idx]) return;
+      appState.config.products[idx][field] = val;
+      if (field === "name") {
+        appState.config.products[idx].aliases = [normalizeText(val)];
       }
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
+      saveState(true);
+      renderAll();
+    }
+
+    function removeProduct(idx) {
+      if (isBossMode() || appState.config.products.length <= 1) return;
+      appState.config.products.splice(idx, 1);
+      saveState(true);
+      renderAll();
+    }
+
+    /* ================= FIREBASE CLOUD SYNC (COLLISION-FREE) ================= */
+    function getFirebaseEndpoint(path) {
+      const base = (appState.config.firebaseUrl || "").trim().replace(/\/+$/, "");
+      const room = encodeURIComponent((appState.config.kitchenRoom || "cocina-1").trim());
+      if (!base) return null;
+      return `${base}/facilstock/${room}/${path}.json`;
+    }
+
+    function setCloudPill(status, text) {
+      const pill = document.getElementById("cloudStatusPill");
+      if (!pill) return;
+      pill.className = "cloud-pill " + (status === "ok" ? "badge-ok" : status === "err" ? "badge-danger" : "badge-gray");
+      pill.textContent = text;
+    }
+
+    async function pushLiveStateToCloud() {
+      // STRICT RBAC: Boss mode never writes to Firebase
+      if (isBossMode()) return;
+      const date = appState.session.workingDate;
+      const urlLive = getFirebaseEndpoint(`live/${date}`);
+      const urlMeta = getFirebaseEndpoint(`meta`);
+      if (!urlLive) {
+        setCloudPill("local", "📱 Local");
+        return;
+      }
+
+      try {
+        const day = getCurrentDay();
+        const payload = {
+          updatedAt: day.updatedAt || Date.now(),
+          lastBy: `${appState.session.operatorName} (${appState.session.shift})`,
+          day
+        };
+        await fetch(urlLive, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        await fetch(urlMeta, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            bossPin: appState.config.bossPin,
+            staffProfiles: appState.config.staffProfiles,
+            products: appState.config.products,
+            businessName: appState.config.businessName
+          })
+        });
+
+        setCloudPill("ok", "☁️ Sincronizado");
+      } catch (e) {
+        setCloudPill("err", "⚠️ Sin red");
+      }
+    }
+
+    async function syncFromCloud(manual = false) {
+      const date = appState.session.workingDate;
+      const urlLive = getFirebaseEndpoint(`live/${date}`);
+      const urlMeta = getFirebaseEndpoint(`meta`);
+      if (!urlLive) {
+        setCloudPill("local", "📱 Local");
+        return;
+      }
+
+      try {
+        const [resLive, resMeta] = await Promise.all([fetch(urlLive), fetch(urlMeta)]);
+        const remoteMeta = resMeta.ok ? await resMeta.json() : null;
+        const remoteLive = resLive.ok ? await resLive.json() : null;
+
+        if (remoteMeta) {
+          if (remoteMeta.bossPin) appState.config.bossPin = remoteMeta.bossPin;
+          if (Array.isArray(remoteMeta.staffProfiles) && remoteMeta.staffProfiles.length) {
+            appState.config.staffProfiles = remoteMeta.staffProfiles;
+          }
+          if (Array.isArray(remoteMeta.products) && remoteMeta.products.length) {
+            appState.config.products = remoteMeta.products;
+          }
+          if (remoteMeta.businessName) appState.config.businessName = remoteMeta.businessName;
+        }
+
+        const localDay = getCurrentDay();
+        if (remoteLive && remoteLive.day) {
+          const remoteTs = Number(remoteLive.updatedAt || remoteLive.day.updatedAt || 0);
+          const localTs = Number(localDay.updatedAt || 0);
+          if (isBossMode() || remoteTs > localTs) {
+            appState.days[date] = remoteLive.day;
+            ensureDayRecord(date);
+          }
+        }
+
+        saveState(false);
+        renderAll();
+        setCloudPill("ok", isBossMode() ? "👁️ En vivo" : "☁️ Al día");
+        if (manual) showToast("☁️ Datos actualizados desde la nube.");
+      } catch (e) {
+        setCloudPill("err", "⚠️ Sin red");
+        if (manual) showToast("⚠️ No se pudo conectar con Firebase.");
+      }
+    }
+
+    async function testAndSyncCloud() {
+      saveGeneralConfig();
+      await syncFromCloud(true);
+      if (!isBossMode()) await pushLiveStateToCloud();
+    }
+
+    /* ================= LLUVIA VOICE & NLP ASSISTANT ================= */
+    function initVoiceAssistant() {
+      const fab = document.getElementById("voiceFab");
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        fab.onclick = () => {
+          switchTab("resumen");
+          document.getElementById("lluviaTextCommandInput")?.focus();
+          showToast("💬 Usa el cuadro de texto de Lluvia en Resumen.");
+        };
+        return;
+      }
+
+      recognition = new SpeechRec();
+      recognition.lang = "es-CL";
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        fab.classList.add("listening");
+        showToast(`💧 ${appState.config.assistantName} escuchando...`);
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        fab.classList.remove("listening");
+      };
+
+      recognition.onerror = () => {
+        isListening = false;
+        fab.classList.remove("listening");
+        showToast("⚠️ No se escuchó claro. Intenta de nuevo.");
+      };
+
+      recognition.onresult = event => {
+        const transcript = event.results[0][0].transcript;
+        processVoiceTranscript(transcript, false);
+      };
+
+      fab.onclick = () => {
+        if (isBossMode()) return;
+        if (isListening) recognition.stop();
+        else recognition.start();
+      };
+    }
+
+    function parseSpokenQuantity(segment) {
+      const numMatch = segment.match(/(\d+(?:[.,]\d+)?)/);
+      if (numMatch) return parseFloat(numMatch[1].replace(",", "."));
+      for (const [word, val] of Object.entries(SPANISH_NUMBERS)) {
+        const rx = new RegExp(`\\b${word}\\b`, "i");
+        if (rx.test(segment)) return val;
+      }
+      return 1;
+    }
+
+    function processVoiceTranscript(rawTranscript, fromText = false) {
+      if (isBossMode()) return;
+      const clean = normalizeText(rawTranscript);
+      const day = getCurrentDay();
+      let reply = "";
+
+      // 1. Undo
+      if (clean.includes("deshacer") || clean.includes("perdon") || clean.includes("equivoc")) {
+        undoLastVoiceAction();
+        reply = "Listo, deshice el último movimiento.";
+        appendLluviaPrivateLog(rawTranscript, reply);
+        return;
+      }
+
+      // 2. Quick note
+      if (clean.startsWith("nota") || clean.includes("haz una nota") || clean.includes("agrega una nota") || clean.includes("anota")) {
+        const noteText = rawTranscript.replace(/^(haz una nota|agrega una nota|anota|nota)[:\s-]*/i, "").trim();
+        if (noteText) {
+          day.notes.push({
+            time: getNowTimeStr(),
+            user: appState.session.operatorName,
+            shift: appState.session.shift,
+            text: noteText
+          });
+          day.updatedAt = Date.now();
+          saveState(true);
+          renderSummary();
+          reply = `Nota guardada: "${noteText}"`;
+          showToast(`📝 ${reply}`);
+          appendLluviaPrivateLog(rawTranscript, reply);
+          return;
+        }
+      }
+
+      // 3. Stock status queries
+      if (clean.includes("cuanto hemos vendido") || clean.includes("como va el dia")) {
+        const summaryParts = appState.config.products.map(p => {
+          const st = day.stock[p.id];
+          const tot = Number(st.soldAM || 0) + Number(st.soldPM || 0) + Number(st.soldFULL || 0);
+          return `${p.name}: ${formatNum(tot)}`;
+        });
+        reply = `Ventas de hoy → ${summaryParts.join(" · ")}`;
+        showToast(`💧 ${reply}`);
+        appendLluviaPrivateLog(rawTranscript, reply);
+        return;
+      }
+
+      if (clean.includes("que esta bajo") || clean.includes("stock bajo")) {
+        const lows = appState.config.products.filter(p => Number(day.stock[p.id].desc) <= Number(p.minStock || 0));
+        reply = lows.length ? `Stock bajo en: ${lows.map(p => p.name).join(", ")}` : "Todo el stock está sobre el mínimo.";
+        showToast(`💧 ${reply}`);
+        appendLluviaPrivateLog(rawTranscript, reply);
+        return;
+      }
+
+      // 4. Thaw / Merma / Physical count / Sales parsing
+      const isThaw = clean.includes("saque") || clean.includes("descongel");
+      const isMerma = clean.includes("merma") || clean.includes("perdi") || clean.includes("romp");
+      const isCount = clean.includes("quedan") || clean.includes("hay ");
+
+      const parts = clean.split(/,| y /);
+      const executed = [];
+
+      parts.forEach(part => {
+        const matchedProd = appState.config.products.find(p => {
+          const allNames = [normalizeText(p.name), ...(p.aliases || []).map(normalizeText)];
+          return allNames.some(alias => alias && part.includes(alias));
+        });
+        if (!matchedProd) return;
+        const qty = parseSpokenQuantity(part);
+
+        if (isCount) {
+          captureUndoSnapshot();
+          day.stock[matchedProd.id].desc = qty;
+          executed.push(`Conteo ${matchedProd.name} = ${formatNum(qty)}`);
+        } else if (isThaw && matchedProd.hasFrozen) {
+          thawProduct(matchedProd.id, qty);
+          executed.push(`Descongeló ${formatNum(qty)} ${matchedProd.name}`);
+        } else if (isMerma) {
+          captureUndoSnapshot();
+          day.stock[matchedProd.id].desc = Math.max(0, Number(day.stock[matchedProd.id].desc) - qty);
+          day.stock[matchedProd.id].merma = Number(day.stock[matchedProd.id].merma || 0) + qty;
+          day.mermas.push({
+            time: getNowTimeStr(),
+            user: appState.session.operatorName,
+            shift: appState.session.shift,
+            prodId: matchedProd.id,
+            prodName: matchedProd.name,
+            qty,
+            source: "desc",
+            reason: `Voz (${appState.config.assistantName})`,
+            photo: ""
+          });
+          executed.push(`Merma ${formatNum(qty)} ${matchedProd.name}`);
+        } else {
+          sellProduct(matchedProd.id, qty);
+          executed.push(`Vendió ${formatNum(qty)} ${matchedProd.name}`);
+        }
+      });
+
+      if (executed.length) {
+        day.updatedAt = Date.now();
+        saveState(true);
+        renderAll();
+        reply = executed.join(" · ");
+        showToast(`💧 ${reply}`);
+      } else {
+        reply = "No identifiqué un producto claro. Prueba decir: 'Vendí dos vacunos' o 'Nota: ...'";
+        showToast(`💧 ${reply}`);
+      }
+
+      appendLluviaPrivateLog(rawTranscript, reply);
+      saveState(false);
+    }
+
+    /* ================= WHATSAPP, PDF & BACKUP ================= */
+    function shareWhatsAppSummary() {
+      const day = getCurrentDay();
+      const lines = [
+        `*${appState.config.businessName}* · Cuadratura ${appState.session.workingDate}`,
+        `Supervisado/Turno: ${appState.session.operatorName} (${appState.session.shift})`,
+        ""
+      ];
+      appState.config.products.forEach(p => {
+        const st = day.stock[p.id];
+        const sold = Number(st.soldAM || 0) + Number(st.soldPM || 0) + Number(st.soldFULL || 0);
+        lines.push(`• *${p.name}*: Vend ${formatNum(sold)} | Merma ${formatNum(st.merma)} | Desc ${formatNum(st.desc)}${p.hasFrozen ? ` | Cong ${formatNum(st.cong)}` : ""}`);
+      });
+      if (day.notes.length) {
+        lines.push("", "*Notas del turno:*");
+        day.notes.forEach(n => lines.push(`- (${n.time} ${n.user}): ${n.text}`));
+      }
+      const url = `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    function openPrintPDFModal() {
+      const day = getCurrentDay();
+      const rowsHtml = appState.config.products.map(p => {
+        const st = day.stock[p.id];
+        const sold = Number(st.soldAM || 0) + Number(st.soldPM || 0) + Number(st.soldFULL || 0);
+        return `
+          <tr>
+            <td style="border:1px solid #d1d5db; padding:6px;"><b>${escapeHtml(p.name)}</b></td>
+            <td style="border:1px solid #d1d5db; padding:6px;">${formatNum(st.initDesc)}</td>
+            <td style="border:1px solid #d1d5db; padding:6px;">${formatNum(sold)}</td>
+            <td style="border:1px solid #d1d5db; padding:6px;">${formatNum(st.merma)}</td>
+            <td style="border:1px solid #d1d5db; padding:6px;"><b>${formatNum(st.desc)}</b></td>
+            <td style="border:1px solid #d1d5db; padding:6px;">${p.hasFrozen ? formatNum(st.cong) : "—"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const notesHtml = day.notes.length
+        ? day.notes.map(n => `<li><b>${escapeHtml(n.time)} (${escapeHtml(n.user)}):</b> ${escapeHtml(n.text)}</li>`).join("")
+        : "<li>Sin notas registradas.</li>";
+
+      document.getElementById("pdfPreviewContent").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111827; padding-bottom:8px; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;">${escapeHtml(appState.config.businessName)}</h2>
+            <div style="font-size:12px; color:#4b5563;">Informe de Inventario y Cuadratura · Fecha: ${appState.session.workingDate}</div>
+          </div>
+          <div style="font-size:12px; text-align:right;">Generado por: <b>${escapeHtml(appState.session.operatorName)}</b></div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:14px;">
+          <thead>
+            <tr style="background:#f3f4f6;">
+              <th style="border:1px solid #d1d5db; padding:6px;">Producto</th>
+              <th style="border:1px solid #d1d5db; padding:6px;">Inicial</th>
+              <th style="border:1px solid #d1d5db; padding:6px;">Vendido</th>
+              <th style="border:1px solid #d1d5db; padding:6px;">Merma</th>
+              <th style="border:1px solid #d1d5db; padding:6px;">Desc. Final</th>
+              <th style="border:1px solid #d1d5db; padding:6px;">Cong. Final</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <h4 style="margin:0 0 6px;">Notas del Turno</h4>
+        <ul style="font-size:12px; margin:0; padding-left:18px;">${notesHtml}</ul>
+      `;
+      document.getElementById("pdfPrintModal").classList.add("open");
     }
 
     function copyAndExportBackup() {
-      const jsonStr = JSON.stringify(state);
-      copyTextFallback(jsonStr);
-      document.getElementById('backupStatusMsg').textContent =
-        '✅ ¡Respaldo copiado al portapapeles! Puedes pegarlo en WhatsApp o Notas.';
-      showToast('📋 Respaldo copiado al portapapeles');
-
-      try {
-        const blob = new Blob([jsonStr], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `FacilStock_Respaldo_${state.workingDate}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      } catch (e) {}
+      const json = JSON.stringify(appState);
+      navigator.clipboard?.writeText(json);
+      document.getElementById("backupStatusMsg").textContent = "✅ Respaldo copiado al portapapeles.";
     }
 
     function openImportModal() {
-      document.getElementById('importPasteArea').value = '';
-      document.getElementById('importModal').classList.add('open');
-    }
-
-    function restoreFromPastedText() {
-      const raw = document.getElementById('importPasteArea').value.trim();
-      if (!raw) return;
-      try {
-        if (raw.startsWith('FS_TURNO:')) {
-          const decoded = JSON.parse(decodeURIComponent(escape(atob(raw.replace('FS_TURNO:', '')))));
-          pendingCloudHandoff = decoded;
-          closeModal('importModal');
-          openIncomingInGate();
-          return;
-        }
-        const parsed = JSON.parse(raw);
-        if (!parsed.products || !parsed.days) throw new Error('Formato inválido');
-        parsed.products = sanitizeProducts(parsed.products);
-        state = parsed;
-        saveState(false);
-        closeModal('importModal');
-        renderAll();
-        showToast('✅ Respaldo restaurado correctamente');
-      } catch (e) {
-        showToast('❌ Texto o archivo inválido');
-      }
+      document.getElementById("importModal").classList.add("open");
     }
 
     function handleImportFile(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById('importPasteArea').value = ev.target.result;
-        restoreFromPastedText();
+      reader.onload = ev => {
+        document.getElementById("importPasteArea").value = ev.target.result;
       };
       reader.readAsText(file);
     }
 
-    // =========================================================
-    // 11. WHATSAPP & INFALLIBLE NATIVE PDF REPORT
-    // =========================================================
-    function shareWhatsAppSummary() {
-      const day = ensureDayRecord(state, state.workingDate);
-      const myShift = state.config.operatorShift;
-      let lines = [
-        `*${state.config.businessName} · Reporte Cocina*`,
-        `📅 Fecha: ${state.workingDate} | Turno: ${reportScope === 'MY' ? `${myShift} (${state.config.operatorName})` : 'Día Completo'}`,
-        `------------------------`
-      ];
-      state.products.forEach(p => {
-        const am = day.soldAM[p.id] || 0;
-        const pm = day.soldPM[p.id] || 0;
-        const m = (day.mermaAM[p.id] || 0) + (day.mermaPM[p.id] || 0);
-        const sold = reportScope === 'MY' ? (myShift === 'AM' ? am : pm) : (am + pm);
-        lines.push(`• *${p.name}*: Vendido ${sold} | Merma ${m} | Stock ${p.desc + p.cong}`);
-      });
-      if (day.mermaLogs.length) {
-        lines.push(`\n📸 *Mermas (${day.mermaLogs.length}):*`);
-        day.mermaLogs.forEach(m => lines.push(`- ${m.prodName} (−${m.qty}): ${m.reason} [${m.user}]`));
+    function restoreFromPastedText() {
+      try {
+        const parsed = JSON.parse(document.getElementById("importPasteArea").value);
+        if (parsed && parsed.config && parsed.days) {
+          appState = parsed;
+          saveState(true);
+          closeModal("importModal");
+          renderAll();
+          showToast("✅ Respaldo restaurado.");
+        }
+      } catch (e) {
+        showToast("⚠️ Formato de respaldo inválido.");
       }
-      const url = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
-      window.open(url, '_blank');
     }
 
-    function openPrintPDFModal() {
-      const day = ensureDayRecord(state, state.workingDate);
-      const myShift = state.config.operatorShift;
-      const isMyOnly = reportScope === 'MY';
-      const brandHex = state.config.themeMode === 'pink' ? '#5c1635' : '#102a4c';
-
-      let totalSold = 0, totalEggs = 0, totalMermas = 0, lowCount = 0;
-      state.products.forEach(p => {
-        const am = day.soldAM[p.id] || 0;
-        const pm = day.soldPM[p.id] || 0;
-        const m = (day.mermaAM[p.id] || 0) + (day.mermaPM[p.id] || 0);
-        const s = isMyOnly ? (myShift === 'AM' ? am : pm) : (am + pm);
-        if (p.id === 'huevos') totalEggs += s;
-        else totalSold += s;
-        totalMermas += m;
-        if ((p.desc + p.cong) <= p.minAlert) lowCount++;
-      });
-
-      const rowsHtml = state.products.map(p => {
-        const ini = day.initStock[p.id] ?? (p.desc + p.cong);
-        const am = isMyOnly && myShift !== 'AM' ? '-' : (day.soldAM[p.id] || 0);
-        const pm = isMyOnly && myShift !== 'PM' ? '-' : (day.soldPM[p.id] || 0);
-        const sold = isMyOnly ? (myShift === 'AM' ? (day.soldAM[p.id] || 0) : (day.soldPM[p.id] || 0)) : ((day.soldAM[p.id] || 0) + (day.soldPM[p.id] || 0));
-        const merma = isMyOnly
-          ? (myShift === 'AM' ? (day.mermaAM[p.id] || 0) : (day.mermaPM[p.id] || 0))
-          : ((day.mermaAM[p.id] || 0) + (day.mermaPM[p.id] || 0));
-        const isLow = (p.desc + p.cong) <= p.minAlert;
-
-        return `
-          <tr style="background:${isLow ? '#fef2f2' : '#ffffff'}; border-bottom:1px solid #e5e7eb;">
-            <td style="padding:6px 8px; font-weight:700;">${p.name} ${isLow ? '<span style="color:#dc2626;font-size:9px;">(BAJO)</span>' : ''}</td>
-            <td style="padding:6px; text-align:center;">${ini}</td>
-            <td style="padding:6px; text-align:center;">${am}</td>
-            <td style="padding:6px; text-align:center;">${pm}</td>
-            <td style="padding:6px; text-align:center; font-weight:700;">${sold}</td>
-            <td style="padding:6px; text-align:center; color:${merma > 0 ? '#b45309' : '#6b7280'};">${merma}</td>
-            <td style="padding:6px; text-align:center;"><b>${p.desc}</b>${p.grams > 0 ? `<br><span style="font-size:9px;color:#6b7280;">${formatKg(p.desc, p.grams)}</span>` : ''}</td>
-            <td style="padding:6px; text-align:center;">${p.control === 'dual' ? `<b>${p.cong}</b>${p.grams > 0 ? `<br><span style="font-size:9px;color:#6b7280;">${formatKg(p.cong, p.grams)}</span>` : ''}` : '-'}</td>
-          </tr>
-        `;
-      }).join('');
-
-      const mLogs = isMyOnly ? day.mermaLogs.filter(m => m.shift === myShift) : day.mermaLogs;
-      const mermasHtml = mLogs.length ? `
-        <div style="margin-top:14px;">
-          <div style="font-size:11px; font-weight:800; color:#111827; margin-bottom:6px; border-bottom:1px solid #e5e7eb; padding-bottom:4px;">EVIDENCIA DE MERMAS DEL TURNO</div>
-          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
-            ${mLogs.map(m => `
-              <div style="border:1px solid #e5e7eb; border-radius:8px; padding:8px; display:flex; gap:8px; align-items:center;">
-                ${m.photo ? `<img src="${m.photo}" style="width:48px;height:48px;object-fit:cover;border-radius:6px;" />` : ''}
-                <div style="font-size:10px;">
-                  <b>${m.prodName} (−${m.qty})</b> · ${m.shift} (${m.user})<br/>
-                  ${m.reason}<br/>
-                  <span style="color:#6b7280;">Hora: ${m.time}</span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      ` : '';
-
-      const notes = isMyOnly ? day.notes.filter(n => n.shift === myShift) : day.notes;
-      const notesHtml = notes.length
-        ? notes.map(n => `<div style="font-size:10px; margin-bottom:3px;">• <b>[${n.time} ${n.shift} - ${n.user}]</b> ${n.text}</div>`).join('')
-        : '<div style="font-size:10px; color:#6b7280;">Sin observaciones registradas.</div>';
-
-      const amEggs = Object.entries(day.eggBreakdown.AM || {}).map(([k, v]) => `${k}: ${v}`).join(' | ') || 'Sin registros';
-      const pmEggs = Object.entries(day.eggBreakdown.PM || {}).map(([k, v]) => `${k}: ${v}`).join(' | ') || 'Sin registros';
-
-      document.getElementById('pdfPreviewContent').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid ${brandHex}; padding-bottom:10px; margin-bottom:12px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            ${state.config.logoDataUrl ? `<img src="${state.config.logoDataUrl}" style="width:44px;height:44px;object-fit:contain;border-radius:8px;" />` : ''}
-            <div>
-              <div style="font-size:18px; font-weight:800; color:#111827;">${state.config.businessName}</div>
-              <div style="font-size:11px; color:#4b5563;">Informe Ejecutivo de Inventario y Turnos de Cocina</div>
-            </div>
-          </div>
-          <div style="text-align:right; font-size:10px; color:#374151;">
-            <div><b>Fecha:</b> ${state.workingDate}</div>
-            <div><b>Alcance:</b> ${isMyOnly ? `Turno ${myShift} (${state.config.operatorName})` : 'Consolidado Día (AM + PM)'}</div>
-            <div><b>Emitido:</b> ${new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}</div>
-          </div>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:12px;">
-          <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; padding:8px;">
-            <div style="font-size:9px; font-weight:700; color:${brandHex};">PORCIONES VENDIDAS</div>
-            <div style="font-size:17px; font-weight:800; color:#0f172a;">${totalSold}</div>
-          </div>
-          <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px;">
-            <div style="font-size:9px; font-weight:700; color:#b45309;">HUEVOS UTILIZADOS</div>
-            <div style="font-size:17px; font-weight:800; color:#78350f;">${totalEggs}</div>
-          </div>
-          <div style="background:#f3f4f6; border:1px solid #d1d5db; border-radius:8px; padding:8px;">
-            <div style="font-size:9px; font-weight:700; color:#374151;">TOTAL MERMAS</div>
-            <div style="font-size:17px; font-weight:800; color:#111827;">${totalMermas}</div>
-          </div>
-          <div style="background:${lowCount > 0 ? '#fef2f2' : '#ecfdf5'}; border:1px solid ${lowCount > 0 ? '#fecaca' : '#a7f3d0'}; border-radius:8px; padding:8px;">
-            <div style="font-size:9px; font-weight:700; color:${lowCount > 0 ? '#dc2626' : '#059669'};">ALERTAS STOCK BAJO</div>
-            <div style="font-size:17px; font-weight:800; color:${lowCount > 0 ? '#991b1b' : '#065f46'};">${lowCount}</div>
-          </div>
-        </div>
-
-        <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:10px; border:1px solid #e5e7eb;">
-          <tr style="background:#f9fafb;">
-            <th style="padding:6px 8px; text-align:left; border-right:1px solid #e5e7eb;">Apertura AM</th>
-            <th style="padding:6px 8px; text-align:left; border-right:1px solid #e5e7eb;">Relevo Mediodía</th>
-            <th style="padding:6px 8px; text-align:left;">Cierre PM</th>
-          </tr>
-          <tr>
-            <td style="padding:6px 8px; border-right:1px solid #e5e7eb;">${day.turns.aperturaAM}</td>
-            <td style="padding:6px 8px; border-right:1px solid #e5e7eb;">${day.turns.relevoMD}</td>
-            <td style="padding:6px 8px;">${day.turns.cierrePM}</td>
-          </tr>
-        </table>
-
-        <div class="table-wrap">
-          <table style="width:100%; border-collapse:collapse; font-size:10px; border:1px solid #e5e7eb;">
-            <thead>
-              <tr style="background:${brandHex}; color:#ffffff;">
-                <th style="padding:7px; text-align:left;">Producto</th>
-                <th style="padding:7px 5px; text-align:center;">Inicio</th>
-                <th style="padding:7px 5px; text-align:center;">AM</th>
-                <th style="padding:7px 5px; text-align:center;">PM</th>
-                <th style="padding:7px 5px; text-align:center;">Vendido</th>
-                <th style="padding:7px 5px; text-align:center;">Merma</th>
-                <th style="padding:7px 5px; text-align:center;">Desc. / Disp.</th>
-                <th style="padding:7px 5px; text-align:center;">Congelado</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>
-
-        <div style="margin-top:10px; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px; font-size:10px;">
-          <b>Desglose Consumo de Huevos:</b> AM (${amEggs}) · PM (${pmEggs})
-        </div>
-
-        ${mermasHtml}
-
-        <div style="margin-top:12px;">
-          <div style="font-size:11px; font-weight:800; color:#111827; margin-bottom:4px;">OBSERVACIONES Y NOTAS DEL TURNO</div>
-          ${notesHtml}
-        </div>
-
-        <div style="margin-top:24px; display:flex; justify-content:space-between; align-items:flex-end; font-size:10px; color:#6b7280;">
-          <div>Generado por FácilStock · Asistente ${state.config.assistantName}</div>
-          <div style="text-align:center; width:200px; border-top:1px solid #374151; padding-top:4px; color:#111827;">
-            Firma Responsable (${state.config.operatorName})
-          </div>
-        </div>
-      `;
-
-      document.getElementById('pdfPrintModal').classList.add('open');
+    /* ================= NAVIGATION & UI HELPERS ================= */
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabId)?.classList.add("active");
+      document.querySelector(`.nav-btn[data-tab="${tabId}"]`)?.classList.add("active");
+      if (tabId === "resumen") renderSummary();
+      if (tabId === "estadisticas") renderStats();
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+      document.getElementById(id)?.classList.remove("open");
     }
 
-    // =========================================================
-    // 12. BOOTSTRAP
-    // =========================================================
-    saveState(false);
-    renderAll();
-    initEntryGate();
-
-    // Si ya había descargado el cerebro IA antes, lo reactiva automáticamente desde la caché de Chrome sin gastar datos
-    if (state.config.offlineAIEnabled) {
-      setTimeout(() => initOfflineAIBrain(false), 1200);
+    function openVoiceGuideModal() {
+      document.getElementById("voiceGuideModal").classList.add("open");
     }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastBannerText").textContent = msg;
+      banner.style.display = "flex";
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => { banner.style.display = "none"; }, 4200);
+    }
+
+    function hideToast() {
+      document.getElementById("toastBanner").style.display = "none";
+    }
+
+    /* ================= BOOTSTRAP ================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyTheme();
+      initVoiceAssistant();
+      renderEntryGate();
+      renderAll();
+
+      if (appState.config.firebaseUrl) {
+        syncFromCloud(false);
+        cloudPollTimer = setInterval(() => syncFromCloud(false), 20000);
+      }
+    });
   </script>
 </body>
 </html>
